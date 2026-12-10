@@ -12,6 +12,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { confirmedProductionOrigin, scrubPlaceholderHostUrls } from "../shared/site-origin.ts";
 import { buildHomeJsonLd, buildWebPageJsonLd } from "../shared/jsonld.ts";
+import { TEXT2HANDWRITING_PATH, TEXT2HANDWRITING_SEO } from "../src/content/text2handwriting.ts";
 import { faqItemsFor, pageBody } from "./prerender-body.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -71,6 +72,17 @@ const pages = [
     crumbs: [
       { name: "Home", path: "/" },
       { name: "FAQ", path: "/faq" },
+    ],
+  },
+  {
+    path: TEXT2HANDWRITING_PATH,
+    file: "guides/text2handwriting/index.html",
+    title: TEXT2HANDWRITING_SEO.title,
+    description: TEXT2HANDWRITING_SEO.description,
+    indexable: true,
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "text2handwriting", path: TEXT2HANDWRITING_PATH },
     ],
   },
   {

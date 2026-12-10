@@ -1,0 +1,87 @@
+.t2h-guide .t2h-hero-actions {
+  margin-top: 1.5rem;
+}
+
+.t2h-guide .t2h-prose-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .t2h-guide .t2h-prose-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.t2h-guide .t2h-steps-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.t2h-guide .t2h-step-card {
+  min-width: 0;
+  background: var(--sheet);
+  border: 1px solid color-mix(in srgb, var(--navy) 14%, transparent);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .t2h-guide .t2h-step-card {
+    padding: 2rem;
+  }
+}
+
+.t2h-guide .t2h-step-badge {
+  display: inline-block;
+  margin: 0 0 0.4rem;
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.t2h-guide .t2h-step-title {
+  margin: 0 0 0.6rem;
+}
+
+.t2h-guide .t2h-step-summary {
+  margin: 0 0 1rem;
+  color: var(--ink-soft);
+  font-size: var(--fs-lede);
+  line-height: var(--lh-lede);
+  max-width: 52rem;
+}
+
+.t2h-guide .t2h-step-details {
+  margin: 0;
+  padding-left: 1.25rem;
+  color: var(--color-on-variant);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.t2h-guide .t2h-tips-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+
+@media (min-width: 768px) {
+  .t2h-guide .t2h-tips-list {
+    grid-template-columns: 1fr 1fr;
+  }
+}
