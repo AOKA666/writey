@@ -6,6 +6,15 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
 import { scrubPlaceholderHostUrls } from "../shared/site-origin.ts";
+import {
+  TEXT2HANDWRITING_CTA,
+  TEXT2HANDWRITING_LEDE,
+  TEXT2HANDWRITING_PATH,
+  TEXT2HANDWRITING_SEO,
+  TEXT2HANDWRITING_STEPS,
+  TEXT2HANDWRITING_TIPS,
+  TEXT2HANDWRITING_WHAT_IT_IS,
+} from "../src/content/text2handwriting.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -712,6 +721,75 @@ function faqBody() {
       </main>`;
 }
 
+function text2HandwritingGuideBody() {
+  const whatItIsCards = TEXT2HANDWRITING_WHAT_IT_IS.paragraphs
+    .map(
+      (paragraph) => `<div class="copy-card copy-card--sheet">
+              <p class="prose-muted">${esc(paragraph)}</p>
+            </div>`,
+    )
+    .join("\n            ");
+
+  const stepsItems = TEXT2HANDWRITING_STEPS.map((item) => {
+    const details = item.details.map((detail) => `<li>${esc(detail)}</li>`).join("\n                  ");
+    return `<li class="t2h-step-card" id="${esc(item.id)}">
+              <span class="t2h-step-badge">Step ${esc(item.step)}</span>
+              <h3 class="t2h-step-title">${esc(item.title)}</h3>
+              <p class="t2h-step-summary">${esc(item.summary)}</p>
+              <ul class="t2h-step-details">
+                  ${details}
+              </ul>
+            </li>`;
+  }).join("\n            ");
+
+  const tipsItems = TEXT2HANDWRITING_TIPS.paragraphs
+    .map(
+      (tip) => `<li class="copy-card copy-card--paper copy-card--inset">
+              <p class="prose-muted">${esc(tip)}</p>
+            </li>`,
+    )
+    .join("\n            ");
+
+  return `<main id="main" class="page-wrap t2h-guide">
+        <div class="hero-block">
+          <p class="hero-eyebrow">Guide</p>
+          <h1 class="display-md">${esc(TEXT2HANDWRITING_SEO.h1)}</h1>
+          <p class="lede">${esc(TEXT2HANDWRITING_LEDE)}</p>
+          <div class="btn-row t2h-hero-actions">
+            <a class="btn btn-primary" href="${esc(TEXT2HANDWRITING_CTA.primaryHref)}">${esc(TEXT2HANDWRITING_CTA.primaryLabel)}</a>
+          </div>
+        </div>
+        <section class="section copy-card-section" id="${esc(TEXT2HANDWRITING_WHAT_IT_IS.id)}">
+          <h2>${esc(TEXT2HANDWRITING_WHAT_IT_IS.heading)}</h2>
+          <div class="t2h-prose-grid">
+            ${whatItIsCards}
+          </div>
+        </section>
+        <section class="section copy-card-section" id="steps">
+          <h2>How to convert typed text into handwriting-style pages</h2>
+          <ol class="t2h-steps-list">
+            ${stepsItems}
+          </ol>
+        </section>
+        <section class="section copy-card-section" id="${esc(TEXT2HANDWRITING_TIPS.id)}">
+          <h2>${esc(TEXT2HANDWRITING_TIPS.heading)}</h2>
+          <ul class="t2h-tips-list">
+            ${tipsItems}
+          </ul>
+        </section>
+        <section class="section copy-card-section">
+          <div class="copy-card copy-card--sheet copy-card--inset cta-inset">
+            <h2>${esc(TEXT2HANDWRITING_CTA.heading)}</h2>
+            <p class="prose-muted">${esc(TEXT2HANDWRITING_CTA.body)}</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="${esc(TEXT2HANDWRITING_CTA.primaryHref)}">${esc(TEXT2HANDWRITING_CTA.primaryLabel)}</a>
+              <a class="btn btn-secondary" href="${esc(TEXT2HANDWRITING_CTA.secondaryHref)}">${esc(TEXT2HANDWRITING_CTA.secondaryLabel)}</a>
+            </div>
+          </div>
+        </section>
+      </main>`;
+}
+
 export function pageBody(path) {
   switch (path) {
     case "/":
@@ -722,6 +800,9 @@ export function pageBody(path) {
       return wrapPage(pricingBody());
     case "/faq":
       return wrapPage(faqBody());
+    case "/guides/text2handwriting":
+    case TEXT2HANDWRITING_PATH:
+      return wrapPage(text2HandwritingGuideBody());
     case "/privacy":
       return wrapPage(renderLegal("privacy", "Privacy Policy"));
     case "/terms":

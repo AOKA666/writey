@@ -1,10 +1,12 @@
 /** Route Contract: seo-copy-freeze §0 and legal-route-contract.md + PRD §10.1 */
+import { TEXT2HANDWRITING_PATH, TEXT2HANDWRITING_SEO } from "./text2handwriting.ts";
 
 export const INDEXABLE_PATHS = [
   "/",
   "/hindi",
   "/pricing",
   "/faq",
+  TEXT2HANDWRITING_PATH,
   "/privacy",
   "/terms",
   "/cookie",
@@ -107,6 +109,7 @@ export const SEO: Record<string, SeoMeta> = {
     robots: "index, follow",
     inSitemap: true,
   },
+  [TEXT2HANDWRITING_PATH]: TEXT2HANDWRITING_SEO,
   "/acceptable-use": {
     path: "/acceptable-use",
     title: "Acceptable Use | Writey",

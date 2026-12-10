@@ -7,8 +7,10 @@ import { HomePage } from "@/pages/HomePage";
 import { LegalPage } from "@/pages/LegalPage";
 import { LoginPage } from "@/pages/LoginPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
+import { TEXT2HANDWRITING_PATH } from "@/content/text2handwriting";
 import { PricingPage } from "@/pages/PricingPage";
 import { RegisterPage } from "@/pages/RegisterPage";
+import { Text2HandwritingGuidePage } from "@/pages/Text2HandwritingGuidePage";
 
 function ScrollToHash() {
   const location = useLocation();
@@ -32,6 +34,7 @@ export function App() {
         <Route path="/hindi" element={<HindiPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/faq" element={<FaqPage />} />
+        <Route path={TEXT2HANDWRITING_PATH} element={<Text2HandwritingGuidePage />} />
         <Route path="/privacy" element={<LegalPage id="privacy" />} />
         <Route path="/terms" element={<LegalPage id="terms" />} />
         <Route path="/cookie" element={<LegalPage id="cookie" />} />
