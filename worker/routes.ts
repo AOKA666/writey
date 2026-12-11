@@ -47,7 +47,6 @@ export const INDEXABLE_PATHS = [
   "/handwriting-styles",
   "/hindi",
   "/pricing",
-  "/faq",
   "/privacy",
   "/terms",
   "/cookie",

@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { QaControls } from "@/components/QaControls";
 import { Seo } from "@/components/Seo";
-import { HOME_FAQ } from "@/content/faq";
+import { FAQ_GROUPS } from "@/content/faq";
 import { PricingContent } from "@/components/PricingContent";
 import { homeJsonLd } from "@/lib/schema";
 import {
@@ -259,18 +259,23 @@ export function HomePage() {
           <PricingContent />
         </section>
 
-        <section className="section copy-card-section">
+        <section className="section copy-card-section" id="faq">
           <h2>Frequently asked questions</h2>
-          <div className="home-faq-list">
-            {HOME_FAQ.map((item) => (
-              <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item" key={item.id}>
-                <h3 className="q">{item.question}</h3>
-                <p className="muted">{item.answer}</p>
+          {FAQ_GROUPS.map((group) => (
+            <div key={group.heading}>
+              <h3>{group.heading}</h3>
+              <div className="home-faq-list">
+                {group.items.map((item) => (
+                  <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item" key={item.id}>
+                    <h3 className="q">{item.question}</h3>
+                    <p className="muted">{item.answer}</p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
           <p>
-            More answers are on the <Link to="/faq">FAQ page</Link>.
+            The full answer set is also available on this page for visitors searching for a <Link to="/">text to handwriting converter</Link>.
           </p>
         </section>
 

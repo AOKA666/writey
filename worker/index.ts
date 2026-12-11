@@ -1007,6 +1007,11 @@ app.all("*", async (c) => {
   if (ACCOUNT_ALIASES_301[path]) {
     return c.redirect(ACCOUNT_ALIASES_301[path], 301);
   }
+  if (path === "/faq") {
+    const destination = new URL("/", url);
+    destination.search = url.search;
+    return c.redirect(destination.toString(), 301);
+  }
 
   // Static files (assets, fonts, favicon, prerendered HTML)
   if (

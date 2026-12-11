@@ -33,9 +33,12 @@ export function FaqPage() {
         <section className="section copy-card-section">
           <div className="copy-card copy-card--sheet copy-card--inset cta-inset">
             <div className="btn-row">
-              <Link className="btn btn-primary" to="/#editor">Open the converter</Link>
-              <Link className="btn btn-secondary" to="/acceptable-use">Read acceptable use</Link>
-            </div>
+            <p>
+              Learn more about the <Link to="/">text to handwriting converter</Link> before you start.
+            </p>
+            <Link className="btn btn-primary" to="/#editor">Open the converter</Link>
+            <Link className="btn btn-secondary" to="/acceptable-use">Read acceptable use</Link>
+          </div>
           </div>
         </section>
       </main>
