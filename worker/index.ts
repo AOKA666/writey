@@ -11,6 +11,9 @@ import {
   INDEXABLE_PATHS,
   LEGAL_ALIASES_308,
   NOT_DO_PATHS_301,
+  PAGE_EVENT_LIMITS,
+  PAGE_EVENT_NAME_SET,
+  PAGE_EVENT_PLAN_ID_SET,
   PRODUCT_SYNONYMS_301,
   SPA_PATHS,
   normalizePath,
@@ -34,6 +37,8 @@ export interface Env {
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
   ANALYTICS_MEASUREMENT_ID?: string;
+  /** Optional bearer token that lets the site owner read /api/events/summary. */
+  EVENTS_READ_TOKEN?: string;
   PAYMENT_PROVIDER?: "waffo";
   WAFFO_MODE?: "test" | "prod";
   WAFFO_MERCHANT_ID?: string;
@@ -828,6 +833,121 @@ app.post("/api/analytics", async (c) => {
   }
   // Provider [待确认]. Do not forward to a vendor. Do not log payload bodies.
   return c.json({ ok: true, accepted: Boolean(c.env.ANALYTICS_MEASUREMENT_ID), vendor: "noop_until_confirmed" });
+});
+
+function internalTokenMatches(env: Env, provided: string | null): boolean {
+  const expected = env.EVENTS_READ_TOKEN;
+  if (!expected || !provided || expected.length !== provided.length) return false;
+  let diff = 0;
+  for (let index = 0; index < expected.length; index += 1) {
+    diff |= expected.charCodeAt(index) ^ provided.charCodeAt(index);
+  }
+  return diff === 0;
+}
+
+async function eventsReadAllowed(c: AppContext): Promise<boolean> {
+  const authorization = c.req.header("authorization") ?? "";
+  const bearer = authorization.toLowerCase().startsWith("bearer ")
+    ? authorization.slice(7).trim()
+    : null;
+  if (internalTokenMatches(c.env, bearer ?? c.req.query("token") ?? null)) return true;
+  try {
+    const session = await resolveSession(c);
+    if (session.userId) return true;
+  } catch {
+    // Fall through to the environment guard below.
+  }
+  // Reuse the existing environment guard: a preview/local Worker has no confirmed
+  // production origin, so counts stay readable there. The official production host
+  // still requires EVENTS_READ_TOKEN or a signed-in session.
+  return productionOrigin(c.env) === null && !isOfficialPublicHost(hostnameFromRequest(c.req.raw));
+}
+
+app.post("/api/events", async (c) => {
+  const raw = await c.req.text().catch(() => "");
+  if (raw.length > PAGE_EVENT_LIMITS.bodyBytes) {
+    return jsonError(c, "payload_too_large", "Event payload is too large.", 413);
+  }
+  let parsed: unknown = {};
+  try {
+    parsed = raw.trim() ? JSON.parse(raw) : {};
+  } catch {
+    return jsonError(c, "invalid_json", "Event payload must be JSON.");
+  }
+  if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+    return jsonError(c, "invalid_payload", "Event payload must be a JSON object.");
+  }
+  const body = parsed as Record<string, unknown>;
+  if ("source_text" in body) {
+    return jsonError(c, "forbidden_field", "Events must never include source_text.");
+  }
+  const name = typeof body.name === "string" ? body.name.trim() : "";
+  if (!PAGE_EVENT_NAME_SET.has(name)) {
+    return jsonError(c, "invalid_event_name", "Event name is not in the recorded allowlist.");
+  }
+  const path = typeof body.path === "string" ? body.path.trim() : "/";
+  if (!path.startsWith("/") || path.length > PAGE_EVENT_LIMITS.path) {
+    return jsonError(c, "invalid_path", "Event path must be a short site-relative path.");
+  }
+  const planIdInput = body.planId ?? body.plan_id ?? null;
+  if (planIdInput !== null && planIdInput !== undefined && typeof planIdInput !== "string") {
+    return jsonError(c, "invalid_plan_id", "planId must be a plan identifier.");
+  }
+  const planId = typeof planIdInput === "string" ? planIdInput.trim() : "";
+  if (planId && !PAGE_EVENT_PLAN_ID_SET.has(planId)) {
+    return jsonError(c, "invalid_plan_id", "planId must be guest_free, free, or pro.");
+  }
+  const surfaceInput = body.surface ?? null;
+  if (surfaceInput !== null && surfaceInput !== undefined && typeof surfaceInput !== "string") {
+    return jsonError(c, "invalid_surface", "surface must be a short label.");
+  }
+  const surface = typeof surfaceInput === "string" ? surfaceInput.trim() : "";
+  if (surface.length > PAGE_EVENT_LIMITS.surface) {
+    return jsonError(c, "invalid_surface", "surface must be 64 characters or fewer.");
+  }
+  const anonSessionId = getCookie(c, GUEST) ?? "anonymous";
+  if (c.env.DB) {
+    try {
+      await c.env.DB.prepare(
+        `INSERT INTO page_events (name, path, plan_id, surface, anon_session_id, created_at)
+         VALUES (?, ?, ?, ?, ?, ?)`,
+      )
+        .bind(name, path, planId || null, surface || null, anonSessionId, new Date().toISOString())
+        .run();
+    } catch {
+      // Recording is best-effort: a storage failure must never break the page.
+    }
+  }
+  return c.body(null, 204);
+});
+
+app.get("/api/events/summary", async (c) => {
+  if (!(await eventsReadAllowed(c))) {
+    return jsonError(c, "events_read_forbidden", "Event counts are available to the site owner only.", 401);
+  }
+  const requested = (c.req.query("name") ?? "").trim();
+  if (requested && !PAGE_EVENT_NAME_SET.has(requested)) {
+    return jsonError(c, "invalid_event_name", "Event name is not in the recorded allowlist.");
+  }
+  if (!c.env.DB) {
+    return jsonError(c, "backend_unavailable", "Event storage is not available in this preview.", 503);
+  }
+  try {
+    const rows = await c.env.DB.prepare(
+      "SELECT name, COUNT(*) AS total FROM page_events GROUP BY name",
+    ).all<{ name: string; total: number }>();
+    const counts: Record<string, number> = {};
+    for (const allowedName of PAGE_EVENT_NAME_SET) counts[allowedName] = 0;
+    for (const row of rows.results ?? []) {
+      counts[row.name] = Number(row.total ?? 0);
+    }
+    const count = requested
+      ? counts[requested] ?? 0
+      : Object.values(counts).reduce((sum, value) => sum + value, 0);
+    return c.json({ ok: true, name: requested || null, count, counts, backend: "d1" });
+  } catch {
+    return jsonError(c, "events_unavailable", "Event counts could not be read.", 503);
+  }
 });
 
 app.get("/robots.txt", (c) => {
