@@ -275,7 +275,7 @@ export function HomePage() {
             </div>
           ))}
           <p>
-            The full answer set is also available on this page for visitors searching for a text to handwriting converter.
+            The full answer set is also available on this page for visitors searching for a <Link to="/">text to handwriting converter</Link>.
           </p>
         </section>
 
