@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { QaControls } from "@/components/QaControls";
 import { Seo } from "@/components/Seo";
-import { FAQ_GROUPS, HOME_FAQ } from "@/content/faq";
+import { FAQ_GROUPS } from "@/content/faq";
 import { PricingContent } from "@/components/PricingContent";
 import { homeJsonLd } from "@/lib/schema";
 import {
