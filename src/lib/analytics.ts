@@ -76,6 +76,7 @@ type PageEventFields = {
   surface?: PricingSurface;
   plan_id?: AnalyticsPlanId;
   billing_period?: BillingPeriod;
+  reason?: string;
 };
 
 const PAGE_EVENTS_ENDPOINT = "/api/events";
@@ -120,7 +121,10 @@ function sendPageEvent(name: PageEventName, fields: PageEventFields = {}): void 
 export function trackPricingViewed(surface: PricingSurface = "pricing_page"): void {
   const path = typeof window === "undefined" ? "" : window.location.pathname;
   if (!claimOncePerSession(`${DEDUPE_PREFIX}:${PAGE_EVENTS.pricingViewed}:${path}`)) return;
-  sendPageEvent(PAGE_EVENTS.pricingViewed, { surface });
+  sendPageEvent(PAGE_EVENTS.pricingViewed, {
+    surface,
+    reason: "套餐价格已实际显示在价格内容中",
+  });
 }
 
 /** Funnel step: a purchase button was pressed, before the checkout redirect. */
@@ -131,5 +135,9 @@ export function trackCheckoutStarted({
   planId: AnalyticsPlanId;
   billingPeriod: BillingPeriod;
 }): void {
-  sendPageEvent(PAGE_EVENTS.checkoutStarted, { plan_id: planId, billing_period: billingPeriod });
+  sendPageEvent(PAGE_EVENTS.checkoutStarted, {
+    plan_id: planId,
+    billing_period: billingPeriod,
+    reason: "用户点击购买入口",
+  });
 }
