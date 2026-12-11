@@ -8,6 +8,118 @@ import { Seo } from "@/components/Seo";
 import { HOME_FAQ } from "@/content/faq";
 import { PricingContent } from "@/components/PricingContent";
 import { homeJsonLd } from "@/lib/schema";
+import {
+  HOME_FREE_EXPORT_PAGES_PER_MONTH,
+  HOME_SECTIONS,
+  type HomeSection,
+  type HomeSectionCta,
+} from "@/content/home-sections";
+import { pricingOverviewMarkup } from "../../shared/pricing-markup";
+
+type PlanPrice = {
+  planName: string;
+  amount: string;
+  period: string;
+};
+
+/**
+ * Reads the Pro plan name and amount out of the plan contract markup so the
+ * home page upsell can never quote a price (or a plan name) that /pricing does
+ * not show. No amount or plan name is written in this component.
+ */
+function readProPriceFromContract(yearly: boolean): PlanPrice {
+  const markup = pricingOverviewMarkup(yearly);
+  const proCard = markup.slice(markup.indexOf("pricing-option-pro"));
+  const planName = (/<h2>([^<]*)/.exec(proCard)?.[1] ?? "").trim();
+  const amountMatch = /<p class="pricing-amount"[^>]*>([^<]*)<span>([^<]*)<\/span>/.exec(proCard);
+  return {
+    planName,
+    amount: (amountMatch?.[1] ?? "").trim(),
+    period: (amountMatch?.[2] ?? "").trim(),
+  };
+}
+
+const PLAN_PRICES: Record<NonNullable<HomeSectionCta["priceFrom"]>, PlanPrice> = {
+  proMonthly: readProPriceFromContract(false),
+  proYearly: readProPriceFromContract(true),
+};
+
+function ContractCta({
+  cta,
+  variant,
+}: {
+  cta: HomeSectionCta;
+  variant: "primary" | "secondary";
+}) {
+  const price = cta.priceFrom ? PLAN_PRICES[cta.priceFrom] : null;
+  const parts: string[] = [cta.label];
+  if (price) {
+    if (price.planName && !cta.label.toLowerCase().includes(price.planName.toLowerCase())) {
+      parts.push(price.planName);
+    }
+    if (price.amount) parts.push(`${price.amount}${price.period}`);
+  }
+  const className = `btn btn-${variant}`;
+  const label = parts.join(" · ");
+  if (cta.href.startsWith("/#")) {
+    return (
+      <a className={className} href={cta.href}>
+        {label}
+      </a>
+    );
+  }
+  return (
+    <Link className={className} to={cta.href}>
+      {label}
+    </Link>
+  );
+}
+
+function HomeLongFormSections() {
+  return (
+    <>
+      {HOME_SECTIONS.map((section: HomeSection) => (
+        <section className="section copy-card-section" id={section.id} key={section.id}>
+          <div className="copy-stack-block">
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((paragraph, index) => (
+              <p className="prose-muted" key={`${section.id}-paragraph-${index}`}>
+                {paragraph}
+              </p>
+            ))}
+            {section.items ? (
+              <ul className="list-plain">
+                {section.items.map((item, index) => (
+                  <li key={`${section.id}-item-${index}`}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+          {section.upgradePrompt ? (
+            <div
+              className="copy-card copy-card--paper copy-card--inset copy-card--pad-8"
+              id="free-export-limit"
+            >
+              <h3>Free includes {HOME_FREE_EXPORT_PAGES_PER_MONTH} export pages per month</h3>
+              <p className="prose-muted">{section.upgradePrompt.text}</p>
+              <div className="btn-row">
+                <ContractCta cta={section.upgradePrompt.cta} variant="primary" />
+              </div>
+            </div>
+          ) : null}
+          {section.cta ? (
+            <div className="btn-row">
+              <ContractCta cta={section.cta} variant="primary" />
+              {section.secondaryCta ? (
+                <ContractCta cta={section.secondaryCta} variant="secondary" />
+              ) : null}
+            </div>
+          ) : null}
+        </section>
+      ))}
+    </>
+  );
+}
 
 export function HomePage() {
   return (
@@ -90,6 +202,8 @@ export function HomePage() {
             </article>
           </div>
         </section>
+
+        <HomeLongFormSections />
 
         <section className="section copy-card-section">
           <div className="copy-stack-grid">
