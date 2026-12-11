@@ -5,6 +5,7 @@ import { Header } from "@/components/Header";
 import { Seo } from "@/components/Seo";
 import { webPageJsonLd } from "@/lib/schema";
 import { useSession } from "@/hooks/useSession";
+import { GoogleSignIn } from "@/components/GoogleSignIn";
 
 export function RegisterPage() {
   const { registerUser } = useSession();
@@ -34,7 +35,7 @@ export function RegisterPage() {
     <>
       <Seo
         path="/register"
-        jsonLd={webPageJsonLd("/register", "Create account | Writey", [
+        jsonLd={webPageJsonLd("/register", "Create account | Niblume", [
           { name: "Home", path: "/" },
           { name: "Create account", path: "/register" },
         ])}
@@ -44,9 +45,11 @@ export function RegisterPage() {
         <div className="desk-well auth-card">
           <h1 className="display-md" style={{ fontSize: 32, lineHeight: "40px" }}>Create account</h1>
           <p className="muted">
-            Create an account to keep quota across days and upgrade to Pro. You can still preview and complete a useful Free export without signing in.
+            Create an account to keep quota across days or subscribe to Pro. Guest and signed-in downloads are both watermark-free.
           </p>
           {ok ? <p>Account created. You can continue in the editor.</p> : null}
+          <GoogleSignIn />
+          <div className="auth-divider"><span>or create an account with email</span></div>
           <form onSubmit={(e) => void onSubmit(e)}>
             <div className="field">
               <label htmlFor="reg-email">Email</label>

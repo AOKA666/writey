@@ -29,15 +29,15 @@ export function buildHomeJsonLd({
     inLanguage: ["en", "hi"],
     isAccessibleForFree: true,
     description:
-      "A text to handwriting ai tool for English and Hindi. It turns typed or pasted text into handwriting-style pages you can preview and export as PDF or PNG. Free use has plan limits. No account is required to start.",
+      "A browser-based text to handwriting converter for English and Hindi. It turns typed or pasted text into handwriting-style pages you can preview and export as PDF or PNG. Free use has plan limits. No account is required to start.",
   };
   if (url) webApp.url = url;
 
   const webPage: Record<string, unknown> = {
     "@type": "WebPage",
-    name: "Text to Handwriting AI Converter | Writey",
+    name: "Text to Handwriting Converter | Niblume",
     description:
-      "Use text to handwriting ai to turn typed English or Hindi into handwriting-style pages. Preview, then download PDF or PNG. No account needed to start.",
+      "Turn typed English or Hindi text into handwriting-style pages. Preview the result, then download PDF or PNG. No account needed to start.",
     isPartOf: organizationNode(brand, origin),
   };
   if (url) webPage.url = url;

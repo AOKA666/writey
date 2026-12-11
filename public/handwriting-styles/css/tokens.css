@@ -1,0 +1,122 @@
+/* Niblume design tokens — aligned with official site CSS
+   Source: https://text2handwriting.site/assets/index-Cp6wWZ6a.css
+   fetched 2026-12-02 (Asia/Shanghai). Do not invent a second palette.
+   Handwriting ink values from the frozen copy (product editor). */
+
+:root {
+  --ink: #1c1712;
+  --ink-soft: #3a342c;
+  --navy: #173044;
+  --navy-deep: #102230;
+  --ink-blue: #1f4e6a;
+  --ink-blue-hover: #163a50;
+  --copper: #8c5a2b;
+  --copper-soft: #b07a45;
+  --paper: #f3eee4;
+  --paper-2: #eae3d4;
+  --sheet: #fbf7ee;
+  --sheet-shadow: rgba(28, 23, 18, .16);
+  --rule: #d7cebe;
+  --rule-strong: #c3b9a6;
+  --line-blue: #c5d0d8;
+  --margin-line: #9aa7b0;
+  --grid-line: #d3cbbb;
+  --chrome: #ede7da;
+  --chrome-2: #e3dccb;
+  --muted: #6a655c;
+  --muted-2: #8a8478;
+  --hairline: #cfc6b6;
+  --danger: #7a2e24;
+  --danger-bg: #f6e4df;
+  --ok: #2f4a38;
+  --ok-bg: #dce8df;
+  --warn: #6b4e16;
+
+  --font-display: "Newsreader", "Source Serif Pro", "Palatino Linotype", Palatino, serif;
+  --font-ui: "IBM Plex Sans", "Segoe UI", sans-serif;
+
+  --fs-display: clamp(2.375rem, 1.35rem + 3.2vw, 3.5rem);
+  --fs-h1: var(--fs-display);
+  --fs-h2: clamp(1.75rem, 1.2rem + 1.4vw, 2.5rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 1rem;
+  --fs-lede: 1.125rem;
+  --fs-label: 1rem;
+  --fs-caption: .9375rem;
+  --fs-note: .875rem;
+  --fs-legal: 1rem;
+  --lh-tight: 1.2;
+  --lh-body: 1.55;
+  --lh-lede: 1.5;
+  --lh-legal: 1.65;
+
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 32px;
+  --s-8: 40px;
+  --s-9: 48px;
+  --s-10: 64px;
+  --s-11: 80px;
+  --s-12: 96px;
+  --section-y-desktop: var(--s-11);
+  --section-y-mobile: var(--s-10);
+  --pane-gap: var(--s-7);
+  --nav-h: 56px;
+  --wrap: 1200px;
+  --gutter: 32px;
+  --gutter-mobile: 20px;
+  --ease: .16s ease;
+  --sh-sheet: 0 1px 0 rgba(28, 23, 18, .06), 0 12px 28px -16px rgba(16, 34, 48, .35);
+  --sh-desk: 0 1px 0 rgba(28, 23, 18, .08);
+
+  --color-bg: var(--paper);
+  --color-surface: var(--paper);
+  --color-paper-bright: var(--sheet);
+  --color-surface-low: var(--sheet);
+  --color-surface-container: var(--paper-2);
+  --color-surface-high: var(--chrome-2);
+  --color-surface-highest: var(--hairline);
+  --color-paper: var(--paper);
+  --color-desk-border: var(--hairline);
+  --color-ink: var(--ink);
+  --color-on-surface: var(--ink);
+  --color-on-variant: var(--muted);
+  --color-navy: var(--navy);
+  --color-primary: var(--navy-deep);
+  --color-primary-container: var(--navy);
+  --color-copper: var(--copper);
+  --color-secondary: var(--copper);
+  --color-outline: var(--muted-2);
+  --color-outline-variant: var(--hairline);
+  --color-error: var(--danger);
+  --color-error-container: var(--danger-bg);
+  --color-margin-rule: var(--margin-line);
+  --color-secondary-fixed: #ffdcc1;
+  --radius-default: 6px;
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  --page-margin: var(--gutter);
+  --page-margin-mobile: var(--gutter-mobile);
+  --max: var(--wrap);
+  --header-h: var(--nav-h);
+  --focus: 0 0 0 2px var(--sheet), 0 0 0 4px var(--ink-blue);
+
+  /* Product handwriting ink — freeze §0.1; UI label is Navy, not Navy blue */
+  --hand-ink-blue: #1a3a8a;
+  --hand-ink-black: #1a1917;
+  --hand-ink-navy: #173044;
+  --hand-ink: var(--hand-ink-blue);
+
+  /* Ruled paper (aligned with official .sheet-stationery / .compare-sheet) */
+  --rule-red: rgba(186, 26, 26, .22);
+  --rule-blue: rgba(73, 97, 119, .16);
+  --pad-left: 36px;
+  --line: 28px;
+}
+
+

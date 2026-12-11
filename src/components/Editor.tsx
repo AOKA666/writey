@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import {
   HANDWRITING_STYLES,
@@ -10,7 +10,13 @@ import { PRICES, SUPPORT_EMAIL, TAX_LINE } from "@/content/site";
 import { track } from "@/lib/analytics";
 import { exportPdf, exportPng } from "@/lib/export";
 import { layoutDocument } from "@/lib/typography";
-import { DEFAULT_SETTINGS, pageCountFromLines, type EditorSettings } from "@/lib/layout";
+import {
+  DEFAULT_SETTINGS,
+  MAX_FONT_SIZE_PX,
+  MIN_FONT_SIZE_PX,
+  pageCountFromLines,
+  type EditorSettings,
+} from "@/lib/layout";
 import { useSession } from "@/hooks/useSession";
 import { PaperPreview } from "@/components/PaperPreview";
 import { StateDialog } from "@/components/StateDialog";
@@ -67,6 +73,7 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
   const [previewLoading, setPreviewLoading] = useState(false);
   const [busy, setBusy] = useState<"pdf" | "png" | null>(null);
   const [mobileTab, setMobileTab] = useState<"edit" | "preview">("edit");
+  const stylePickerRef = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
     const lang = parseLangFromLocation(location.search, location.hash) ?? initialLanguage;
@@ -149,7 +156,6 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
       const input = {
         text,
         settings,
-        watermark: entitlement.watermark,
         quality: entitlement.plan_id === "pro" ? ("high" as const) : ("standard" as const),
       };
       if (kind === "pdf") await exportPdf(input);
@@ -172,7 +178,15 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
   }
 
   async function onUpgrade() {
-    await requestCheckout();
+    try {
+      const result = await requestCheckout("yearly");
+      if (result.state === "checkout_ready") {
+        window.location.assign(result.checkout_url);
+        return;
+      }
+    } catch {
+      // The existing dialog gives the user a safe fallback when checkout is unavailable.
+    }
     setDialog("payments");
   }
 
@@ -276,27 +290,64 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
 
               <div className="field-block">
                 <div className="field-row">
-                  <label className="field-label" htmlFor="style-select">
+                  <span className="field-label" id="style-label">
                     Handwriting style
-                  </label>
+                  </span>
                   <span className="style-availability">{availableCaption}</span>
                 </div>
-                <select
-                  id="style-select"
-                  className="style-select"
-                  value={settings.styleId}
-                  onChange={(e) => onStyleSelect(e.target.value)}
+                <details
+                  className="style-picker"
+                  ref={stylePickerRef}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                      event.currentTarget.removeAttribute("open");
+                    }
+                  }}
                 >
-                  {HANDWRITING_STYLES.map((style) => {
-                    const locked = style.plan === "pro" && entitlement.plan_id !== "pro";
-                    return (
-                      <option key={style.id} value={style.id}>
-                        {style.name} ({style.plan === "pro" ? "Pro" : "Free"}
-                        {locked ? " — included with Pro" : ""})
-                      </option>
-                    );
-                  })}
-                </select>
+                  <summary className="style-picker__summary" aria-labelledby="style-label">
+                    <span
+                      className="style-picker__selected-name"
+                      style={{ fontFamily: selectedStyle?.fontFamily }}
+                    >
+                      {selectedStyle?.name ?? "Choose a style"}
+                    </span>
+                    <span className="style-picker__summary-meta">
+                      {selectedStyle?.plan === "pro" ? "Pro" : "Free"}
+                    </span>
+                  </summary>
+                  <div className="style-picker__menu" role="listbox" aria-labelledby="style-label">
+                    {HANDWRITING_STYLES.map((style) => {
+                      const selected = style.id === settings.styleId;
+                      const locked = style.plan === "pro" && entitlement.plan_id !== "pro";
+                      const scriptLabel =
+                        style.script === "both" ? "Latin + Hindi" : style.script === "devanagari" ? "Hindi" : "Latin";
+                      return (
+                        <button
+                          key={style.id}
+                          type="button"
+                          className="style-picker__option"
+                          role="option"
+                          aria-selected={selected}
+                          aria-disabled={locked}
+                          onClick={() => {
+                            onStyleSelect(style.id);
+                            stylePickerRef.current?.removeAttribute("open");
+                          }}
+                        >
+                          <span className="style-picker__option-main">
+                            <span className="style-picker__option-name" style={{ fontFamily: style.fontFamily }}>
+                              {style.name}
+                            </span>
+                            <span className="style-picker__option-script">{scriptLabel}</span>
+                          </span>
+                          <span className="style-picker__option-meta">
+                            {selected ? "✓ " : ""}{style.plan === "pro" ? "Pro" : "Free"}
+                          </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </details>
                 {selectedStyle ? (
                   <p className="licence-note">{selectedStyle.licenceLabel}</p>
                 ) : null}
@@ -329,6 +380,27 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
               <div className="slider-grid">
                 <div className="range-row">
                   <div className="range-row__header">
+                    <label htmlFor="font-size">Font size</label>
+                    <span className="range-row__value">{settings.fontSize} px</span>
+                  </div>
+                  <input
+                    id="font-size"
+                    type="range"
+                    min={MIN_FONT_SIZE_PX}
+                    max={MAX_FONT_SIZE_PX}
+                    value={settings.fontSize}
+                    onChange={(e) => {
+                      const fontSize = Number(e.target.value);
+                      setSettings((s) => ({
+                        ...s,
+                        fontSize,
+                        lineSpacing: Math.max(s.lineSpacing, fontSize + 6),
+                      }));
+                    }}
+                  />
+                </div>
+                <div className="range-row">
+                  <div className="range-row__header">
                     <label htmlFor="margin">Left margin</label>
                     <span className="range-row__value">{settings.marginLeft} mm</span>
                   </div>
@@ -358,8 +430,8 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
                   <input
                     id="spacing"
                     type="range"
-                    min={26}
-                    max={48}
+                    min={Math.max(26, settings.fontSize + 6)}
+                    max={52}
                     value={settings.lineSpacing}
                     onChange={(e) => setSettings((s) => ({ ...s, lineSpacing: Number(e.target.value) }))}
                   />
@@ -399,14 +471,11 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
                   />
                   <span>
                     <span className="field-label">Natural variation</span>
-                    <span className="hint">
-                      Adds slight tilt, ink pressure, and baseline drift so the page looks more natural. This is for appearance only. It is not a detection-avoidance tool.
-                    </span>
                   </span>
                 </label>
                 {settings.variationEnabled ? (
                   <details className="variation-details">
-                  <summary>Adjust tilt, pressure, and drift</summary>
+                  <summary>Fine-tune</summary>
                   <div className="variation-sliders">
                     <div className="range-row__header">
                     <label htmlFor="tilt">Tilt</label>
@@ -470,29 +539,24 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
               <div className="usage-card">
                 <p className="usage-card__title">
                   <IconShield />
-                  <span>Acceptable usage guidance</span>
-                </p>
-                <p>
-                  Use this tool for personal notes, revision, letters, journals, and classroom examples. Do not use it for academic dishonesty. Read{" "}
+                  <span>Use responsibly ·</span>
                   <Link
                     to="/acceptable-use"
                     onClick={() => track("acceptable_use_clicked", { plan_id: entitlement.plan_id })}
                   >
                     Acceptable Use
                   </Link>
-                  .
                 </p>
               </div>
 
               <div className="quota-line">
-                <span>{entitlement.pages_used} of {entitlement.pages_limit} export pages used this month.</span>
-                <span className="quota-plan">{entitlement.plan_id === "pro" ? "Pro Plan" : "Free Plan"}</span>
+                <span>
+                  <strong className="quota-plan">{entitlement.plan_id === "pro" ? "Pro" : "Free"}</strong>
+                  {" · "}{Math.max(0, entitlement.pages_limit - entitlement.pages_used)} pages left
+                  {" · "}{Math.max(0, entitlement.previews_limit - entitlement.previews_used_today)} previews
+                  {" · "}{Math.max(0, entitlement.jobs_limit - entitlement.jobs_used_today)} exports today
+                </span>
               </div>
-              <p className="quota-line-extra">
-                {Math.max(0, entitlement.previews_limit - entitlement.previews_used_today)} of {entitlement.previews_limit} preview refreshes left today.
-                {" "}
-                {Math.max(0, entitlement.jobs_limit - entitlement.jobs_used_today)} of {entitlement.jobs_limit} export jobs left today.
-              </p>
             </div>
 
             <div className="editor-actions">
@@ -556,7 +620,6 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
               <PaperPreview
                 text={text}
                 settings={settings}
-                watermark={entitlement.watermark}
                 loading={previewLoading || qa.preview === "loading"}
                 error={previewError}
                 languageLabel={settings.language === "hi" ? "Hindi" : "English"}
@@ -567,19 +630,16 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
       </div>
 
       <div className="workbench-notes">
-        {entitlement.watermark ? (
-          <p className="watermark-note">Free exports include a visible brand watermark that does not cover your text.</p>
-        ) : null}
         <div className="diff-card">
           <p className="diff-statement">
-            Preview and export without an account. The preview is what you get — your PDF or PNG follows this page. This is handwriting fonts and typographic layout, not a handwriting clone, and not a generative model that writes like a real person.
+            Your PDF or PNG matches this preview. Fonts and layout only — no handwriting cloning.
           </p>
         </div>
       </div>
 
       <StateDialog
         open={dialog === "payments"}
-        title="Payments are not open yet"
+        title="Checkout is temporarily unavailable"
         onClose={() => setDialog(null)}
         actions={
           <a className="btn btn-secondary" href={`mailto:${SUPPORT_EMAIL}`}>
@@ -588,10 +648,10 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
         }
       >
         <p>
-          Payments are not open yet. We will not charge your account. You can keep using the Free plan or ask to be notified at {SUPPORT_EMAIL}.
+          We could not open secure checkout, and your account has not been charged. Try again in a moment or contact {SUPPORT_EMAIL}.
         </p>
         <p>
-          Pro is {PRICES.proMonthly} / month or {PRICES.proYearly} / year, USD. Payments are not open yet. {TAX_LINE}
+          Pro is {PRICES.proMonthly} / month or {PRICES.proYearly} / year, USD. {TAX_LINE}
         </p>
         <p>
           See <Link to="/terms">Terms of Use</Link>, <Link to="/refund">Refund &amp; Cancellation</Link>, and{" "}
@@ -689,7 +749,7 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
         }
       >
         <p>
-          Pro adds more licensed handwriting styles, higher export quality, and no watermark. Pro is {PRICES.proMonthly} / month or {PRICES.proYearly} / year, USD. Payments are not open yet. {TAX_LINE}
+          Pro adds more licensed handwriting styles, higher export quality, and larger quotas. Free and Pro downloads are watermark-free. Pro is {PRICES.proMonthly} / month or {PRICES.proYearly} / year, USD. {TAX_LINE}
         </p>
         <button type="button" className="btn btn-secondary" onClick={() => setDialog(null)}>
           Keep Free settings

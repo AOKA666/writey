@@ -47,11 +47,11 @@ export function OutputComparison() {
         <div className="compare-row">
           <figure className="compare-card">
             <figcaption className="compare-label">On-screen preview</figcaption>
-            <HandwritingSheet footer="Writey Preview Mode" />
+            <HandwritingSheet footer="Niblume Preview Mode" />
           </figure>
           <figure className="compare-card">
             <figcaption className="compare-label">Exported PDF page</figcaption>
-            <HandwritingSheet footer="Writey Page 1 (Exported PDF)" />
+            <HandwritingSheet footer="Niblume Page 1 (Exported PDF)" />
           </figure>
         </div>
       </div>

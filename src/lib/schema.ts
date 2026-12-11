@@ -25,7 +25,7 @@ export function webPageJsonLd(
 export function faqPageJsonLd() {
   return webPageJsonLd(
     "/faq",
-    "Frequently Asked Questions | Writey",
+    "Frequently Asked Questions | Niblume",
     [
       { name: "Home", path: "/" },
       { name: "FAQ", path: "/faq" },
@@ -37,7 +37,7 @@ export function faqPageJsonLd() {
 export function hindiPageJsonLd() {
   return webPageJsonLd(
     "/hindi",
-    "Convert Hindi Text to Handwriting | Writey",
+    "Convert Hindi Text to Handwriting | Niblume",
     [
       { name: "Home", path: "/" },
       { name: "Hindi", path: "/hindi" },
@@ -50,7 +50,7 @@ export function hindiPageJsonLd() {
 export function pricingJsonLd() {
   return webPageJsonLd(
     "/pricing",
-    "Pricing — Free and Pro Plans | Writey",
+    "Pricing — Free and Pro Plans | Niblume",
     [
       { name: "Home", path: "/" },
       { name: "Pricing", path: "/pricing" },

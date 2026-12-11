@@ -1,22 +1,22 @@
-# writey 工程交接（07 frontend + preview-grade 08 backend）
+# Niblume 工程交接（07 frontend + preview-grade 08 backend）
 
-- 项目：writey
+- 项目：Niblume
 - 日期：2026-11-14（Asia/Shanghai）
 - 代码：`/workspace/writey`
 - 分支：`main`（本地仓库，尚无 GitHub/Origin remote；未绑定自定义域名、未生产发布、未开通支付）
 - 实现 Commit SHA：见文末（本文件与 SEO 返修同一次提交）
-- 预览 URL：https://writey-preview.yanweijie2781.workers.dev （workers.dev 预览，不是生产域名；远程部署仍对应当前已上线的旧提交，本返修尚未远程发布）
+- 预览 URL：Cloudflare preview Worker（具体 workers.dev 地址不写入公开文档；不是生产域名）
 - 状态给中控：本文件只记录工程配置，不要宣布 QA GO、SEO GO 或 Compliance GO；本提交未执行生产部署、未绑域、未开通支付、未提交 GSC、未推送 GitHub。
 
 ## 一句话结论
 
-已按 Stitch Ink Desk 视觉稿与冻结文案/法律/路由/数据合同，在 `/workspace/writey` 落地 Vite + React + Cloudflare Worker/D1 站点：首页即编辑器，客户端 PDF/PNG 导出，支付始终 `payments_closed`。默认构建仍是预览/noindex；`[env.production]` 与 `npm run build:production` 使用已确认源 `https://text2handwriting.site` 和独立生产 D1。正式支付、分析厂商、法律主体仍为 `[待确认]`。手写字体按 SIL OFL 1.1 使用，不再标 Pending commercial licence。
+已按 Stitch Ink Desk 视觉稿与冻结文案/法律/路由/数据合同，在 `/workspace/writey` 落地 Vite + React + Cloudflare Worker/D1 站点：首页即编辑器，客户端 PDF/PNG 导出。默认构建为 Waffo 测试环境/noindex；`[env.production]` 与 `npm run build:production` 使用已确认源 `https://text2handwriting.site` 和独立生产 D1。分析厂商仍未启用；公开页面仅使用 Niblume 品牌与域名邮箱，不写入经营者个人身份。手写字体按相应开源许可证使用，不再标 Pending commercial licence。
 
 ## 构建了什么
 
 - **前端**：Vite 6 + React 18 + TypeScript。Ink Desk token（海军蓝 `#173044` / `#001B2E`，纸色 `#FEF9EF` / `#F3EEE4` / `#FBF7EE`，铜色 `#845325` / `#8C5A2B`，圆角 4px）。UI 字体 Newsreader + IBM Plex Sans，自托管于 `public/fonts/`，运行时不请求 Google Fonts 或 Material Symbols。图标为 SVG。
-- **页面**：`/`（H1 精确为 “Text to Handwriting Converter”，首屏 Hero+编辑器）、`/hindi`、`/pricing`、`/faq`、五张法律页（正文来自合规 markdown，含 Draft for review 横幅，无销售 CTA）、`/login`、`/register`、自定义 404（含 `/refund` 与全部法律链）。
-- **编辑器**：免登录；中英/印地语切换与双语占位；横线/空白/方格纸；边距、行距、墨色；`aesthetic_variation` 仅 `tilt` / `ink_pressure` / `drift`；Live 预览；客户端导出 PDF，多页 PNG 为 ZIP；Free 斜向 WRITEY 水印不盖文字。预览/导出 loading 与失败、Free/Pro 额度用尽、Pro 锁定样式、支付尚未开放等状态按冻结 CTA 文案实现。
+- **页面**：`/`（H1 精确为 “Text to Handwriting Converter”，首屏 Hero+编辑器）、`/hindi`、`/pricing`、`/faq`、五张已定稿法律页（正文来自合规 markdown，无销售 CTA）、`/login`、`/register`、自定义 404（含 `/refund` 与全部法律链）。
+- **编辑器**：免登录；中英/印地语切换与双语占位；横线/空白/方格纸；边距、行距、墨色；`aesthetic_variation` 仅 `tilt` / `ink_pressure` / `drift`；Live 预览；客户端导出 PDF，多页 PNG 为 ZIP；访客、Free 与 Pro 导出均无水印。预览/导出 loading 与失败、Free/Pro 额度用尽、Pro 锁定样式等状态按冻结 CTA 文案实现。
 - **预览级后端**：`worker/index.ts`（Hono）处理 308/301、`/robots.txt`、`/sitemap.xml`、自定义 HTTP 404、session/quota/auth/waitlist，以及永远返回 `payments_closed` 的 `/api/payments/checkout`。D1 schema 见 `migrations/0001_init.sql`。无 D1 或未迁移时前端走 `local_fallback`，编辑器仍可用。
 - **合同**：`contracts/data-contract.json`（schema、样例 payload、错误码、额度态、`payments_closed`、环境变量名）。
 - **分析**：事件助手 `preview_generated`、`export_pdf`、`export_png`、`language_switched`、`quota_hit`、`acceptable_use_clicked`；从不携带 `source_text`。未设置 `VITE_ANALYTICS_MEASUREMENT_ID` 时为文档化 no-op，不伪造 GA4 ID。
@@ -85,14 +85,14 @@ npx wrangler deploy --env production
 **远程 preview（已完成，2026-11-14 Asia/Shanghai）：**
 
 - 预览 Worker 名：`writey-preview`（默认 wrangler 配置）。`SITE_URL=""`。预览 D1：`writey-preview` / `4c3a2341-993a-4ed5-9e4e-67c48d9c912f`。
-- 预览 URL：https://writey-preview.yanweijie2781.workers.dev （本提交未重新部署预览站）。
+- 预览 URL：Cloudflare preview Worker（具体 workers.dev 地址不写入公开文档）。
 - 生产 Worker 名：`writey`（`[env.production]`）。`SITE_URL=https://text2handwriting.site`。生产 D1：`writey` / `10ef8a67-714f-4e6a-8037-9193085be4c4`。不要把预览 D1 当生产库，也不要把生产域名绑到预览 Worker。
 - 本提交只改仓库代码并做了本地烟测，没有 `wrangler deploy`、没有改 Cloudflare zone、没有开通支付。
 - 即使有人把预览 `SITE_URL` 设成 workers.dev，代码也会把它视为未确认。生产包在非官方 Host 上仍 noindex。
 
 ## 环境变量（只写名称）
 
-`CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_API_TOKEN`、`D1_DATABASE_BINDING`、`D1_DATABASE_ID`、`R2_BUCKET`、`R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`、`AUTH_SECRET`、`PAYMENT_PROVIDER`、`PAYMENT_SECRET_KEY`、`PAYMENT_WEBHOOK_SECRET`、`ANALYTICS_MEASUREMENT_ID`、`VITE_ANALYTICS_MEASUREMENT_ID`、`SITE_URL`、`VITE_SITE_URL`、`VITE_ENABLE_QA`。
+`CLOUDFLARE_ACCOUNT_ID`、`CLOUDFLARE_API_TOKEN`、`D1_DATABASE_BINDING`、`D1_DATABASE_ID`、`R2_BUCKET`、`R2_ACCESS_KEY_ID`、`R2_SECRET_ACCESS_KEY`、`AUTH_SECRET`、`GOOGLE_CLIENT_ID`、`GOOGLE_CLIENT_SECRET`、`PAYMENT_PROVIDER`、`PAYMENT_SECRET_KEY`、`PAYMENT_WEBHOOK_SECRET`、`ANALYTICS_MEASUREMENT_ID`、`VITE_ANALYTICS_MEASUREMENT_ID`、`SITE_URL`、`VITE_SITE_URL`、`VITE_ENABLE_QA`。
 
 支付相关名称仅占位，代码不收费。分析 ID 未设则为 no-op。
 
@@ -108,22 +108,22 @@ npx wrangler deploy --env production
 - `GET /api/session` 在 `npm run db:migrate:local` 后 `backend: "d1"`；迁移前为 `local_fallback`。
 - 自托管字体 200：`/fonts/fonts.css`、`newsreader-latin-400-normal.woff2`、`kalam-devanagari-400-normal.woff2`。
 
-本地可用 `npx wrangler dev --port 8787` 复现。远程预览：https://writey-preview.yanweijie2781.workers.dev 。对无自定义 UA 的部分客户端（例如默认 Python urllib）可能被 Cloudflare 边缘拦截为 403；带常规 UA 或本仓库 `npm run smoke` 为 200。
+本地可用 `npx wrangler dev --port 8787` 复现。远程预览使用 Cloudflare preview Worker，具体 workers.dev 地址不写入公开文档。对无自定义 UA 的部分客户端（例如默认 Python urllib）可能被 Cloudflare 边缘拦截为 403；带常规 UA 或本仓库 `npm run smoke` 为 200。
 
 ## 已知缺口
 
 - **无 Git 远程仓库**：代码只在本机 `/workspace/writey`。Cursor 不能代建 GitHub 仓库；需要学员/中控建空仓库并给 URL 后再 push。当前预览部署来自该本地 `main` 实现提交。
-- **预渲染正文已补（本次 SEO 返修）**：各路由初始 HTML 含 title/description、有效 robots、OG、`#writey-jsonld`，以及 `#root` 内的 H1、导语、关键 H2/短文、FAQ 短答、法律页全文（含 Draft for review 横幅）和页脚法律链（`/privacy` `/terms` `/cookie` `/refund` `/acceptable-use`）。`src/main.tsx` 仍用 `createRoot`，hydration 会替换静态 `#root`，这是预期行为。不是完整 SSR。
-- **Cookie 清单**：已将合规真源 `cookie-policy.md` 原样同步到 `src/content/legal/cookie.md`。预渲染 `/cookie` 含 `writey_guest`（180 天，Max-Age=15552000，HttpOnly; Secure; SameSite=Lax; Path=/，Essential）与 `writey_session`（退出时删除，30 天，Max-Age=2592000，同样安全属性，Essential）。分析、支付回跳、验证码等行仍为【PENDING CONFIRMATION】。Worker 现有 cookie 属性与清单一致，未改实现。不要宣布 Compliance GO。
-- **手写字体**：Newsreader、IBM Plex Sans、Caveat、Patrick Hand、Kalam、Dancing Script 均为 SIL OFL 1.1，许可证文件保留在 `public/fonts/licenses/`。UI 标注 `SIL OFL 1.1`。Dancing Script 有 Reserved Font Name，产品展示名仍为 Studio Loop。不得宣称 Hindi 一等商用字体已交付，也不得宣称支持手写克隆。Devanagari 品质限制仍写在 Hindi 页。
-- **分析/支付/法律主体/GST/退款窗口** 仍 `[待确认]`。生产域名已确认为 `text2handwriting.site`；联系邮箱为 `privacy@text2handwriting.site` 与 `support@text2handwriting.site`（本交接不声称邮箱路由已能收信）。
+- **预渲染正文已补（本次 SEO 返修）**：各路由初始 HTML 含 title/description、有效 robots、OG、`#writey-jsonld`，以及 `#root` 内的 H1、导语、关键 H2/短文、FAQ 短答、法律页全文和页脚法律链（`/privacy` `/terms` `/cookie` `/refund` `/acceptable-use`）。`src/main.tsx` 仍用 `createRoot`，hydration 会替换静态 `#root`，这是预期行为。不是完整 SSR。
+- **Cookie 清单**：`src/content/legal/cookie.md` 已按当前实现定稿。预渲染 `/cookie` 含 `writey_guest`（180 天，Max-Age=15552000，HttpOnly; Secure; SameSite=Lax; Path=/）、`writey_session`（退出时删除，30 天，Max-Age=2592000）以及三个 10 分钟 Google OAuth 完整性 cookie。当前未启用非必要分析或广告 cookie；Waffo 与 Google 自有域 cookie 由各自政策管理。
+- **手写字体**：UI/display 与 23 个手写样式字体均在 `public/fonts/` 自托管，许可证文件保留在 `public/fonts/licenses/`。大多数为 SIL OFL 1.1；Homemade Apple、Rock Salt 为 Apache 2.0。Reserved Font Names 使用产品别名（例如 Studio Loop、Copper Flourish）。不得宣称 Hindi 一等商用字体已交付，也不得宣称支持手写克隆。Devanagari 品质限制仍写在 Hindi 页。
+- **已确认**：支付服务商为 Waffo Pancake；首次 Pro 订阅在首笔扣款后 7 个自然日内且未完成成功 Pro 导出时可退款。生产域名为 `text2handwriting.site`；联系邮箱为 `privacy@text2handwriting.site` 与 `support@text2handwriting.site`。公开文档仅使用 Niblume 品牌，不记录经营者个人身份；仍需经营者自行确认适用的申报、税务与信息披露义务，并确保邮箱实际可收信。
 - `/faq` 与 `/refund` 已单独做窄屏 CSS（390px 无横向滚动意图）；未做真实设备截图（本任务在共享 box 上实现，无要求打开用户桌面）。
-- 账户为邮箱+密码的预览实现（PBKDF2 + D1），无 Google OAuth。登录失败在无 D1 时返回 503，访客路径不受阻。
+- 账户支持邮箱+密码（PBKDF2 + D1）及 Google OAuth（授权码 + PKCE + state）。需应用 `0002_google_oauth.sql` 并配置 `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET`；访客路径不受阻，访客、Free 与 Pro 下载均无水印；登录仅用于跨天保留额度及订阅 Pro。
 - 技术栈 Cloudflare-first 仍标 `[待确认]`。
 
 ## `[待确认]` 清单
 
-最终售价、退款窗口、GST/税务、支付服务商、法律主体、品牌展示名/Logo、分析厂商、导出 DPI、Pro 样式套数。
+适用的申报/税务与信息披露义务、品牌 Logo、未来分析厂商。Waffo 作为 MoR 负责结账侧适用税费；站点当前不启用分析厂商。
 
 ## 自检清单
 
@@ -140,7 +140,7 @@ npx wrangler deploy --env production
 - [x] 联系方式为 `privacy@text2handwriting.site` / `support@text2handwriting.site`，用户可见文案不再使用 `[DOMAIN]` 占位
 - [x] 无 Anti-Copy / Auto Mistake / 扫描伪装字段或卖点
 - [x] lint / typecheck / production build 通过
-- [x] 远程 preview URL：https://writey-preview.yanweijie2781.workers.dev （2026-11-14 Asia/Shanghai，`WRITEY_BASE` 烟测 65/65；`/api/session` 为 `backend: "d1"`；checkout 为 `payments_closed`）
+- [x] 远程 preview 使用 Cloudflare preview Worker，具体 workers.dev 地址不写入公开文档（Waffo 测试结账已端到端验证；生产模式本地烟测 303/303）
 - [ ] QA GO（不得由工程方宣布）
 
 ## 给下游的最小必要信息

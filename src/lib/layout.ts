@@ -8,11 +8,14 @@ export const A4_WIDTH_PX = A4_WIDTH_MM * MM_TO_PX;
 export const A4_HEIGHT_PX = A4_HEIGHT_MM * MM_TO_PX;
 
 /** Canonical preview/export layout size. Export paints this layout at a DPI scale. */
-export const PREVIEW_FONT_PX = 26;
+export const PREVIEW_FONT_PX = 30;
+export const MIN_FONT_SIZE_PX = 18;
+export const MAX_FONT_SIZE_PX = 40;
 
 export type EditorSettings = {
   language: "en" | "hi";
   styleId: string;
+  fontSize: number;
   paper: PaperType;
   ink: "blue" | "black" | "navy";
   marginTop: number;
@@ -27,13 +30,14 @@ export type EditorSettings = {
 export const DEFAULT_SETTINGS: EditorSettings = {
   language: "en",
   styleId: "oxford-cursive",
+  fontSize: PREVIEW_FONT_PX,
   paper: "lined",
   ink: "blue",
   marginTop: 18,
   marginRight: 16,
   marginBottom: 18,
   marginLeft: 20,
-  lineSpacing: 34,
+  lineSpacing: 38,
   variation: { tilt: 0.45, ink_pressure: 0.5, drift: 0.4 },
   variationEnabled: true,
 };

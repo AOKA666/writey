@@ -1,8 +1,8 @@
 {
   "$id": "https://text2handwriting.site/contracts/data-contract.json",
-  "title": "writey Data Contract (preview-grade)",
-  "version": "0.1.0",
-  "updated": "2026-11-14",
+  "title": "Niblume Data Contract (preview-grade)",
+  "version": "0.2.0",
+  "updated": "2026-12-07",
   "timezone_note": "Internal timestamps are ISO-8601 UTC. Display conversion to Asia/Shanghai is [待确认].",
   "domain": {
     "origin": "https://text2handwriting.site",
@@ -24,7 +24,7 @@
       "plan_id": "guest_free",
       "display_price": "$0",
       "pages_per_month": 8,
-      "watermark": true,
+      "watermark": false,
       "jobs_per_day": 2,
       "previews_per_day": 10,
       "pages_per_export": 8
@@ -33,7 +33,7 @@
       "plan_id": "free",
       "display_price": "$0",
       "pages_per_month": 8,
-      "watermark": true,
+      "watermark": false,
       "jobs_per_day": 2,
       "previews_per_day": 10,
       "pages_per_export": 8
@@ -110,12 +110,13 @@
     "previews_limit": 10,
     "pages_per_preview_limit": 8,
     "quota_reset_at": "2026-12-01T00:00:00.000Z",
-    "watermark": true,
+    "watermark": false,
     "payments_open": false,
-    "payments_state": "payments_closed"
+    "payments_state": "payments_closed",
+    "payment_provider": "none"
   },
   "api": {
-    "auth": "HttpOnly session cookie writey_session (optional). Guest cookie writey_guest. No Google OAuth in this preview.",
+    "auth": "HttpOnly session cookie writey_session (optional). Guest cookie writey_guest. Google OAuth uses authorization code + PKCE and links verified Google email identities to D1 users.",
     "source_text_policy": "Do not send source_text to any endpoint. The worker rejects it if present.",
     "endpoints": [
       {
@@ -137,6 +138,18 @@
         "auth": "none",
         "request": { "email": "user@example.com", "password": "********" },
         "response": { "ok": true, "entitlement": {}, "backend": "d1" }
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/google",
+        "auth": "none",
+        "notes": "Starts Google OAuth; optional same-origin returnTo query."
+      },
+      {
+        "method": "GET",
+        "path": "/api/auth/google/callback",
+        "auth": "short-lived OAuth state cookies",
+        "notes": "Google callback; creates the normal writey_session cookie."
       },
       {
         "method": "POST",
@@ -211,6 +224,8 @@
     "R2_ACCESS_KEY_ID",
     "R2_SECRET_ACCESS_KEY",
     "AUTH_SECRET",
+    "GOOGLE_CLIENT_ID",
+    "GOOGLE_CLIENT_SECRET",
     "PAYMENT_PROVIDER",
     "PAYMENT_SECRET_KEY",
     "PAYMENT_WEBHOOK_SECRET",

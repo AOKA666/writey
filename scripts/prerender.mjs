@@ -24,15 +24,15 @@ if (!existsSync(indexPath)) {
 
 const origin = confirmedProductionOrigin(process.env.VITE_SITE_URL || process.env.SITE_URL || "");
 const confirmed = Boolean(origin);
-const BRAND = "Writey";
+const BRAND = "Niblume";
 
 const pages = [
   {
     path: "/",
     file: "index.html",
-    title: "Text to Handwriting AI Converter | Writey",
+    title: "Text to Handwriting Converter | Niblume",
     description:
-      "Use text to handwriting ai to turn typed English or Hindi into handwriting-style pages. Preview, then download PDF or PNG. No account needed to start.",
+      "Turn typed English or Hindi text into handwriting-style pages. Preview the result, then download PDF or PNG. No account needed to start.",
     indexable: true,
     crumbs: [{ name: "Home", path: "/" }],
     jsonLd: "home",
@@ -40,9 +40,9 @@ const pages = [
   {
     path: "/hindi",
     file: "hindi/index.html",
-    title: "Convert Hindi Text to Handwriting | Writey",
+    title: "Convert Hindi Text to Handwriting | Niblume",
     description:
-      "Preview Hindi (Devanagari) text as handwriting-style pages, then export PDF or PNG. Use the same Writey editor for English. This is a language support page.",
+      "Preview Hindi (Devanagari) text as handwriting-style pages, then export PDF or PNG. Use the same Niblume editor for English. This is a language support page.",
     indexable: true,
     crumbs: [
       { name: "Home", path: "/" },
@@ -52,9 +52,9 @@ const pages = [
   {
     path: "/pricing",
     file: "pricing/index.html",
-    title: "Pricing — Free and Pro Plans | Writey",
+    title: "Pricing — Free and Pro Plans | Niblume",
     description:
-      "Compare Free and Pro plans for handwriting-style page export. Prices are shown in USD. Payments are not open yet. Applicable taxes will be shown at checkout.",
+      "Compare Free and Pro plans for handwriting-style page export. Prices are shown in USD. Monthly and yearly subscriptions are available. Applicable taxes will be shown at checkout.",
     indexable: true,
     crumbs: [
       { name: "Home", path: "/" },
@@ -64,9 +64,9 @@ const pages = [
   {
     path: "/faq",
     file: "faq/index.html",
-    title: "Frequently Asked Questions | Writey",
+    title: "Frequently Asked Questions | Niblume",
     description:
-      "Answers about Writey’s text to handwriting converter: accounts, English and Hindi, PDF and PNG export, plan limits, and acceptable use.",
+      "Answers about Niblume’s text to handwriting converter: accounts, English and Hindi, PDF and PNG export, plan limits, and acceptable use.",
     indexable: true,
     crumbs: [
       { name: "Home", path: "/" },
@@ -76,9 +76,9 @@ const pages = [
   {
     path: "/privacy",
     file: "privacy/index.html",
-    title: "Privacy Policy | Writey",
+    title: "Privacy Policy | Niblume",
     description:
-      "How Writey handles information for guest preview and export, optional accounts, and support. This draft is a product policy, not a legal certification.",
+      "How Niblume collects, uses, stores, and shares information for guest use, accounts, Google sign-in, subscriptions, and support.",
     indexable: true,
     crumbs: [
       { name: "Home", path: "/" },
@@ -88,9 +88,9 @@ const pages = [
   {
     path: "/terms",
     file: "terms/index.html",
-    title: "Terms of Use | Writey",
+    title: "Terms of Use | Niblume",
     description:
-      "Terms for using Writey, including guest use, plan limits, acceptable use, and accounts. This draft is not a lawyer’s opinion.",
+      "Terms for using Niblume, including accounts, plan limits, recurring Pro subscriptions, cancellation, refunds, and acceptable use.",
     indexable: true,
     crumbs: [
       { name: "Home", path: "/" },
@@ -100,9 +100,9 @@ const pages = [
   {
     path: "/cookie",
     file: "cookie/index.html",
-    title: "Cookie Policy | Writey",
+    title: "Cookie Policy | Niblume",
     description:
-      "How Writey uses essential cookies for sessions and quota, and how analytics cookies would work only if enabled. Vendor names are not yet confirmed.",
+      "How Niblume uses essential cookies and browser storage for guest quota, sessions, Google sign-in, and core functionality.",
     indexable: true,
     crumbs: [
       { name: "Home", path: "/" },
@@ -112,9 +112,9 @@ const pages = [
   {
     path: "/refund",
     file: "refund/index.html",
-    title: "Refund & Cancellation Policy | Writey",
+    title: "Refund & Cancellation Policy | Niblume",
     description:
-      "How Writey subscriptions may be cancelled and how refund requests are handled. The commercial refund window is still being confirmed.",
+      "How to cancel a Niblume Pro subscription and request an eligible refund, including the first-subscription 7-day refund conditions.",
     indexable: true,
     crumbs: [
       { name: "Home", path: "/" },
@@ -124,9 +124,9 @@ const pages = [
   {
     path: "/acceptable-use",
     file: "acceptable-use/index.html",
-    title: "Acceptable Use | Writey",
+    title: "Acceptable Use | Niblume",
     description:
-      "How you may use Writey’s text to handwriting tool, including allowed uses, academic integrity rules, and features we will not build.",
+      "How you may use Niblume’s text to handwriting tool, including allowed uses, academic integrity rules, and features we will not build.",
     indexable: true,
     crumbs: [
       { name: "Home", path: "/" },
@@ -136,7 +136,7 @@ const pages = [
   {
     path: "/login",
     file: "login/index.html",
-    title: "Log in | Writey",
+    title: "Log in | Niblume",
     description: "Log in to keep your monthly quota or upgrade to Pro.",
     indexable: false,
     crumbs: [
@@ -147,9 +147,9 @@ const pages = [
   {
     path: "/register",
     file: "register/index.html",
-    title: "Create account | Writey",
+    title: "Create account | Niblume",
     description:
-      "Create an account to keep quota across days and upgrade to Pro. You can still preview and complete a useful Free export without signing in.",
+      "Create an account to keep quota across days or subscribe to Pro. Guest and signed-in downloads are watermark-free.",
     indexable: false,
     crumbs: [
       { name: "Home", path: "/" },
@@ -159,7 +159,7 @@ const pages = [
   {
     path: "/404",
     file: "404.html",
-    title: "Page not found | Writey",
+    title: "Page not found | Niblume",
     description:
       "This page is not available. You can go back to the text to handwriting converter, or open Pricing, FAQ, or Acceptable Use.",
     indexable: false,
@@ -293,7 +293,7 @@ for (const page of pages) {
   const jsonLdTag = `<script type="application/ld+json" id="writey-jsonld">${jsonLd}</script>`;
   html = set(html, /<script type="application\/ld\+json" id="writey-jsonld">[\s\S]*?<\/script>/, jsonLdTag);
 
-  const body = pageBody(page.path);
+  const body = pageBody(page.path, { paymentsOpen: confirmed });
   if (!html.includes('<div id="root"></div>') && !html.includes('<div id="root">')) {
     console.error("Could not find #root in template for", page.path);
     process.exit(1);

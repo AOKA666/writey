@@ -96,24 +96,17 @@ export async function logout(): Promise<void> {
   }
 }
 
-export async function checkout(): Promise<{
-  ok: true;
-  state: "payments_closed";
-  message: string;
-}> {
-  try {
-    return await request("/api/payments/checkout", {
-      method: "POST",
-      body: "{}",
-    });
-  } catch {
-    return {
-      ok: true,
-      state: "payments_closed",
-      message:
-        "Payments are not open yet. We will not charge your account. You can keep using the Free plan or ask to be notified at support@text2handwriting.site.",
-    };
-  }
+export type CheckoutResult =
+  | { ok: true; state: "payments_closed"; payments_open: false; message: string }
+  | { ok: true; state: "checkout_ready"; payments_open: true; checkout_url: string };
+
+export async function checkout(
+  billingPeriod: "monthly" | "yearly",
+): Promise<CheckoutResult> {
+  return request<CheckoutResult>("/api/payments/checkout", {
+    method: "POST",
+    body: JSON.stringify({ billing_period: billingPeriod }),
+  });
 }
 
 export async function joinWaitlist(input: {

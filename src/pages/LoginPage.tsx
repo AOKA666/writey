@@ -1,18 +1,30 @@
 import { useState, type FormEvent } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Seo } from "@/components/Seo";
 import { webPageJsonLd } from "@/lib/schema";
 import { useSession } from "@/hooks/useSession";
+import { GoogleSignIn } from "@/components/GoogleSignIn";
+
+const GOOGLE_ERRORS: Record<string, string> = {
+  google_not_configured: "Google sign-in is not configured yet. Please use email and password.",
+  backend_unavailable: "Account storage is temporarily unavailable.",
+  google_cancelled: "Google sign-in was cancelled.",
+  google_state_invalid: "That Google sign-in request expired. Please try again.",
+  google_failed: "Google sign-in could not be completed. Please try again.",
+};
 
 export function LoginPage() {
   const { loginUser } = useSession();
+  const location = useLocation();
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [ok, setOk] = useState(false);
+  const oauthCode = new URLSearchParams(location.search).get("error");
+  const oauthError = oauthCode ? GOOGLE_ERRORS[oauthCode] ?? GOOGLE_ERRORS.google_failed : null;
 
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
@@ -30,7 +42,7 @@ export function LoginPage() {
     <>
       <Seo
         path="/login"
-        jsonLd={webPageJsonLd("/login", "Log in | Writey", [
+        jsonLd={webPageJsonLd("/login", "Log in | Niblume", [
           { name: "Home", path: "/" },
           { name: "Log in", path: "/login" },
         ])}
@@ -40,9 +52,12 @@ export function LoginPage() {
         <div className="desk-well auth-card">
           <h1 className="display-md" style={{ fontSize: 32, lineHeight: "40px" }}>Log in</h1>
           <p className="muted">
-            Log in to keep your monthly quota or upgrade to Pro.
+            Log in to keep your monthly quota across days or manage a Pro subscription. Downloads are watermark-free even without an account.
           </p>
           {ok ? <p>You’re signed in. Your plan limits now apply to this account.</p> : null}
+          <GoogleSignIn />
+          <div className="auth-divider"><span>or use email</span></div>
+          {oauthError ? <p className="form-error" role="alert">{oauthError}</p> : null}
           <form onSubmit={(e) => void onSubmit(e)}>
             <div className="field">
               <label htmlFor="login-email">Email</label>

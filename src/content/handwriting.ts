@@ -1,4 +1,4 @@
-/** Handwriting specimen catalogue. Faces are SIL OFL 1.1 unless noted. Dancing Script is shown as Studio Loop (Reserved Font Name). Homemade Apple is Apache License 2.0 and is shown as Orchard Script. */
+/** Handwriting specimen catalogue. Faces are SIL OFL 1.1 unless noted. Reserved Font Names use product aliases; Apache 2.0 faces are labelled explicitly. */
 
 export type ScriptSupport = "latin" | "devanagari" | "both";
 
@@ -101,6 +101,70 @@ export const HANDWRITING_STYLES: HandwritingStyle[] = [
     script: "latin",
     plan: "free",
     licenceLabel: "SIL OFL 1.1",
+  },
+  {
+    id: "journal-scrawl",
+    name: "Journal Scrawl",
+    fontFamily: "Reenie Beanie, cursive",
+    script: "latin",
+    plan: "pro",
+    licenceLabel: "SIL OFL 1.1",
+  },
+  {
+    id: "blue-letter",
+    name: "Blue Letter",
+    fontFamily: "Nothing You Could Do, cursive",
+    script: "latin",
+    plan: "pro",
+    licenceLabel: "SIL OFL 1.1",
+  },
+  {
+    id: "campus-cursive",
+    name: "Campus Cursive",
+    fontFamily: "Cedarville Cursive, cursive",
+    script: "latin",
+    plan: "pro",
+    licenceLabel: "SIL OFL 1.1",
+  },
+  {
+    id: "looseleaf-ink",
+    name: "Looseleaf Ink",
+    fontFamily: "Zeyada, cursive",
+    script: "latin",
+    plan: "pro",
+    licenceLabel: "SIL OFL 1.1",
+  },
+  {
+    id: "morning-script",
+    name: "Morning Script",
+    fontFamily: "La Belle Aurore, cursive",
+    script: "latin",
+    plan: "pro",
+    licenceLabel: "SIL OFL 1.1",
+  },
+  {
+    id: "copper-flourish",
+    name: "Copper Flourish",
+    fontFamily: "Sacramento, cursive",
+    script: "latin",
+    plan: "pro",
+    licenceLabel: "SIL OFL 1.1",
+  },
+  {
+    id: "velvet-signature",
+    name: "Velvet Signature",
+    fontFamily: "Allura, cursive",
+    script: "latin",
+    plan: "pro",
+    licenceLabel: "SIL OFL 1.1",
+  },
+  {
+    id: "marker-notes",
+    name: "Marker Notes",
+    fontFamily: "Rock Salt, cursive",
+    script: "latin",
+    plan: "pro",
+    licenceLabel: "Apache License 2.0",
   },
   {
     id: "studio-loop",

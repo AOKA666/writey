@@ -1,6 +1,12 @@
 import { Hono, type Context } from "hono";
 import { setCookie, getCookie, deleteCookie } from "hono/cookie";
 import {
+  WaffoPancake,
+  WaffoPancakeError,
+  WebhookEventType,
+  type WebhookEventData,
+} from "@waffo/pancake-ts";
+import {
   ACCOUNT_ALIASES_301,
   INDEXABLE_PATHS,
   LEGAL_ALIASES_308,
@@ -25,7 +31,16 @@ export interface Env {
   DB?: D1Database;
   SITE_URL?: string;
   AUTH_SECRET?: string;
+  GOOGLE_CLIENT_ID?: string;
+  GOOGLE_CLIENT_SECRET?: string;
   ANALYTICS_MEASUREMENT_ID?: string;
+  PAYMENT_PROVIDER?: "waffo";
+  WAFFO_MODE?: "test" | "prod";
+  WAFFO_MERCHANT_ID?: string;
+  WAFFO_PRIVATE_KEY_BASE64?: string;
+  WAFFO_STORE_ID?: string;
+  WAFFO_MONTHLY_PRODUCT_ID?: string;
+  WAFFO_YEARLY_PRODUCT_ID?: string;
 }
 
 type Variables = { sessionId?: string };
@@ -34,6 +49,9 @@ const app = new Hono<{ Bindings: Env; Variables: Variables }>();
 
 const COOKIE = "writey_session";
 const GUEST = "writey_guest";
+const GOOGLE_OAUTH_STATE = "writey_google_state";
+const GOOGLE_OAUTH_VERIFIER = "writey_google_verifier";
+const GOOGLE_OAUTH_RETURN = "writey_google_return";
 
 function productionOrigin(env: Env): string | null {
   return confirmedProductionOrigin(env.SITE_URL);
@@ -95,23 +113,25 @@ function resetAt(period: string): string {
   return new Date(Date.UTC(y, m, 1)).toISOString();
 }
 
-function limits(plan: string) {
+function limits(plan: string, _signedIn = false) {
   const pro = plan === "pro";
   return {
     pages_limit: pro ? 150 : 8,
     jobs_limit: pro ? 10 : 2,
     previews_limit: pro ? 50 : 10,
     pages_per_preview_limit: pro ? 20 : 8,
-    watermark: !pro,
+    // Free and Pro exports are watermark-free, including guest Free exports.
+    watermark: false,
   };
 }
 
 function defaultEntitlement(partial: Record<string, unknown> = {}) {
   const plan = String(partial.plan_id ?? "guest_free");
+  const signedIn = Boolean(partial.signed_in);
   const period = monthKey();
   return {
     subject_id: partial.subject_id ?? "guest:anonymous",
-    signed_in: Boolean(partial.signed_in),
+    signed_in: signedIn,
     email: (partial.email as string | null) ?? null,
     plan_id: plan,
     period_yyyy_mm: period,
@@ -121,7 +141,18 @@ function defaultEntitlement(partial: Record<string, unknown> = {}) {
     quota_reset_at: resetAt(period),
     payments_open: false as const,
     payments_state: "payments_closed" as const,
-    ...limits(plan),
+    ...limits(plan, signedIn),
+  };
+}
+
+function withPaymentState(env: Env, entitlement: ReturnType<typeof defaultEntitlement>) {
+  const provider = activePaymentProvider(env);
+  const open = provider !== "none";
+  return {
+    ...entitlement,
+    payments_open: open,
+    payments_state: open ? ("payments_open" as const) : ("payments_closed" as const),
+    payment_provider: provider,
   };
 }
 
@@ -171,7 +202,7 @@ async function loadEntitlement(env: Env, userId: string | null, guestId: string 
       }
     }
     if (!row) {
-      const lim = limits(plan);
+      const lim = limits(plan, Boolean(userId));
       await env.DB.prepare(
         `INSERT INTO entitlements (subject_id, plan_id, period_yyyy_mm, pages_used, jobs_used_today, previews_used_today, usage_day, quota_reset_at, updated_at)
          VALUES (?, ?, ?, 0, 0, 0, ?, ?, ?)`,
@@ -214,6 +245,64 @@ async function loadEntitlement(env: Env, userId: string | null, guestId: string 
 
 type AppContext = Context<{ Bindings: Env; Variables: Variables }>;
 
+function base64Url(bytes: Uint8Array): string {
+  let binary = "";
+  for (const byte of bytes) binary += String.fromCharCode(byte);
+  return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/g, "");
+}
+
+function randomBase64Url(byteLength = 32): string {
+  return base64Url(crypto.getRandomValues(new Uint8Array(byteLength)));
+}
+
+async function sha256Base64Url(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(value));
+  return base64Url(new Uint8Array(digest));
+}
+
+function safeReturnTo(value: string | undefined): string {
+  if (
+    !value ||
+    value.length > 512 ||
+    !value.startsWith("/") ||
+    value.startsWith("//") ||
+    value.includes("\\") ||
+    value.toLowerCase().includes("%5c")
+  ) {
+    return "/#editor";
+  }
+  const base = new URL("https://niblume.invalid");
+  const parsed = new URL(value, base);
+  if (parsed.origin !== base.origin) return "/#editor";
+  return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+}
+
+function googleCallbackUrl(c: AppContext): string {
+  return `${new URL(c.req.url).origin}/api/auth/google/callback`;
+}
+
+function googleFailure(c: AppContext, code: string) {
+  return c.redirect(`/login?error=${encodeURIComponent(code)}`, 302);
+}
+
+async function createUserSession(c: AppContext, userId: string): Promise<void> {
+  const sessionId = crypto.randomUUID();
+  const now = new Date().toISOString();
+  const expires = new Date(Date.now() + 1000 * 60 * 60 * 24 * 30).toISOString();
+  await c.env.DB!.prepare(
+    "INSERT INTO sessions (session_id, user_id, guest_id, created_at, expires_at) VALUES (?, ?, NULL, ?, ?)",
+  )
+    .bind(sessionId, userId, now, expires)
+    .run();
+  setCookie(c, COOKIE, sessionId, {
+    httpOnly: true,
+    secure: true,
+    sameSite: "Lax",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 30,
+  });
+}
+
 async function resolveSession(c: AppContext) {
   const sessionId = getCookie(c, COOKIE);
   const guestExisting = getCookie(c, GUEST);
@@ -234,6 +323,39 @@ async function resolveSession(c: AppContext) {
     email = user?.email ?? null;
   }
   return { userId: row.user_id, guestId: row.guest_id ?? guestExisting ?? null, email };
+}
+
+function waffoConfigured(env: Env): boolean {
+  return Boolean(
+    env.WAFFO_MODE && env.WAFFO_MERCHANT_ID && env.WAFFO_PRIVATE_KEY_BASE64 && env.WAFFO_STORE_ID &&
+      env.WAFFO_MONTHLY_PRODUCT_ID && env.WAFFO_YEARLY_PRODUCT_ID,
+  );
+}
+
+function activePaymentProvider(env: Env): "none" | "waffo" {
+  return env.PAYMENT_PROVIDER === "waffo" && waffoConfigured(env) ? "waffo" : "none";
+}
+
+function decodeBase64Utf8(value: string): string {
+  const binary = atob(value.replace(/\s+/g, ""));
+  const bytes = Uint8Array.from(binary, (character) => character.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function waffoClient(env: Env): WaffoPancake {
+  if (!waffoConfigured(env)) throw new Error("Waffo Pancake is not configured.");
+  return new WaffoPancake({
+    merchantId: env.WAFFO_MERCHANT_ID!,
+    privateKey: decodeBase64Utf8(env.WAFFO_PRIVATE_KEY_BASE64!),
+    environment: env.WAFFO_MODE!,
+  });
+}
+
+function waffoErrorMessage(error: unknown): string {
+  if (error instanceof WaffoPancakeError) {
+    return error.errors.map((item) => item.message).filter(Boolean).join("; ").slice(0, 240) || error.message;
+  }
+  return error instanceof Error ? error.message.slice(0, 240) : "Waffo Pancake request failed.";
 }
 
 function attachGuest(c: Parameters<typeof setCookie>[0], guestId: string) {
@@ -257,6 +379,131 @@ app.use("*", async (c, next) => {
   return next();
 });
 
+app.get("/api/auth/google", async (c) => {
+  if (!c.env.GOOGLE_CLIENT_ID || !c.env.GOOGLE_CLIENT_SECRET) {
+    return googleFailure(c, "google_not_configured");
+  }
+  if (!c.env.DB) return googleFailure(c, "backend_unavailable");
+
+  const state = randomBase64Url();
+  const verifier = randomBase64Url(48);
+  const challenge = await sha256Base64Url(verifier);
+  const returnTo = safeReturnTo(c.req.query("returnTo"));
+  const shortCookie = {
+    httpOnly: true,
+    secure: true,
+    sameSite: "Lax" as const,
+    path: "/",
+    maxAge: 10 * 60,
+  };
+  setCookie(c, GOOGLE_OAUTH_STATE, state, shortCookie);
+  setCookie(c, GOOGLE_OAUTH_VERIFIER, verifier, shortCookie);
+  setCookie(c, GOOGLE_OAUTH_RETURN, returnTo, shortCookie);
+
+  const authorize = new URL("https://accounts.google.com/o/oauth2/v2/auth");
+  authorize.searchParams.set("client_id", c.env.GOOGLE_CLIENT_ID);
+  authorize.searchParams.set("redirect_uri", googleCallbackUrl(c));
+  authorize.searchParams.set("response_type", "code");
+  authorize.searchParams.set("scope", "openid email profile");
+  authorize.searchParams.set("state", state);
+  authorize.searchParams.set("code_challenge", challenge);
+  authorize.searchParams.set("code_challenge_method", "S256");
+  authorize.searchParams.set("prompt", "select_account");
+  return c.redirect(authorize.toString(), 302);
+});
+
+app.get("/api/auth/google/callback", async (c) => {
+  const clearOauthCookies = () => {
+    deleteCookie(c, GOOGLE_OAUTH_STATE, { path: "/" });
+    deleteCookie(c, GOOGLE_OAUTH_VERIFIER, { path: "/" });
+    deleteCookie(c, GOOGLE_OAUTH_RETURN, { path: "/" });
+  };
+  const expectedState = getCookie(c, GOOGLE_OAUTH_STATE);
+  const verifier = getCookie(c, GOOGLE_OAUTH_VERIFIER);
+  const returnTo = safeReturnTo(getCookie(c, GOOGLE_OAUTH_RETURN));
+  const state = c.req.query("state");
+  const code = c.req.query("code");
+  const oauthError = c.req.query("error");
+
+  if (oauthError) {
+    clearOauthCookies();
+    return googleFailure(c, oauthError === "access_denied" ? "google_cancelled" : "google_failed");
+  }
+  if (!c.env.GOOGLE_CLIENT_ID || !c.env.GOOGLE_CLIENT_SECRET || !c.env.DB) {
+    clearOauthCookies();
+    return googleFailure(c, "google_not_configured");
+  }
+  if (!state || !expectedState || state !== expectedState || !code || !verifier) {
+    clearOauthCookies();
+    return googleFailure(c, "google_state_invalid");
+  }
+
+  try {
+    const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        client_id: c.env.GOOGLE_CLIENT_ID,
+        client_secret: c.env.GOOGLE_CLIENT_SECRET,
+        code,
+        code_verifier: verifier,
+        grant_type: "authorization_code",
+        redirect_uri: googleCallbackUrl(c),
+      }),
+    });
+    if (!tokenResponse.ok) throw new Error("token_exchange_failed");
+    const tokens = (await tokenResponse.json()) as { access_token?: string };
+    if (!tokens.access_token) throw new Error("missing_access_token");
+
+    const profileResponse = await fetch("https://openidconnect.googleapis.com/v1/userinfo", {
+      headers: { Authorization: `Bearer ${tokens.access_token}` },
+    });
+    if (!profileResponse.ok) throw new Error("profile_failed");
+    const profile = (await profileResponse.json()) as {
+      sub?: string;
+      email?: string;
+      email_verified?: boolean;
+    };
+    const email = profile.email?.trim().toLowerCase();
+    if (!profile.sub || !email || profile.email_verified !== true) {
+      throw new Error("unverified_google_email");
+    }
+
+    const linked = await c.env.DB.prepare(
+      "SELECT user_id FROM oauth_accounts WHERE provider = 'google' AND provider_subject = ?",
+    )
+      .bind(profile.sub)
+      .first<{ user_id: string }>();
+    let userId = linked?.user_id;
+    const now = new Date().toISOString();
+    if (!userId) {
+      const existing = await c.env.DB.prepare("SELECT user_id FROM users WHERE email = ?")
+        .bind(email)
+        .first<{ user_id: string }>();
+      userId = existing?.user_id ?? crypto.randomUUID();
+      if (!existing) {
+        await c.env.DB.prepare(
+          "INSERT INTO users (user_id, email, password_hash, password_salt, plan_id, created_at, updated_at) VALUES (?, ?, '', '', 'free', ?, ?)",
+        )
+          .bind(userId, email, now, now)
+          .run();
+      }
+      await c.env.DB.prepare(
+        "INSERT OR IGNORE INTO oauth_accounts (provider, provider_subject, user_id, email, created_at) VALUES ('google', ?, ?, ?, ?)",
+      )
+        .bind(profile.sub, userId, email, now)
+        .run();
+    }
+
+    await createUserSession(c, userId);
+    clearOauthCookies();
+    return c.redirect(returnTo, 302);
+  } catch {
+    clearOauthCookies();
+    return googleFailure(c, "google_failed");
+  }
+});
+
 app.get("/api/session", async (c) => {
   let guestId = getCookie(c, GUEST);
   if (!guestId) {
@@ -265,7 +512,7 @@ app.get("/api/session", async (c) => {
   }
   const sess = await resolveSession(c);
   const { entitlement, backend } = await loadEntitlement(c.env, sess.userId, sess.guestId ?? guestId, sess.email);
-  return c.json({ ok: true, entitlement, backend });
+  return c.json({ ok: true, entitlement: withPaymentState(c.env, entitlement), backend });
 });
 
 app.post("/api/auth/register", async (c) => {
@@ -289,22 +536,9 @@ app.post("/api/auth/register", async (c) => {
   )
     .bind(userId, email, hash, [...salt].map((b) => b.toString(16).padStart(2, "0")).join(""), now, now)
     .run();
-  const sessionId = crypto.randomUUID();
-  const expires = new Date(Date.now() + 1000 * 60 * 60 * 24 * 30).toISOString();
-  await c.env.DB.prepare(
-    "INSERT INTO sessions (session_id, user_id, guest_id, created_at, expires_at) VALUES (?, ?, NULL, ?, ?)",
-  )
-    .bind(sessionId, userId, now, expires)
-    .run();
-  setCookie(c, COOKIE, sessionId, {
-    httpOnly: true,
-    secure: true,
-    sameSite: "Lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  await createUserSession(c, userId);
   const { entitlement, backend } = await loadEntitlement(c.env, userId, null, email);
-  return c.json({ ok: true, entitlement, backend });
+  return c.json({ ok: true, entitlement: withPaymentState(c.env, entitlement), backend });
 });
 
 app.post("/api/auth/login", async (c) => {
@@ -320,26 +554,14 @@ app.post("/api/auth/login", async (c) => {
   )
     .bind(email ?? "")
     .first<{ user_id: string; email: string; password_hash: string; password_salt: string }>();
-  if (!user) return jsonError(c, "invalid_credentials", "Email or password is incorrect.", 401);
+  if (!user || !user.password_hash || !user.password_salt) {
+    return jsonError(c, "invalid_credentials", "Email or password is incorrect. If you created this account with Google, continue with Google instead.", 401);
+  }
   const hash = await pbkdf2(password, hexToBytes(user.password_salt));
   if (hash !== user.password_hash) return jsonError(c, "invalid_credentials", "Email or password is incorrect.", 401);
-  const sessionId = crypto.randomUUID();
-  const now = new Date().toISOString();
-  const expires = new Date(Date.now() + 1000 * 60 * 60 * 24 * 30).toISOString();
-  await c.env.DB.prepare(
-    "INSERT INTO sessions (session_id, user_id, guest_id, created_at, expires_at) VALUES (?, ?, NULL, ?, ?)",
-  )
-    .bind(sessionId, user.user_id, now, expires)
-    .run();
-  setCookie(c, COOKIE, sessionId, {
-    httpOnly: true,
-    secure: true,
-    sameSite: "Lax",
-    path: "/",
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  await createUserSession(c, user.user_id);
   const { entitlement, backend } = await loadEntitlement(c.env, user.user_id, null, user.email);
-  return c.json({ ok: true, entitlement, backend });
+  return c.json({ ok: true, entitlement: withPaymentState(c.env, entitlement), backend });
 });
 
 app.post("/api/auth/logout", async (c) => {
@@ -393,17 +615,175 @@ app.post("/api/quota/consume", async (c) => {
       )
       .run();
   }
-  return c.json({ ok: true, entitlement: ent, backend: loaded.backend });
+  return c.json({ ok: true, entitlement: withPaymentState(c.env, ent), backend: loaded.backend });
 });
 
 app.post("/api/payments/checkout", async (c) => {
-  return c.json({
-    ok: true,
-    state: "payments_closed",
-    payments_open: false,
-    message:
-      `Payments are not open yet. We will not charge your account. You can keep using the Free plan or ask to be notified at ${SUPPORT_EMAIL}.`,
-  });
+  const session = await resolveSession(c);
+  if (!session.userId || !session.email) return jsonError(c, "login_required", "Log in before starting checkout.", 401);
+  if (!c.env.DB) return jsonError(c, "backend_unavailable", "Payments require the account database.", 503);
+  const provider = activePaymentProvider(c.env);
+  if (provider === "none") {
+    return c.json({ ok: true, state: "payments_closed", payments_open: false,
+      message: `Payments are not open yet. You can keep using the Free plan or contact ${SUPPORT_EMAIL}.` });
+  }
+  const body = await c.req.json<{ billing_period?: string }>().catch(() => ({} as { billing_period?: string }));
+  const billingPeriod = body.billing_period === "monthly" ? "monthly" : "yearly";
+  const origin = productionOrigin(c.env) ?? new URL(c.req.url).origin;
+  const productId = billingPeriod === "monthly" ? c.env.WAFFO_MONTHLY_PRODUCT_ID! : c.env.WAFFO_YEARLY_PRODUCT_ID!;
+  try {
+    const checkout = await waffoClient(c.env).checkout.authenticated.create({
+      productId,
+      currency: "USD",
+      buyerIdentity: session.userId,
+      buyerEmail: session.email,
+      orderMerchantExternalId: `niblume-${crypto.randomUUID()}`,
+      successUrl: `${origin}/pricing?checkout=success`,
+      metadata: {
+        user_id: session.userId,
+        plan_id: "pro",
+        billing_period: billingPeriod,
+        product_id: productId,
+      },
+    });
+    return c.json({ ok: true, state: "checkout_ready", payments_open: true, checkout_url: checkout.checkoutUrl });
+  } catch (error) {
+    return jsonError(c, "checkout_unavailable", `Waffo Pancake rejected checkout: ${waffoErrorMessage(error)}`, 502);
+  }
+});
+
+app.get("/api/payments/portal", async (c) => {
+  const session = await resolveSession(c);
+  if (!session.userId) return c.redirect("/login?returnTo=%2Fpricing", 302);
+  if (activePaymentProvider(c.env) !== "waffo") {
+    return jsonError(c, "portal_unavailable", "Subscription management is not available for the active payment provider.", 503);
+  }
+  try {
+    const { portalUrl } = await waffoClient(c.env).auth.createCustomerPortalLink({
+      storeId: c.env.WAFFO_STORE_ID!,
+      buyerIdentity: session.userId,
+    });
+    c.header("Cache-Control", "no-store");
+    c.header("Referrer-Policy", "no-referrer");
+    return c.redirect(portalUrl, 302);
+  } catch (error) {
+    return jsonError(c, "portal_unavailable", `Waffo Pancake customer portal failed: ${waffoErrorMessage(error)}`, 502);
+  }
+});
+
+app.post("/api/payments/waffo/webhook", async (c) => {
+  const rawBody = await c.req.text();
+  const signature = c.req.header("X-Waffo-Signature");
+  if (!signature) return jsonError(c, "invalid_signature", "Missing Waffo webhook signature.", 401);
+  if (!c.env.DB) return jsonError(c, "backend_unavailable", "Payments require the account database.", 503);
+  if (!waffoConfigured(c.env)) return jsonError(c, "provider_not_configured", "Waffo Pancake is not configured.", 503);
+
+  let event;
+  try {
+    event = waffoClient(c.env).webhooks.verify<WebhookEventData>(rawBody, signature, {
+      environment: c.env.WAFFO_MODE!,
+    });
+  } catch {
+    return jsonError(c, "invalid_signature", "Invalid or expired Waffo webhook signature.", 401);
+  }
+  if (event.mode !== c.env.WAFFO_MODE || event.storeId !== c.env.WAFFO_STORE_ID) {
+    return jsonError(c, "invalid_event_scope", "Webhook environment or store does not match Niblume.", 400);
+  }
+  if (!event.eventType || !event.eventId || !event.data?.orderId) {
+    return jsonError(c, "invalid_event", "Invalid Waffo webhook event.", 400);
+  }
+
+  const duplicate = await c.env.DB.prepare(
+    "SELECT event_id FROM waffo_payment_events WHERE mode = ? AND store_id = ? AND event_type = ? AND event_id = ?",
+  ).bind(event.mode, event.storeId, event.eventType, event.eventId).first<{ event_id: string }>();
+  if (duplicate) return c.json({ ok: true, duplicate: true });
+
+  const data = event.data;
+  const linked = await c.env.DB.prepare(
+    "SELECT user_id, product_id FROM waffo_subscriptions WHERE order_id = ? AND store_id = ? AND mode = ?",
+  ).bind(data.orderId, event.storeId, event.mode).first<{ user_id: string; product_id: string | null }>();
+  const metadataUserId = data.orderMetadata?.user_id;
+  const identityUserId = data.merchantProvidedBuyerIdentity;
+  if (metadataUserId && identityUserId && metadataUserId !== identityUserId) {
+    return jsonError(c, "identity_mismatch", "Signed Waffo customer identifiers do not match.", 400);
+  }
+  const userId = identityUserId ?? metadataUserId ?? linked?.user_id;
+  const now = new Date().toISOString();
+  const eventInsert = c.env.DB.prepare(
+    `INSERT INTO waffo_payment_events (mode, store_id, event_type, event_id, user_id, order_id, received_at)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`,
+  ).bind(event.mode, event.storeId, event.eventType, event.eventId, userId ?? null, data.orderId, now);
+
+  if (!userId) {
+    await eventInsert.run();
+    return c.json({ ok: true, ignored: "user_not_linked" });
+  }
+  const user = await c.env.DB.prepare("SELECT user_id FROM users WHERE user_id = ?")
+    .bind(userId).first<{ user_id: string }>();
+  if (!user) {
+    await eventInsert.run();
+    return c.json({ ok: true, ignored: "user_not_found" });
+  }
+
+  const productId = data.orderMetadata?.product_id ?? linked?.product_id ?? null;
+  const allowedProduct = productId === c.env.WAFFO_MONTHLY_PRODUCT_ID || productId === c.env.WAFFO_YEARLY_PRODUCT_ID;
+  const subscriptionDomainEvent = event.eventType.startsWith("subscription.") &&
+    event.eventType !== WebhookEventType.SubscriptionPaymentSucceeded;
+  const statements: D1PreparedStatement[] = [eventInsert];
+  if (subscriptionDomainEvent) {
+    statements.push(c.env.DB.prepare(
+      `INSERT INTO waffo_subscriptions
+       (user_id, order_id, store_id, mode, product_id, billing_period, status, current_period_end, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(user_id) DO UPDATE SET order_id = excluded.order_id, store_id = excluded.store_id,
+       mode = excluded.mode, product_id = COALESCE(excluded.product_id, waffo_subscriptions.product_id),
+       billing_period = COALESCE(excluded.billing_period, waffo_subscriptions.billing_period),
+       status = excluded.status,
+       current_period_end = COALESCE(excluded.current_period_end, waffo_subscriptions.current_period_end),
+       updated_at = excluded.updated_at`,
+    ).bind(
+      userId,
+      data.orderId,
+      event.storeId,
+      event.mode,
+      productId,
+      data.billingPeriod ?? data.orderMetadata?.billing_period ?? null,
+      data.orderStatus ?? event.eventType.replace("subscription.", ""),
+      data.currentPeriodEnd ?? null,
+      now,
+      now,
+    ));
+  }
+
+  const grantsPro = allowedProduct && [
+    WebhookEventType.SubscriptionActivated,
+    WebhookEventType.SubscriptionRenewed,
+    WebhookEventType.SubscriptionRecovered,
+    WebhookEventType.SubscriptionPlanChanged,
+    WebhookEventType.SubscriptionUncanceled,
+  ].includes(event.eventType as WebhookEventType);
+  const revokesPro = allowedProduct && [
+    WebhookEventType.SubscriptionCanceled,
+    WebhookEventType.RefundSucceeded,
+  ].includes(event.eventType as WebhookEventType);
+  if (grantsPro || revokesPro) {
+    const plan = grantsPro ? "pro" : "free";
+    statements.push(
+      c.env.DB.prepare("UPDATE users SET plan_id = ?, updated_at = ? WHERE user_id = ?").bind(plan, now, userId),
+      c.env.DB.prepare("UPDATE entitlements SET plan_id = ?, updated_at = ? WHERE subject_id = ?").bind(plan, now, userId),
+    );
+  }
+
+  try {
+    await c.env.DB.batch(statements);
+  } catch (error) {
+    const racedDuplicate = await c.env.DB.prepare(
+      "SELECT event_id FROM waffo_payment_events WHERE mode = ? AND store_id = ? AND event_type = ? AND event_id = ?",
+    ).bind(event.mode, event.storeId, event.eventType, event.eventId).first<{ event_id: string }>();
+    if (racedDuplicate) return c.json({ ok: true, duplicate: true });
+    throw error;
+  }
+  return c.json({ ok: true });
 });
 
 app.post("/api/waitlist", async (c) => {
@@ -509,7 +889,13 @@ app.all("*", async (c) => {
   }
 
   // Static files (assets, fonts, favicon, prerendered HTML)
-  if (path.startsWith("/assets/") || path.startsWith("/fonts/") || path === "/favicon.svg" || path === "/favicon.ico") {
+  if (
+    path.startsWith("/assets/") ||
+    path.startsWith("/fonts/") ||
+    path.startsWith("/handwriting-styles/") ||
+    path === "/favicon.svg" ||
+    path === "/favicon.ico"
+  ) {
     return c.env.ASSETS.fetch(c.req.raw);
   }
 

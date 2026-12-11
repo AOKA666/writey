@@ -14,7 +14,7 @@ export function HindiPage() {
         <div className="hero-block">
           <h1 className="display-md">Convert Hindi text to handwriting</h1>
           <p className="lede">
-            Type or paste Hindi in Devanagari, preview a handwriting-style page, and export PDF or PNG. This page explains Hindi support in the same Writey editor.
+            Type or paste Hindi in Devanagari, preview a handwriting-style page, and export PDF or PNG. This page explains Hindi support in the same Niblume editor.
           </p>
           <div className="btn-row" style={{ marginTop: "1rem" }}>
             <Link className="btn btn-primary" to="/#editor?lang=hi">
@@ -36,7 +36,7 @@ export function HindiPage() {
           <div className="copy-stack-block">
             <h2>Devanagari support</h2>
             <p className="prose-muted">
-              Writey can preview and export Hindi text written in Devanagari. The handwriting style should look handwritten, not like a plain print font dropped onto the page. English remains available in the same editor.
+              Niblume can preview and export Hindi text written in Devanagari. The handwriting style should look handwritten, not like a plain print font dropped onto the page. English remains available in the same editor.
             </p>
             <p className="prose-muted">
               Specimen fonts are licensed under SIL OFL 1.1. Devanagari quality is still a limitation of these specimens. Do not treat Hindi first-class commercial fonts as already delivered, and do not treat handwriting cloning as supported.
@@ -52,7 +52,7 @@ export function HindiPage() {
             <div>
               <h2>Export PDF or PNG</h2>
               <p className="prose-muted">
-                When the preview looks right, download PDF or PNG from this online editor. Free exports include a visible brand watermark. Pro removes the watermark and uses higher export quality.
+                When the preview looks right, download a watermark-free PDF or PNG from this online editor, including as a guest. Pro also uses higher export quality.
               </p>
             </div>
           </div>

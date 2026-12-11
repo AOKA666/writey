@@ -6,6 +6,7 @@ import {
   A4_HEIGHT_MM,
   A4_WIDTH_MM,
   DEFAULT_SETTINGS,
+  MAX_FONT_SIZE_PX,
   MM_TO_PX,
   PREVIEW_FONT_PX,
   wrapAndPaginate,
@@ -15,7 +16,7 @@ const SAMPLE =
   "These are my personal lecture notes from today's history revision. I want to keep a handwritten copy in my journal.";
 const MUST_CONTAIN = "today's history revision. I want to";
 
-function layoutWithMeasure(measure, widthMm = A4_WIDTH_MM) {
+function layoutWithMeasure(measure, widthMm = A4_WIDTH_MM, fontSizePx = PREVIEW_FONT_PX) {
   return wrapAndPaginate(SAMPLE, {
     widthMm,
     heightMm: A4_HEIGHT_MM,
@@ -26,7 +27,7 @@ function layoutWithMeasure(measure, widthMm = A4_WIDTH_MM) {
       left: DEFAULT_SETTINGS.marginLeft,
     },
     lineSpacingPx: DEFAULT_SETTINGS.lineSpacing,
-    fontSizePx: PREVIEW_FONT_PX,
+    fontSizePx,
     measure,
     variation: DEFAULT_SETTINGS.variation,
     variationEnabled: false,
@@ -85,6 +86,14 @@ assert(
 assert(
   firstA4.includes("personal lecture notes") || text.includes("personal lecture notes"),
   "A4 layout keeps the first-sentence content on the A4 measure, not a 390px measure",
+);
+
+const largeMeasure = (s) => s.length * (MAX_FONT_SIZE_PX / 2);
+const largeFontLines = layoutWithMeasure(largeMeasure, A4_WIDTH_MM, MAX_FONT_SIZE_PX);
+assert(DEFAULT_SETTINGS.fontSize === PREVIEW_FONT_PX, "default editor font size matches the canonical preview size");
+assert(
+  largeFontLines.length > lines.length,
+  `larger font size changes wrapping (${lines.length} default lines vs ${largeFontLines.length} large-font lines)`,
 );
 
 if (process.exitCode) {

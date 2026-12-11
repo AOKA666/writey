@@ -44,6 +44,7 @@ export const ACCOUNT_ALIASES_301: Record<string, string> = {
 
 export const INDEXABLE_PATHS = [
   "/",
+  "/handwriting-styles",
   "/hindi",
   "/pricing",
   "/faq",

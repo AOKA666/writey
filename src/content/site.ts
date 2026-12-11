@@ -7,7 +7,7 @@ import {
   SUPPORT_EMAIL as OFFICIAL_SUPPORT_EMAIL,
 } from "../../shared/site-origin.ts";
 
-export const BRAND_NAME = "Writey";
+export const BRAND_NAME = "Niblume";
 export const SUPPORT_EMAIL = OFFICIAL_SUPPORT_EMAIL;
 export const PRIVACY_EMAIL = OFFICIAL_PRIVACY_EMAIL;
 
@@ -30,7 +30,7 @@ export const PRICES = {
 };
 
 export const PRICE_STATUS_SENTENCE =
-  "Prices are shown in USD. Payments are not open yet.";
+  "Prices are shown in USD. Secure checkout is provided by Waffo Pancake.";
 
 /**
  * Build-time public origin. Only a confirmed production https origin is used.
@@ -53,4 +53,4 @@ export function footerYear(): number {
 }
 
 export const ANALYTICS_MEASUREMENT_ID =
-  import.meta.env.VITE_ANALYTICS_MEASUREMENT_ID?.trim() || "";
+  import.meta.env?.VITE_ANALYTICS_MEASUREMENT_ID?.trim() || "";
