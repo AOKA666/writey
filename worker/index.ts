@@ -19,6 +19,7 @@ import {
   OFFICIAL_WWW_HOST,
   SUPPORT_EMAIL,
 } from "../shared/site-origin.ts";
+import { LANDING_PAGE_PATHS } from "../shared/landing-pages.ts";
 
 export interface Env {
   ASSETS: Fetcher;
@@ -463,8 +464,9 @@ app.get("/robots.txt", (c) => {
 
 app.get("/sitemap.xml", (c) => {
   const origin = productionOrigin(c.env);
+  const sitemapPaths = [...new Set([...INDEXABLE_PATHS, ...LANDING_PAGE_PATHS])];
   const urls = origin
-    ? INDEXABLE_PATHS.map((path) => {
+    ? sitemapPaths.map((path) => {
         const loc = absoluteUrl(origin, path);
         return `  <url><loc>${loc}</loc></url>`;
       }).join("\n")
