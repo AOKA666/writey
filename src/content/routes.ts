@@ -74,9 +74,9 @@ export type SeoMeta = {
 export const SEO: Record<string, SeoMeta> = {
   "/": {
     path: "/",
-    title: "Text to Handwriting Converter | Niblume",
+    title: "Text to Handwriting Converter & Generator | Niblume",
     description:
-      "Turn typed English or Hindi text into handwriting-style pages. Preview the result, then download PDF or PNG. No account needed to start.",
+      "Convert text to handwriting with a live preview: 23 styles, lined, blank or grid paper, then export PDF or PNG. English and Hindi supported.",
     h1: "Text to Handwriting Converter",
     robots: "index, follow",
     inSitemap: true,

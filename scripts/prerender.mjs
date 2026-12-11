@@ -30,9 +30,9 @@ const pages = [
   {
     path: "/",
     file: "index.html",
-    title: "Text to Handwriting Converter | Niblume",
+    title: "Text to Handwriting Converter & Generator | Niblume",
     description:
-      "Turn typed English or Hindi text into handwriting-style pages. Preview the result, then download PDF or PNG. No account needed to start.",
+      "Convert text to handwriting with a live preview: 23 styles, lined, blank or grid paper, then export PDF or PNG. English and Hindi supported.",
     indexable: true,
     crumbs: [{ name: "Home", path: "/" }],
     jsonLd: "home",
