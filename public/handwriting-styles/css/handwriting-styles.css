@@ -536,6 +536,38 @@ h3 {
 .ink-black { color: var(--hand-ink-black); }
 .ink-navy { color: var(--hand-ink-navy); }
 
+/* ----- six-step guide ----- */
+.guide-section > .group-lede { max-width: 46rem; }
+.guide-step {
+  padding: 1.5rem 0;
+  border-top: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
+}
+.guide-step:first-of-type { margin-top: 2rem; }
+.guide-step h3 { font-size: var(--fs-h3); }
+.guide-step p { max-width: 46rem; margin: 0 0 1rem; color: var(--ink-soft); }
+.guide-step p:last-child { margin-bottom: 0; }
+.guide-step .btn-row { margin-top: 1rem; }
+.guide-sample {
+  display: grid;
+  gap: .9rem;
+  margin: 1.25rem 0 0;
+  padding: 1rem 1.1rem;
+  background: var(--sheet);
+  border: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
+  border-radius: var(--radius-lg);
+}
+.guide-sample .sheet-hand { margin: 0; }
+.guide-route {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  background: var(--paper-2);
+  border: 1px solid color-mix(in srgb, var(--navy) 12%, transparent);
+  border-radius: var(--radius-lg);
+}
+.guide-route h3 { margin: 0 0 .75rem; }
+.guide-route ol { margin: 0 0 1.1rem; padding-left: 1.25rem; color: var(--ink-soft); }
+.guide-route li + li { margin-top: .45rem; }
+
 /* ----- licensed / plans / faq ----- */
 .prose-block { max-width: 46rem; }
 .prose-block p { margin: 0 0 1rem; color: var(--ink-soft); }
