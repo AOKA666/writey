@@ -170,43 +170,11 @@ export const FAQ_GROUPS: FaqGroup[] = [
 
 export const ALL_FAQ_ITEMS: FaqItem[] = FAQ_GROUPS.flatMap((group) => group.items);
 
-export const HOME_FAQ_IDS = [1, 4, 5, 8, 17] as const;
+export const HOME_FAQ_IDS = FAQ_GROUPS.flatMap((group) => group.items.map((item) => item.id));
 
-/** Homepage excerpt uses Q1, Q4, Q5, Q8, Q17 from seo-copy-freeze §1.4 / landing-copy §8.13.
- *  Homepage wording is frozen separately in landing-copy and must not be replaced by a paraphrase.
- */
-export const HOME_FAQ: FaqItem[] = [
-  {
-    id: 1,
-    question: "Do I need an account to convert text to handwriting?",
-    answer:
-      "No. You can paste text, preview a page, and download a watermark-free PDF or PNG without signing in. Log in only to keep quota across days or subscribe to Pro. Saved export history is not currently provided.",
-  },
-  {
-    id: 4,
-    question: "Does Niblume use generative AI?",
-    answer:
-      "No. Niblume is a browser-based typography tool. It uses licensed handwriting-style fonts and page-layout controls to render the text you enter. It does not call a generative AI model, write content for you, or clone a person’s handwriting.",
-  },
-  {
-    id: 5,
-    question: "Can I convert Hindi text as well as English?",
-    answer:
-      "Yes. The editor supports English and Hindi (Devanagari) for preview and PDF or PNG export.",
-  },
-  {
-    id: 8,
-    question: "What file formats can I download?",
-    answer:
-      "You can download watermark-free PDF or PNG on Free and Pro, including as a guest. Pro adds higher export quality.",
-  },
-  {
-    id: 17,
-    question: "Is it okay to submit these pages as handwritten school work?",
-    answer:
-      "No, not if that would break your school or college rules. Niblume is for personal notes, revision, letters, journals, accessibility needs, and teacher or classroom examples. See Acceptable Use.",
-  },
-];
+/** The homepage renders the complete FAQ so answers formerly exclusive to /faq are
+ *  available on the homepage without maintaining a second, divergent copy. */
+export const HOME_FAQ: FaqItem[] = ALL_FAQ_ITEMS;
 
 export const HINDI_FAQ: FaqItem[] = [
   {
