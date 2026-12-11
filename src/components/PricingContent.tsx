@@ -1,12 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { pricingMarkup, pricingOverviewMarkup } from "../../shared/pricing-markup";
 import { useSession } from "@/hooks/useSession";
+import { trackCheckoutStarted, trackPricingViewed } from "@/lib/analytics";
 
 export function PricingContent({ fullPage = false }: { fullPage?: boolean }) {
   const [yearly, setYearly] = useState(true);
   const [checkoutBusy, setCheckoutBusy] = useState(false);
   const [checkoutMessage, setCheckoutMessage] = useState("");
   const { entitlement, requestCheckout, refresh } = useSession();
+  const contentRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
     if (!fullPage || new URLSearchParams(window.location.search).get("checkout") !== "success") return;
@@ -28,7 +30,15 @@ export function PricingContent({ fullPage = false }: { fullPage?: boolean }) {
     }
   }, [entitlement.plan_id, fullPage]);
 
+  useEffect(() => {
+    const node = contentRef.current;
+    // Only report once the plan prices are actually in the DOM.
+    if (!node || !node.querySelector(".pricing-amount")) return;
+    trackPricingViewed(fullPage ? "pricing_page" : "pricing_overview");
+  }, [fullPage]);
+
   async function startCheckout(billingPeriod: "monthly" | "yearly") {
+    trackCheckoutStarted({ planId: "pro", billingPeriod });
     setCheckoutBusy(true);
     setCheckoutMessage("");
     try {
@@ -52,6 +62,7 @@ export function PricingContent({ fullPage = false }: { fullPage?: boolean }) {
   return (
     <>
       <div
+        ref={contentRef}
         onClick={(event) => {
           if (!(event.target instanceof Element)) return;
           const billingButton = event.target.closest<HTMLButtonElement>("button[data-billing]");
