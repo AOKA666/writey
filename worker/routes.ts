@@ -66,3 +66,33 @@ export function normalizePath(pathname: string): string {
   const noSlash = pathname.replace(/\/+$/, "");
   return noSlash || "/";
 }
+
+/** Page events accepted by POST /api/events. Anything else is rejected with 4xx. */
+export const PAGE_EVENT_NAMES = [
+  "view_pricing",
+  "begin_checkout",
+  "preview_generated",
+  "export_pdf",
+  "export_png",
+  "language_switched",
+  "quota_hit",
+  "acceptable_use_clicked",
+] as const;
+
+export type PageEventName = (typeof PAGE_EVENT_NAMES)[number];
+
+export const PAGE_EVENT_NAME_SET: ReadonlySet<string> = new Set(PAGE_EVENT_NAMES);
+
+/** Plan identifiers accepted on an event; mirrors the entitlement plans. */
+export const PAGE_EVENT_PLAN_IDS = ["guest_free", "free", "pro"] as const;
+
+export type PageEventPlanId = (typeof PAGE_EVENT_PLAN_IDS)[number];
+
+export const PAGE_EVENT_PLAN_ID_SET: ReadonlySet<string> = new Set(PAGE_EVENT_PLAN_IDS);
+
+/** Hard caps so a single event row and its payload stay small. */
+export const PAGE_EVENT_LIMITS = {
+  bodyBytes: 4096,
+  path: 512,
+  surface: 64,
+} as const;
