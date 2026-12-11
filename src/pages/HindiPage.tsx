@@ -14,7 +14,7 @@ export function HindiPage() {
         <div className="hero-block">
           <h1 className="display-md">Convert Hindi text to handwriting</h1>
           <p className="lede">
-            Type or paste Hindi in Devanagari, preview a handwriting-style page, and export PDF or PNG. This page explains Hindi support in the same Niblume editor.
+            Type or paste Hindi in Devanagari, preview a handwriting-style page, and export PDF or PNG. This page explains Hindi support in the same Niblume editor. For the full tool, use our <Link to="/">text to handwriting converter</Link>.
           </p>
           <div className="btn-row" style={{ marginTop: "1rem" }}>
             <Link className="btn btn-primary" to="/#editor?lang=hi">
