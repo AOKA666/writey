@@ -35,6 +35,19 @@ export type HomeSection = {
 
 export const HOME_SECTIONS: HomeSection[] = [
   {
+    id: "what-is-a-text-to-handwriting-converter",
+    title: "What is a text to handwriting converter?",
+    paragraphs: [
+      "A text to handwriting converter turns typed words into a realistic-looking handwritten page without asking you to scan a sample or redraw every line. Paste your text, select a handwriting-style face, and the converter lays your words out as a finished sheet you can preview before downloading.",
+      "The result can be a full handwriting-style page for notes, a letter, or a journal entry, or a short word sample such as a heading or label. You can place it on lined, blank, or grid paper, so the background can match a notebook, loose sheet, or squared study page.",
+      "When the preview is ready, choose PDF for a printable file with a predictable page size, or PNG for an image to place in a document, presentation, or message. You can use the converter for free without registering: open the editor, paste or type your words, choose a style and paper, preview the page, and select the export format you need.",
+    ],
+    cta: {
+      label: "Open the editor",
+      href: "/#editor",
+    },
+  },
+  {
     id: "from-document-to-page",
     title: "From an existing document to a handwritten page",
     paragraphs: [
