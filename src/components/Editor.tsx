@@ -7,7 +7,7 @@ import {
   type PaperType,
 } from "@/content/handwriting";
 import { PRICES, SUPPORT_EMAIL, TAX_LINE } from "@/content/site";
-import { track } from "@/lib/analytics";
+import { track, trackToolUsed } from "@/lib/analytics";
 import { exportPdf, exportPng } from "@/lib/export";
 import { layoutDocument } from "@/lib/typography";
 import {
@@ -126,6 +126,8 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
       await new Promise((r) => setTimeout(r, 250));
       await consume("previews");
       track("preview_generated", { language: settings.language, page_count: pageEstimate, style_id: settings.styleId, paper_type: settings.paper });
+      // Funnel step: the visitor has now actually used the tool on this page.
+      trackToolUsed("tool_preview_generated");
       setMobileTab("preview");
     } catch {
       setPreviewError("We could not refresh the preview. Check your connection and try again. Your text is still in the editor.");
@@ -169,6 +171,7 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
         style_id: settings.styleId,
         paper_type: settings.paper,
       });
+      trackToolUsed("tool_export_generated");
       setDialog(null);
     } catch {
       setDialog("export-error");

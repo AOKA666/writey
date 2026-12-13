@@ -62,6 +62,7 @@ export function track(event: AnalyticsEvent, payload: AnalyticsPayload = {}): vo
 export const PAGE_EVENTS = {
   pricingViewed: "view_pricing",
   checkoutStarted: "begin_checkout",
+  toolUsed: "use_tool",
 } as const;
 
 export type PageEventName = (typeof PAGE_EVENTS)[keyof typeof PAGE_EVENTS];
@@ -79,7 +80,11 @@ export type PricingSurface = "pricing_page" | "pricing_overview";
  * still carries a reason for the analytics/funnel reader. An absent reason
  * keeps the payload byte-identical (undefined keys are dropped by JSON.stringify).
  */
-export type PageEventReason = "pricing_page_mounted" | "purchase_button_clicked";
+export type PageEventReason =
+  | "pricing_page_mounted"
+  | "purchase_button_clicked"
+  | "tool_preview_generated"
+  | "tool_export_generated";
 
 type PageEventFields = {
   surface?: PricingSurface;
@@ -156,4 +161,17 @@ export function trackCheckoutStarted({
     billing_period: billingPeriod,
     reason,
   });
+}
+
+/**
+ * Funnel step: the visitor actually used the tool — a conversion/generation
+ * action (handwriting preview or export) completed in the editor on this
+ * path. Counted once per session per path like trackPricingViewed, so repeat
+ * previews stay one record; the first qualifying action wins and its reason
+ * is what the funnel reader sees. No user text is ever included.
+ */
+export function trackToolUsed(reason?: PageEventReason): void {
+  const path = typeof window === "undefined" ? "" : window.location.pathname;
+  if (!claimOncePerSession(`${DEDUPE_PREFIX}:${PAGE_EVENTS.toolUsed}:${path}`)) return;
+  sendPageEvent(PAGE_EVENTS.toolUsed, { reason });
 }
