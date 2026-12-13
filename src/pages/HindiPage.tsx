@@ -34,7 +34,10 @@ export function HindiPage() {
               Mela Script as a Pro Devanagari style. The Latin-only handwriting styles cannot render Devanagari
               correctly and stay reserved for English. All specimen faces are licensed (SIL OFL 1.1). Browse every face
               with its licence on our{" "}
-              <Link to="/handwriting-styles">handwriting styles</Link> page.
+              <Link to="/handwriting-styles">handwriting styles</Link> page. For English, the same editor works as
+              a{" "}
+              <Link to="/">text to handwriting</Link> tool, and the{" "}
+              <Link to="/">text to handwriting converter</Link> home page is where you start typing.
             </p>
           </div>
         </section>
