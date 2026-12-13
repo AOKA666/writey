@@ -141,3 +141,50 @@ export function trackCheckoutStarted({
     reason: "用户点击购买入口",
   });
 }
+
+/**
+ * Purchase-click observation for pricing surfaces. The buy button lives in the
+ * shared PricingContent component, so instead of editing each button handler we
+ * observe the one request a purchase click always produces: a POST to
+ * /api/payments/checkout whose JSON body carries the chosen billing period.
+ * The observer only reads the request and never changes the call; the returned
+ * cleanup restores the original fetch. Only Pro is purchasable, so plan_id is
+ * always "pro" (guest_free / free never reach checkout).
+ */
+export function observeCheckoutStarts(): () => void {
+  if (typeof window === "undefined") return () => {};
+  const originalFetch = window.fetch;
+  window.fetch = (input, init) => {
+    try {
+      const url =
+        typeof input === "string"
+          ? input
+          : input instanceof Request
+            ? input.url
+            : String(input);
+      const method = (
+        init?.method ?? (input instanceof Request ? input.method : "GET")
+      ).toUpperCase();
+      if (method === "POST" && url.endsWith("/api/payments/checkout")) {
+        let billingPeriod: BillingPeriod = "monthly";
+        if (typeof init?.body === "string") {
+          try {
+            const parsed = JSON.parse(init.body) as {
+              billing_period?: BillingPeriod;
+            };
+            if (parsed.billing_period === "yearly") billingPeriod = "yearly";
+          } catch {
+            // Body is not readable JSON; the monthly default still records the click.
+          }
+        }
+        trackCheckoutStarted({ planId: "pro", billingPeriod });
+      }
+    } catch {
+      // Analytics must never alter or break the checkout request.
+    }
+    return originalFetch.call(window, input, init);
+  };
+  return () => {
+    window.fetch = originalFetch;
+  };
+}
