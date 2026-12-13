@@ -210,14 +210,14 @@ export function HomePage() {
             <div>
               <h2>Choose a handwriting style</h2>
               <p className="prose-muted">
-                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 23 licensed styles (the 11 Free styles plus 12 Pro styles), including natural journal, cursive, signature, and marker looks. Niblume does not clone your own handwriting.
+                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 23 licensed styles (the 11 Free styles plus 12 Pro styles), including natural journal, cursive, signature, and marker looks. Niblume does not clone your own handwriting. Browse the full catalogue of <Link to="/handwriting-styles">handwriting styles</Link> before you pick one.
               </p>
             </div>
             <div id="hindi-support">
               <h2>English and Hindi</h2>
               <p className="prose-muted">
                 The interface is in English. The editor can preview and export both English and Hindi (Devanagari). Hindi is a first-class input and rendering capability, not a leftover print font. For a focused walkthrough, see the{" "}
-                <Link to="/hindi">Hindi support page</Link>.
+                <Link to="/hindi">Hindi support page</Link>, including how <Link to="/hindi">hindi handwriting</Link> pages are previewed and exported.
               </p>
             </div>
           </div>
