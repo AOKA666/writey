@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { QaControls } from "@/components/QaControls";
 import { Seo } from "@/components/Seo";
-import { FAQ_GROUPS } from "@/content/faq";
+import { ALL_FAQ_ITEMS, FAQ_GROUPS } from "@/content/faq";
 import { PricingContent } from "@/components/PricingContent";
 import { homeJsonLd } from "@/lib/schema";
 import {
@@ -63,7 +63,16 @@ function ContractCta({
   const label = parts.join(" · ");
   if (cta.href.startsWith("/#")) {
     return (
-      <a className={className} href={cta.href}>
+      <a
+        className={className}
+        href={cta.href}
+        onClick={(event) => {
+          const editor = document.getElementById("editor");
+          if (!editor) return;
+          event.preventDefault();
+          editor.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      >
         {label}
       </a>
     );
@@ -72,6 +81,84 @@ function ContractCta({
     <Link className={className} to={cta.href}>
       {label}
     </Link>
+  );
+}
+
+/** The exact sample text shown on both sides of the before/after comparison. */
+function RevisionSampleLines() {
+  return (
+    <>
+      Revision notes — Chapter 4, Light and Shade:
+      <br />
+      1. Light travels in straight lines.
+      <br />
+      2. A shadow forms when an object blocks the light.
+      <br />
+      3. Shadows are longest at sunrise and sunset.
+      <br />
+      4. A pinhole camera shows an inverted image.
+    </>
+  );
+}
+
+/**
+ * Before/after mock for the home-sections example. Reuses the OutputComparison
+ * sheet classes: the same text once as typed input, once as the handwriting-
+ * style export page. Typographic markup only; no editor logic is involved.
+ */
+function BeforeAfterExample() {
+  return (
+    <div
+      className="compare-pair"
+      role="img"
+      aria-label="Side-by-side example: the same revision notes shown first as typed input and then as the exported handwriting-style page. The words are identical; only the layout changes."
+    >
+      <span className="sr-only">
+        Side-by-side example: the same revision notes shown first as typed input and then as the exported handwriting-style page. The words are identical; only the layout changes.
+      </span>
+      <div className="compare-row">
+        <figure className="compare-card">
+          <figcaption className="compare-label">Before — 你粘贴的原文（打字输入）</figcaption>
+          <article className="compare-sheet is-print">
+            <div className="compare-print-latin">
+              <RevisionSampleLines />
+            </div>
+          </article>
+        </figure>
+        <figure className="compare-card">
+          <figcaption className="compare-label">After — 同一段文字的手写页面（导出 PDF/PNG）</figcaption>
+          <article className="compare-sheet is-lined">
+            <div className="compare-hand-latin">
+              <RevisionSampleLines />
+            </div>
+            <div className="compare-sheet-footer">Niblume · A4 lined · PDF/PNG</div>
+          </article>
+        </figure>
+      </div>
+      <p className="compare-caption compare-caption--after">
+        两个面板逐字一致；改变的是纸张、页边距、行距和手写风格字体，不是任何一个字。
+      </p>
+    </div>
+  );
+}
+
+/** Related faq.ts entries inlined under the FAQ supplement section, with a link to the full FAQ below. */
+function FaqSupplementInline() {
+  const related = ALL_FAQ_ITEMS.filter((item) => item.id === 1 || item.id === 4);
+  return (
+    <>
+      <div className="home-faq-list">
+        {related.map((item) => (
+          <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item" key={item.id}>
+            <h3 className="q">{item.question}</h3>
+            <p className="muted">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+      <p className="prose-muted">
+        这两条回答收录在本页完整 FAQ 区：<a href="#faq">跳到常见问题</a>。
+      </p>
+    </>
   );
 }
 
@@ -95,6 +182,8 @@ function HomeLongFormSections() {
               </ul>
             ) : null}
           </div>
+          {section.id === "before-after-real-example" ? <BeforeAfterExample /> : null}
+          {section.id === "faq-supplement-ai-and-guest-export" ? <FaqSupplementInline /> : null}
           {section.upgradePrompt ? (
             <div
               className="copy-card copy-card--paper copy-card--inset copy-card--pad-8"
