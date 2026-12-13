@@ -62,9 +62,13 @@ export function track(event: AnalyticsEvent, payload: AnalyticsPayload = {}): vo
 export const PAGE_EVENTS = {
   pricingViewed: "view_pricing",
   checkoutStarted: "begin_checkout",
+  toolUsed: "use_tool",
 } as const;
 
 export type PageEventName = (typeof PAGE_EVENTS)[keyof typeof PAGE_EVENTS];
+
+/** Which tool action triggered the use_tool funnel step. */
+export type ToolAction = "preview" | "export";
 
 export type BillingPeriod = "monthly" | "yearly";
 
@@ -77,6 +81,7 @@ type PageEventFields = {
   plan_id?: AnalyticsPlanId;
   billing_period?: BillingPeriod;
   reason?: string;
+  tool_action?: ToolAction;
 };
 
 const PAGE_EVENTS_ENDPOINT = "/api/events";
@@ -139,6 +144,23 @@ export function trackCheckoutStarted({
     plan_id: planId,
     billing_period: billingPeriod,
     reason: "用户点击购买入口",
+  });
+}
+
+/**
+ * Funnel step: the visitor actually used the tool — a preview generation or an
+ * export ran successfully. Counted once per session per path, so the funnel
+ * records the first real use without re-sending on every refresh or download.
+ */
+export function trackToolUsed(toolAction: ToolAction): void {
+  const path = typeof window === "undefined" ? "" : window.location.pathname;
+  if (!claimOncePerSession(`${DEDUPE_PREFIX}:${PAGE_EVENTS.toolUsed}:${path}`)) return;
+  sendPageEvent(PAGE_EVENTS.toolUsed, {
+    tool_action: toolAction,
+    reason:
+      toolAction === "preview"
+        ? "访客触发了预览生成，工具已被实际使用"
+        : "访客触发了导出，工具已被实际使用",
   });
 }
 
