@@ -5,7 +5,7 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { QaControls } from "@/components/QaControls";
 import { Seo } from "@/components/Seo";
-import { ALL_FAQ_ITEMS, FAQ_GROUPS } from "@/content/faq";
+import { FAQ_GROUPS } from "@/content/faq";
 import { PricingContent } from "@/components/PricingContent";
 import { homeJsonLd } from "@/lib/schema";
 import {
@@ -118,7 +118,7 @@ function BeforeAfterExample() {
       </span>
       <div className="compare-row">
         <figure className="compare-card">
-          <figcaption className="compare-label">Before — 你粘贴的原文（打字输入）</figcaption>
+          <figcaption className="compare-label">Before — typed input, exactly as pasted</figcaption>
           <article className="compare-sheet is-print">
             <div className="compare-print-latin">
               <RevisionSampleLines />
@@ -126,7 +126,7 @@ function BeforeAfterExample() {
           </article>
         </figure>
         <figure className="compare-card">
-          <figcaption className="compare-label">After — 同一段文字的手写页面（导出 PDF/PNG）</figcaption>
+          <figcaption className="compare-label">After — the same text as an exported handwriting-style page (PDF/PNG)</figcaption>
           <article className="compare-sheet is-lined">
             <div className="compare-hand-latin">
               <RevisionSampleLines />
@@ -136,29 +136,19 @@ function BeforeAfterExample() {
         </figure>
       </div>
       <p className="compare-caption compare-caption--after">
-        两个面板逐字一致；改变的是纸张、页边距、行距和手写风格字体，不是任何一个字。
+        Both panels are word-for-word identical; what changes is the paper, margins, line spacing, and handwriting-style font — not a single word.
       </p>
     </div>
   );
 }
 
-/** Related faq.ts entries inlined under the FAQ supplement section, with a link to the full FAQ below. */
-function FaqSupplementInline() {
-  const related = ALL_FAQ_ITEMS.filter((item) => item.id === 1 || item.id === 4);
+/** Link from the FAQ supplement section to the full collapsed FAQ list below,
+ *  so the supplement never repeats an answer already shown under #faq. */
+function FaqSupplementLink() {
   return (
-    <>
-      <div className="home-faq-list">
-        {related.map((item) => (
-          <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item" key={item.id}>
-            <h3 className="q">{item.question}</h3>
-            <p className="muted">{item.answer}</p>
-          </div>
-        ))}
-      </div>
-      <p className="prose-muted">
-        这两条回答收录在本页完整 FAQ 区：<a href="#faq">跳到常见问题</a>。
-      </p>
-    </>
+    <p className="prose-muted">
+      Both answers appear in the full FAQ section below: <a href="#faq">jump to FAQ</a>.
+    </p>
   );
 }
 
@@ -183,7 +173,7 @@ function HomeLongFormSections() {
             ) : null}
           </div>
           {section.id === "before-after-real-example" ? <BeforeAfterExample /> : null}
-          {section.id === "faq-supplement-ai-and-guest-export" ? <FaqSupplementInline /> : null}
+          {section.id === "faq-supplement-ai-and-guest-export" ? <FaqSupplementLink /> : null}
           {section.upgradePrompt ? (
             <div
               className="copy-card copy-card--paper copy-card--inset copy-card--pad-8"
@@ -355,10 +345,12 @@ export function HomePage() {
               <h3>{group.heading}</h3>
               <div className="home-faq-list">
                 {group.items.map((item) => (
-                  <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item" key={item.id}>
-                    <h3 className="q">{item.question}</h3>
+                  <details className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item" key={item.id}>
+                    <summary>
+                      <h3 className="q">{item.question}</h3>
+                    </summary>
                     <p className="muted">{item.answer}</p>
-                  </div>
+                  </details>
                 ))}
               </div>
             </div>
