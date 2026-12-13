@@ -86,6 +86,10 @@ export function HindiPage() {
               </div>
             ))}
           </div>
+          <p className="muted" style={{ marginTop: "1rem" }}>
+            The same editor is the <Link to="/">text to handwriting</Link> homepage — one{" "}
+            <Link to="/">text to handwriting converter</Link> for both English and Hindi.
+          </p>
           <div className="btn-row">
             <Link className="btn btn-primary" to="/#editor?lang=hi">
               Open the editor in Hindi
