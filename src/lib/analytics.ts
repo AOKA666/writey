@@ -72,10 +72,20 @@ export type AnalyticsPlanId = "guest_free" | "free" | "pro";
 
 export type PricingSurface = "pricing_page" | "pricing_overview";
 
+/**
+ * Why a funnel step was recorded. The vocabulary is closed and defined here
+ * only — never free-form user text — so the page events channel keeps the
+ * no-user-text rule from migrations/0005_page_events.sql while each record
+ * still carries a reason for the analytics/funnel reader. An absent reason
+ * keeps the payload byte-identical (undefined keys are dropped by JSON.stringify).
+ */
+export type PageEventReason = "pricing_page_mounted" | "purchase_button_clicked";
+
 type PageEventFields = {
   surface?: PricingSurface;
   plan_id?: AnalyticsPlanId;
   billing_period?: BillingPeriod;
+  reason?: PageEventReason;
 };
 
 const PAGE_EVENTS_ENDPOINT = "/api/events";
@@ -117,19 +127,33 @@ function sendPageEvent(name: PageEventName, fields: PageEventFields = {}): void 
 }
 
 /** Funnel step: plan prices rendered. Counted once per session per path. */
-export function trackPricingViewed(surface: PricingSurface = "pricing_page"): void {
+export function trackPricingViewed(
+  surface: PricingSurface = "pricing_page",
+  reason?: PageEventReason,
+): void {
   const path = typeof window === "undefined" ? "" : window.location.pathname;
   if (!claimOncePerSession(`${DEDUPE_PREFIX}:${PAGE_EVENTS.pricingViewed}:${path}`)) return;
-  sendPageEvent(PAGE_EVENTS.pricingViewed, { surface });
+  sendPageEvent(PAGE_EVENTS.pricingViewed, { surface, reason });
 }
 
-/** Funnel step: a purchase button was pressed, before the checkout redirect. */
+/**
+ * Funnel step: a purchase button was pressed, before the checkout redirect.
+ * plan_id / billing_period are optional because a page-level capture (for
+ * example on /pricing) can record the click without plan context; the
+ * page_events column allows a NULL plan_id.
+ */
 export function trackCheckoutStarted({
   planId,
   billingPeriod,
+  reason,
 }: {
-  planId: AnalyticsPlanId;
-  billingPeriod: BillingPeriod;
-}): void {
-  sendPageEvent(PAGE_EVENTS.checkoutStarted, { plan_id: planId, billing_period: billingPeriod });
+  planId?: AnalyticsPlanId;
+  billingPeriod?: BillingPeriod;
+  reason?: PageEventReason;
+} = {}): void {
+  sendPageEvent(PAGE_EVENTS.checkoutStarted, {
+    plan_id: planId,
+    billing_period: billingPeriod,
+    reason,
+  });
 }
