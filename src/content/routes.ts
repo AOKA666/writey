@@ -92,10 +92,10 @@ export const SEO: Record<string, SeoMeta> = {
   },
   "/hindi": {
     path: "/hindi",
-    title: "Convert Hindi Text to Handwriting | Niblume",
+    title: "Hindi Text to Handwriting Converter | Niblume",
     description:
-      "Preview Hindi (Devanagari) text as handwriting-style pages, then export PDF or PNG. Use the same Niblume editor for English. This is a language support page.",
-    h1: "Convert Hindi text to handwriting",
+      "Type Hindi text and turn it into real handwriting styles. Devanagari supported, export as PDF or image.",
+    h1: "Hindi Text to Handwriting Converter",
     robots: "index, follow",
     inSitemap: true,
   },
