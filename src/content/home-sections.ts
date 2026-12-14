@@ -50,7 +50,7 @@ export const HOME_SECTIONS: HomeSection[] = [
   },
   {
     id: "before-after-real-example",
-    title: "真实示例：同一段文字转换前后对照",
+    title: "英文笔记示例：同一段文字转换前后对照",
     paragraphs: [
       "下面是同一段文字转换前后的对照。输入与输出逐字一致，差别只在排版。转换前，也就是你粘贴进编辑器的原文，是这样一段笔记：",
       "Revision notes — Chapter 4, Light and Shade: 1. Light travels in straight lines. 2. A shadow forms when an object blocks the light. 3. Shadows are longest at sunrise and sunset. 4. A pinhole camera shows an inverted image.",
@@ -81,7 +81,7 @@ export const HOME_SECTIONS: HomeSection[] = [
   },
   {
     id: "faq-supplement-ai-and-guest-export",
-    title: "常见问题补充：是否AI生成、能否无账号导出",
+    title: "补充说明：是否AI生成、能否无账号导出",
     paragraphs: [
       "是否 AI 生成？不是。这个 text to handwriting converter 使用的是授权手写风格字体和页面排版逻辑，不调用任何生成式 AI 模型，不替你撰写内容，也不克隆某人的真实笔迹。页面上的每一个字都来自你粘贴的文本，这也是它适合课堂示例、笔记和书信的原因。",
       "能否无账号导出？可以。你不需要注册或登录：粘贴文字、选择风格和纸张、查看实时预览，然后直接在浏览器里下载水印免费的 PDF 或 PNG。账号只在你想跨天保留月度额度，或需要更多风格与更高导出质量时才有必要。完整的常见问题解答在本页下方，可直接查阅。",
