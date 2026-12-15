@@ -8,8 +8,21 @@ export function Footer() {
       <div className="site-footer__inner">
         <div className="site-footer__grid">
           <div>
-            <p className="headline-md" style={{ margin: 0 }}>Writey</p>
+            <p className="headline-md" style={{ margin: 0 }}>Niblume</p>
             <p className="muted body-sm">text to handwriting converter</p>
+            <a
+              className="directory-badge"
+              href="https://askaiforit.com/tools/niblume"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <img
+                src="https://askaiforit.com/badges/badge-3.svg"
+                alt="Listed on Ask AI For It"
+                width="150"
+                height="44"
+              />
+            </a>
           </div>
           <ul className="footer-links">
             {FOOTER_LINKS.map((l) => (
@@ -19,7 +32,11 @@ export function Footer() {
             ))}
             {FOOTER_OPTIONAL.map((l) => (
               <li key={l.href}>
-                <Link to={l.href}>{l.label}</Link>
+                {l.href === "/handwriting-styles" ? (
+                  <a href={l.href}>{l.label}</a>
+                ) : (
+                  <Link to={l.href}>{l.label}</Link>
+                )}
               </li>
             ))}
           </ul>
@@ -29,7 +46,7 @@ export function Footer() {
           {" · "}
           Privacy: <a href={`mailto:${PRIVACY_EMAIL}`}>{PRIVACY_EMAIL}</a>
           <br />
-          © {footerYear()} Writey.
+          © {footerYear()} Niblume.
         </p>
       </div>
     </footer>

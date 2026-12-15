@@ -3,7 +3,6 @@ import { INK_COLORS, type PaperType } from "@/content/handwriting";
 import { A4_HEIGHT_MM, A4_WIDTH_MM, MM_TO_PX } from "@/lib/layout";
 import type { EditorSettings } from "@/lib/layout";
 import {
-  PREVIEW_FONT_PX,
   layoutDocument,
   paintLineText,
 } from "@/lib/typography";
@@ -14,7 +13,6 @@ const MM_TO_PX_PRO = 200 / 25.4;
 export type RenderInput = {
   text: string;
   settings: EditorSettings;
-  watermark: boolean;
   quality: "standard" | "high";
 };
 
@@ -59,19 +57,6 @@ function paintPaper(
   ctx.stroke();
 }
 
-function paintWatermark(ctx: CanvasRenderingContext2D, width: number, height: number) {
-  ctx.save();
-  ctx.translate(width / 2, height / 2);
-  ctx.rotate((-35 * Math.PI) / 180);
-  ctx.font = "700 96px Newsreader, serif";
-  ctx.fillStyle = "rgba(0, 27, 46, 0.08)";
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.letterSpacing = "0.15em";
-  ctx.fillText("WRITEY", 0, 0);
-  ctx.restore();
-}
-
 async function waitFonts(): Promise<void> {
   try {
     await document.fonts.ready;
@@ -86,7 +71,7 @@ export async function renderPagesToCanvases(input: RenderInput): Promise<HTMLCan
   const width = Math.round(A4_WIDTH_MM * scale);
   const height = Math.round(A4_HEIGHT_MM * scale);
   const paintScale = scale / MM_TO_PX;
-  const fontSizePx = PREVIEW_FONT_PX * paintScale;
+  const fontSizePx = input.settings.fontSize * paintScale;
   const lineSpacingPx = input.settings.lineSpacing * paintScale;
   const margin = {
     top: input.settings.marginTop * scale,
@@ -106,7 +91,6 @@ export async function renderPagesToCanvases(input: RenderInput): Promise<HTMLCan
     const ctx = canvas.getContext("2d");
     if (!ctx) continue;
     paintPaper(ctx, width, height, input.settings.paper, margin.left, lineSpacingPx, margin.top);
-    if (input.watermark) paintWatermark(ctx, width, height);
     const pageLines = lines.filter((l) => l.page === p);
     pageLines.forEach((line, i) => {
       const x = margin.left;
@@ -145,7 +129,7 @@ function downloadBlob(blob: Blob, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
 
-export async function exportPng(input: RenderInput, basename = "writey-page"): Promise<number> {
+export async function exportPng(input: RenderInput, basename = "niblume-page"): Promise<number> {
   const canvases = await renderPagesToCanvases(input);
   if (canvases.length === 1) {
     const blob = await canvasToBlob(canvases[0]);
@@ -155,7 +139,7 @@ export async function exportPng(input: RenderInput, basename = "writey-page"): P
   const { zipSync, strToU8 } = await import("fflate");
   const files: Record<string, Uint8Array> = {
     "README.txt": strToU8(
-      "Writey PNG export. One image per page. Multi-page exports are zipped. This is not a scan of anyone’s handwriting.\n",
+      "Niblume PNG export. One image per page. Multi-page exports are zipped. This is not a scan of anyone’s handwriting.\n",
     ),
   };
   for (let i = 0; i < canvases.length; i += 1) {
@@ -168,7 +152,7 @@ export async function exportPng(input: RenderInput, basename = "writey-page"): P
   return canvases.length;
 }
 
-export async function exportPdf(input: RenderInput, basename = "writey-page"): Promise<number> {
+export async function exportPdf(input: RenderInput, basename = "niblume-page"): Promise<number> {
   const { PDFDocument } = await import("pdf-lib");
   const canvases = await renderPagesToCanvases(input);
   const pdf = await PDFDocument.create();

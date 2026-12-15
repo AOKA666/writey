@@ -5,10 +5,210 @@ import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { QaControls } from "@/components/QaControls";
 import { Seo } from "@/components/Seo";
-import { HOME_FAQ } from "@/content/faq";
-import { PRICE_STATUS_SENTENCE, PRICES, TAX_LINE } from "@/content/site";
-import { IconCheck } from "@/components/Icons";
+import { ALL_FAQ_ITEMS, FAQ_GROUPS } from "@/content/faq";
+import { PricingContent } from "@/components/PricingContent";
 import { homeJsonLd } from "@/lib/schema";
+import {
+  HOME_FREE_EXPORT_PAGES_PER_MONTH,
+  HOME_SECTIONS,
+  type HomeSection,
+  type HomeSectionCta,
+} from "@/content/home-sections";
+import { pricingOverviewMarkup } from "../../shared/pricing-markup";
+
+type PlanPrice = {
+  planName: string;
+  amount: string;
+  period: string;
+};
+
+/**
+ * Reads the Pro plan name and amount out of the plan contract markup so the
+ * home page upsell can never quote a price (or a plan name) that /pricing does
+ * not show. No amount or plan name is written in this component.
+ */
+function readProPriceFromContract(yearly: boolean): PlanPrice {
+  const markup = pricingOverviewMarkup(yearly);
+  const proCard = markup.slice(markup.indexOf("pricing-option-pro"));
+  const planName = (/<h2>([^<]*)/.exec(proCard)?.[1] ?? "").trim();
+  const amountMatch = /<p class="pricing-amount"[^>]*>([^<]*)<span>([^<]*)<\/span>/.exec(proCard);
+  return {
+    planName,
+    amount: (amountMatch?.[1] ?? "").trim(),
+    period: (amountMatch?.[2] ?? "").trim(),
+  };
+}
+
+const PLAN_PRICES: Record<NonNullable<HomeSectionCta["priceFrom"]>, PlanPrice> = {
+  proMonthly: readProPriceFromContract(false),
+  proYearly: readProPriceFromContract(true),
+};
+
+function ContractCta({
+  cta,
+  variant,
+}: {
+  cta: HomeSectionCta;
+  variant: "primary" | "secondary";
+}) {
+  const price = cta.priceFrom ? PLAN_PRICES[cta.priceFrom] : null;
+  const parts: string[] = [cta.label];
+  if (price) {
+    if (price.planName && !cta.label.toLowerCase().includes(price.planName.toLowerCase())) {
+      parts.push(price.planName);
+    }
+    if (price.amount) parts.push(`${price.amount}${price.period}`);
+  }
+  const className = `btn btn-${variant}`;
+  const label = parts.join(" · ");
+  if (cta.href.startsWith("/#")) {
+    return (
+      <a
+        className={className}
+        href={cta.href}
+        onClick={(event) => {
+          const editor = document.getElementById("editor");
+          if (!editor) return;
+          event.preventDefault();
+          editor.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}
+      >
+        {label}
+      </a>
+    );
+  }
+  return (
+    <Link className={className} to={cta.href}>
+      {label}
+    </Link>
+  );
+}
+
+/** The exact sample text shown on both sides of the before/after comparison. */
+function RevisionSampleLines() {
+  return (
+    <>
+      Revision notes — Chapter 4, Light and Shade:
+      <br />
+      1. Light travels in straight lines.
+      <br />
+      2. A shadow forms when an object blocks the light.
+      <br />
+      3. Shadows are longest at sunrise and sunset.
+      <br />
+      4. A pinhole camera shows an inverted image.
+    </>
+  );
+}
+
+/**
+ * Before/after mock for the home-sections example. Reuses the OutputComparison
+ * sheet classes: the same text once as typed input, once as the handwriting-
+ * style export page. Typographic markup only; no editor logic is involved.
+ */
+function BeforeAfterExample() {
+  return (
+    <div
+      className="compare-pair"
+      role="img"
+      aria-label="Side-by-side example: the same revision notes shown first as typed input and then as the exported handwriting-style page. The words are identical; only the layout changes."
+    >
+      <span className="sr-only">
+        Side-by-side example: the same revision notes shown first as typed input and then as the exported handwriting-style page. The words are identical; only the layout changes.
+      </span>
+      <div className="compare-row">
+        <figure className="compare-card">
+          <figcaption className="compare-label">Before — 你粘贴的原文（打字输入）</figcaption>
+          <article className="compare-sheet is-print">
+            <div className="compare-print-latin">
+              <RevisionSampleLines />
+            </div>
+          </article>
+        </figure>
+        <figure className="compare-card">
+          <figcaption className="compare-label">After — 同一段文字的手写页面（导出 PDF/PNG）</figcaption>
+          <article className="compare-sheet is-lined">
+            <div className="compare-hand-latin">
+              <RevisionSampleLines />
+            </div>
+            <div className="compare-sheet-footer">Niblume · A4 lined · PDF/PNG</div>
+          </article>
+        </figure>
+      </div>
+      <p className="compare-caption compare-caption--after">
+        两个面板逐字一致；改变的是纸张、页边距、行距和手写风格字体，不是任何一个字。
+      </p>
+    </div>
+  );
+}
+
+/** Related faq.ts entries inlined under the FAQ supplement section, with a link to the full FAQ below. */
+function FaqSupplementInline() {
+  const related = ALL_FAQ_ITEMS.filter((item) => item.id === 1 || item.id === 4);
+  return (
+    <>
+      <div className="home-faq-list">
+        {related.map((item) => (
+          <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item" key={item.id}>
+            <h3 className="q">{item.question}</h3>
+            <p className="muted">{item.answer}</p>
+          </div>
+        ))}
+      </div>
+      <p className="prose-muted">
+        这两条回答收录在本页完整 FAQ 区：<a href="#faq">跳到常见问题</a>。
+      </p>
+    </>
+  );
+}
+
+function HomeLongFormSections() {
+  return (
+    <>
+      {HOME_SECTIONS.map((section: HomeSection) => (
+        <section className="section copy-card-section" id={section.id} key={section.id}>
+          <div className="copy-stack-block">
+            <h2>{section.title}</h2>
+            {section.paragraphs.map((paragraph, index) => (
+              <p className="prose-muted" key={`${section.id}-paragraph-${index}`}>
+                {paragraph}
+              </p>
+            ))}
+            {section.items ? (
+              <ul className="list-plain">
+                {section.items.map((item, index) => (
+                  <li key={`${section.id}-item-${index}`}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
+          </div>
+          {section.id === "before-after-real-example" ? <BeforeAfterExample /> : null}
+          {section.id === "faq-supplement-ai-and-guest-export" ? <FaqSupplementInline /> : null}
+          {section.upgradePrompt ? (
+            <div
+              className="copy-card copy-card--paper copy-card--inset copy-card--pad-8"
+              id="free-export-limit"
+            >
+              <h3>Free includes {HOME_FREE_EXPORT_PAGES_PER_MONTH} export pages per month</h3>
+              <p className="prose-muted">{section.upgradePrompt.text}</p>
+              <div className="btn-row">
+                <ContractCta cta={section.upgradePrompt.cta} variant="primary" />
+              </div>
+            </div>
+          ) : null}
+          {section.cta ? (
+            <div className="btn-row">
+              <ContractCta cta={section.cta} variant="primary" />
+              {section.secondaryCta ? (
+                <ContractCta cta={section.secondaryCta} variant="secondary" />
+              ) : null}
+            </div>
+          ) : null}
+        </section>
+      ))}
+    </>
+  );
+}
 
 export function HomePage() {
   return (
@@ -16,11 +216,10 @@ export function HomePage() {
       <Seo path="/" jsonLd={homeJsonLd()} />
       <Header />
       <main id="main" className="page-wrap">
-        <div className="hero-block">
-          <p className="hero-eyebrow">Bilingual English &amp; Hindi</p>
-          <h1 className="display-md">Text to Handwriting AI Converter</h1>
+        <div className="hero-block home-hero">
+          <h1 className="display-md">Text to Handwriting Converter</h1>
           <p className="lede">
-            This text to handwriting ai tool turns typed or pasted text into handwriting-style pages. Choose a style and paper, preview the page, and export a PDF or PNG. English and Hindi are both supported.
+            Free and online, no sign-up needed: paste your English or Hindi text, preview it as a handwriting-style page, and export a watermark-free PDF or PNG. Example: paste “The water cycle has four stages: evaporation, condensation, precipitation, collection” and this editor renders that exact sentence in handwriting-style lettering on a lined A4 page you can download. The <a href="#text-to-handwriting-three-steps">three-step answer below</a> explains every setting it uses.
           </p>
         </div>
         <Editor />
@@ -37,7 +236,7 @@ export function HomePage() {
             </div>
             <div className="copy-card copy-card--sheet">
               <p className="prose-muted">
-                The preview shows your chosen handwriting style, paper, margins, line spacing, and ink colour before you download. When the page looks right, export a PDF or PNG. Free exports include a visible brand watermark that does not cover your text.
+                The preview shows your chosen handwriting style, paper, margins, line spacing, and ink colour before you download. When the page looks right, export a watermark-free PDF or PNG, even as a guest.
               </p>
             </div>
           </div>
@@ -60,16 +259,16 @@ export function HomePage() {
         </section>
 
         <section className="section copy-card-section">
-          <h2>What text to handwriting ai means on Writey</h2>
+          <h2>How Niblume turns text into handwriting</h2>
           <div className="copy-cards">
             <div className="copy-card copy-card--sheet">
               <p className="prose-muted">
-                People search for text to handwriting ai when they want to convert typed text into a handwritten look. Writey does that job with typography: you type or paste text, choose a handwriting-style font and paper, preview the page, and export PDF or PNG.
+                Niblume is a browser-based typography tool. You type or paste text, choose a licensed handwriting-style font and paper, preview the page, and export PDF or PNG.
               </p>
             </div>
             <div className="copy-card copy-card--sheet">
               <p className="prose-muted">
-                The output is typographic, not a scan of anyone’s real handwriting, and not a generative model that writes like a real person. Writey does not clone your own handwriting, and you do not upload a handwriting sample. Writey is not an official school, board, or government service.
+                The output is typographic, not AI-generated and not a scan of anyone’s real handwriting. Niblume does not write content for you or clone your handwriting, and you do not upload a handwriting sample. Niblume is not an official school, board, or government service.
               </p>
             </div>
           </div>
@@ -93,19 +292,21 @@ export function HomePage() {
           </div>
         </section>
 
+        <HomeLongFormSections />
+
         <section className="section copy-card-section">
           <div className="copy-stack-grid">
             <div>
               <h2>Choose a handwriting style</h2>
               <p className="prose-muted">
-                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 15 licensed styles (the 11 Free styles plus 4 Pro styles). Writey does not clone your own handwriting.
+                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 23 licensed styles (the 11 Free styles plus 12 Pro styles), including natural journal, cursive, signature, and marker looks. Niblume does not clone your own handwriting. Browse the full catalogue of <Link to="/handwriting-styles">handwriting styles</Link> before you pick one. For how the font, ink colour, and paper settings work together, see the <Link to="/custom-handwriting-generator">custom handwriting generator</Link> guide.
               </p>
             </div>
             <div id="hindi-support">
               <h2>English and Hindi</h2>
               <p className="prose-muted">
                 The interface is in English. The editor can preview and export both English and Hindi (Devanagari). Hindi is a first-class input and rendering capability, not a leftover print font. For a focused walkthrough, see the{" "}
-                <Link to="/hindi">Hindi support page</Link>.
+                <Link to="/hindi">Hindi support page</Link>, including how <Link to="/hindi">hindi handwriting</Link> pages are previewed and exported.
               </p>
             </div>
           </div>
@@ -115,13 +316,13 @@ export function HomePage() {
           <div className="copy-stack-block">
             <h2>Download PDF or PNG</h2>
             <p className="prose-muted">
-              Both Free and Pro can export PDF and PNG from this online editor. Start on the Free plan, preview the page, then download a PDF or PNG. Free uses standard export quality and a visible watermark. Pro removes the watermark and uses higher export quality.
+              Both Free and Pro can export watermark-free PDF and PNG files from this online editor, including for guests. Pro adds higher export quality.
             </p>
           </div>
           <div className="uses-grid">
             <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
               <h2>Appropriate uses</h2>
-              <p className="prose-muted">Writey is designed for:</p>
+              <p className="prose-muted">Niblume is designed for:</p>
               <ul className="list-plain">
                 <li>Personal notes and organisation</li>
                 <li>Revision materials for your own learning</li>
@@ -132,76 +333,38 @@ export function HomePage() {
               <p className="prose-muted">These are the uses we show on the site. Read Acceptable Use before you export.</p>
             </div>
             <div className="copy-card copy-card--paper copy-card--inset copy-card--pad-8">
-              <h2>What Writey does not do</h2>
+              <h2>What Niblume does not do</h2>
               <ul className="list-plain">
                 <li>We do not build or sell features whose purpose is to evade teachers, OCR, or detection tools.</li>
                 <li>We do not offer a Lifetime plan.</li>
                 <li>We do not promise unlimited pages or unlimited previews. Every plan has caps.</li>
-                <li>Maths, tables, and languages beyond Hindi are not included. Writey does not clone your handwriting.</li>
+                <li>Maths, tables, and languages beyond Hindi are not included. Niblume does not clone your handwriting.</li>
               </ul>
             </div>
           </div>
         </section>
 
-        <section className="section copy-card-section">
-          <div className="plan-intro">
-            <h2>Free and Pro plans</h2>
-            <p className="prose-muted">
-              Start with a useful Free allowance. Upgrade to Pro for more pages, more handwriting styles, higher export quality, and no watermark.
-            </p>
-            <p className="prose-muted">{PRICE_STATUS_SENTENCE}</p>
-          </div>
-          <div className="plan-cards">
-            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-              <h3>Free</h3>
-              <p className="plan-price">{PRICES.free}</p>
-              <p className="muted">
-                {PRICES.freePagesPerMonth} export pages per month, with a watermark.
-              </p>
-              <ul className="list-plain">
-                <li><IconCheck /> Visible brand watermark</li>
-                <li><IconCheck /> PDF and PNG</li>
-                <li><IconCheck /> 11 basic styles, including usable Latin and Devanagari handwriting styles</li>
-                <li><IconCheck /> Start without an account</li>
-              </ul>
-            </article>
-            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-              <h3>Pro</h3>
-              <p className="plan-price">
-                {PRICES.proMonthly} / month or {PRICES.proYearly} / year
-              </p>
-              <p className="muted">
-                {PRICES.proPagesPerMonth} export pages per month, no watermark.
-              </p>
-              <ul className="list-plain">
-                <li><IconCheck /> No watermark</li>
-                <li><IconCheck /> Higher export quality</li>
-                <li><IconCheck /> All 15 licensed styles (the 11 Free styles plus 4 Pro styles; does not include handwriting cloning)</li>
-                <li><IconCheck /> Higher daily caps — still not unlimited</li>
-              </ul>
-            </article>
-          </div>
-          <p className="prose-muted">
-            Neither plan is unlimited. {TAX_LINE}
-          </p>
-          <div className="btn-row">
-            <a className="btn btn-primary" href="/#editor">Start free</a>
-            <Link className="btn btn-secondary" to="/pricing">See pricing</Link>
-          </div>
+        <section className="section home-pricing-section">
+          <PricingContent />
         </section>
 
-        <section className="section copy-card-section">
+        <section className="section copy-card-section" id="faq">
           <h2>Frequently asked questions</h2>
-          <div className="home-faq-list">
-            {HOME_FAQ.map((item) => (
-              <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item" key={item.id}>
-                <h3 className="q">{item.question}</h3>
-                <p className="muted">{item.answer}</p>
+          {FAQ_GROUPS.map((group) => (
+            <div key={group.heading}>
+              <h3>{group.heading}</h3>
+              <div className="home-faq-list">
+                {group.items.map((item) => (
+                  <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item" key={item.id}>
+                    <h3 className="q">{item.question}</h3>
+                    <p className="muted">{item.answer}</p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </div>
+          ))}
           <p>
-            More answers are on the <Link to="/faq">FAQ page</Link>.
+            The full answer set is also available on this page for visitors searching for a <Link to="/">text to handwriting converter</Link>.
           </p>
         </section>
 
@@ -209,7 +372,7 @@ export function HomePage() {
           <div className="copy-card copy-card--sheet copy-card--inset cta-inset">
             <h2>Convert your text now</h2>
             <p className="prose-muted">
-              Open this text to handwriting ai converter, paste your text, and preview a handwriting-style page. You can start without an account.
+              Open the text to handwriting converter, paste your text, and preview a handwriting-style page. You can start without an account.
             </p>
             <div className="btn-row">
               <a className="btn btn-primary" href="/#editor">Start converting</a>

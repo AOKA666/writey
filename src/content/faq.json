@@ -6,7 +6,7 @@
         {
           "id": 1,
           "question": "Do I need an account to convert text to handwriting?",
-          "answer": "No. You can paste text in this free online editor, preview a page, and download a PDF or PNG without signing in. An account is needed to keep your monthly quota across days or subscribe to Pro. Saved export history is not currently provided."
+          "answer": "No. You can paste text, preview a page, and download a watermark-free PDF or PNG without signing in. Log in with Google or email only if you want to keep your monthly quota across days or subscribe to Pro. Saved export history is not currently provided."
         },
         {
           "id": 2,
@@ -15,13 +15,13 @@
         },
         {
           "id": 3,
-          "question": "What can I use Writey for?",
-          "answer": "Writey is for personal notes, revision, letters, journals, accessibility needs, and teacher or classroom examples. It is not positioned for submitting generated pages as handwritten school work when that would break your institution’s rules. Read Acceptable Use before you export."
+          "question": "What can I use Niblume for?",
+          "answer": "Niblume is for personal notes, revision, letters, journals, accessibility needs, and teacher or classroom examples. It is not positioned for submitting generated pages as handwritten school work when that would break your institution’s rules. Read Acceptable Use before you export."
         },
         {
           "id": 4,
-          "question": "Is Writey a text to handwriting ai model that writes like a person?",
-          "answer": "No. Writey is a typography tool: you type or paste text, choose a handwriting-style font and paper, preview the page in this free online editor, and export PDF or PNG. People often search for text to handwriting ai for this job. Writey does not clone a person’s handwriting and does not use a generative model that writes like a human. “AI handwriting generator” may appear in similar searches; it is a secondary synonym, not our product name, and we do not call Writey an AI handwriting generator."
+          "question": "Does Niblume use generative AI?",
+          "answer": "No. Niblume is a browser-based typography tool. It uses licensed handwriting-style fonts and page-layout controls to render the text you enter. It does not call a generative AI model, write content for you, or clone a person’s handwriting."
         }
       ]
     },
@@ -40,7 +40,7 @@
         },
         {
           "id": 7,
-          "question": "Does Writey support other Indian languages?",
+          "question": "Does Niblume support other Indian languages?",
           "answer": "No. Languages beyond English and Hindi are not included. They may be considered later and are not sold as a current add-on."
         }
       ]
@@ -51,12 +51,12 @@
         {
           "id": 8,
           "question": "What file formats can I download?",
-          "answer": "You can download PDF or PNG. This free online tool includes both formats on Free and Pro. Export quality and watermark rules depend on your plan."
+          "answer": "You can download watermark-free PDF or PNG on Free and Pro, including as a guest. Pro adds higher export quality."
         },
         {
           "id": 9,
           "question": "Do Free exports have a watermark?",
-          "answer": "Yes. Free exports include a visible brand watermark that does not cover your text. This is an ordinary brand watermark, not a scan-disguise effect. Pro exports have no watermark."
+          "answer": "No. Guest Free, signed-in Free, and Pro exports are all watermark-free."
         },
         {
           "id": 10,
@@ -76,12 +76,12 @@
         {
           "id": 12,
           "question": "What are the Free plan limits?",
-          "answer": "Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Free is $0 and allows up to 8 export pages per calendar month, with a watermark and standard quality. Daily preview and per-job caps also apply. The core path works without an account."
+          "answer": "Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Free is $0 and allows up to 8 watermark-free export pages per calendar month at standard quality. Daily preview and per-job caps also apply."
         },
         {
           "id": 13,
           "question": "What are the Pro plan limits?",
-          "answer": "Pro includes all 15 licensed styles (the 11 Free styles plus 4 Pro styles). Pro is $3.99 per month or $39 per year, in USD, and allows up to 150 export pages per calendar month, with no watermark and higher export quality. Daily preview and per-job caps still apply. Payments are not open yet."
+          "answer": "Free downloads are already watermark-free. Pro adds all 23 licensed styles (the 11 Free styles plus 12 Pro styles), including natural journal, cursive, signature, and marker looks, plus higher export quality and up to 150 export pages per calendar month. Pro is $3.99 per month or $39 per year, in USD. Daily preview and per-job caps still apply."
         },
         {
           "id": 14,
@@ -115,8 +115,8 @@
         },
         {
           "id": 19,
-          "question": "Does Writey clone my handwriting?",
-          "answer": "No. Writey does not clone your own handwriting. It uses licensed handwriting-style fonts. Handwriting cloning is not a feature or a paid add-on."
+          "question": "Does Niblume clone my handwriting?",
+          "answer": "No. Niblume does not clone your own handwriting. It uses licensed handwriting-style fonts. Handwriting cloning is not a feature or a paid add-on."
         }
       ]
     },
@@ -126,7 +126,7 @@
         {
           "id": 20,
           "question": "How much does Pro cost?",
-          "answer": "Pro is $3.99 per month or $39 per year, in USD. Applicable taxes will be shown at checkout. Payments are not open yet."
+          "answer": "Pro is $3.99 per month or $39 per year, in USD. It renews automatically for the selected billing cycle until cancelled. Applicable taxes will be shown at checkout."
         },
         {
           "id": 21,
@@ -141,17 +141,17 @@
         {
           "id": 23,
           "question": "How do payments and taxes work?",
-          "answer": "Payments will be processed by a third-party provider, to be confirmed. We do not name a vendor as if it were already contracted, and we do not collect full card numbers or UPI secrets in Writey forms. Applicable taxes will be shown at checkout."
+          "answer": "Waffo Pancake acts as merchant of record and processes checkout, payments, taxes, receipts, and refunds. Niblume does not store full card numbers or payment credentials. Applicable taxes will be shown at checkout."
         },
         {
           "id": 24,
           "question": "What is your refund policy?",
-          "answer": "Refund requests are handled under our Refund Policy. The commercial window is still being confirmed. This draft does not take away rights that applicable law says you cannot give up."
+          "answer": "The first successful charge for a new Pro subscription is eligible for a full refund when requested within 7 calendar days and no successful Pro export has been completed. Duplicate charges, service errors, and mandatory legal rights are also covered by our Refund Policy."
         },
         {
           "id": 25,
           "question": "How do I join the Teams or Education waitlist?",
-          "answer": "Use the waitlist or contact form on the Pricing page, or email `support@text2handwriting.site`. This is a request to be contacted, not a purchase."
+          "answer": "Email `support@text2handwriting.site` for Business, Teams, or Education enquiries. These are not currently available as checkout plans."
         }
       ]
     }

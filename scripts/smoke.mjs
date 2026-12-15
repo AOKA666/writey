@@ -63,6 +63,7 @@ const redirects301 = [
 
 const ok200 = [
   "/",
+  "/handwriting-styles",
   "/hindi",
   "/pricing",
   "/faq",
@@ -79,6 +80,7 @@ const ok200 = [
 
 const marketing = [
   "/",
+  "/handwriting-styles",
   "/hindi",
   "/pricing",
   "/faq",
@@ -90,9 +92,10 @@ const marketing = [
 ];
 
 const pageH1 = {
-  "/": "Text to Handwriting AI Converter",
+  "/": "Text to Handwriting Converter",
+  "/handwriting-styles": "Convert text to handwriting and preview 23 styles",
   "/hindi": "Convert Hindi text to handwriting",
-  "/pricing": "Pricing",
+  "/pricing": "Choose your plan",
   "/faq": "Frequently asked questions",
   "/privacy": "Privacy Policy",
   "/terms": "Terms of Use",
@@ -126,6 +129,7 @@ function isLoopbackBase(base) {
 
 const PRODUCTION_PRERENDER_PAGES = [
   ["/", "index.html"],
+  ["/handwriting-styles", "handwriting-styles/index.html"],
   ["/hindi", "hindi/index.html"],
   ["/pricing", "pricing/index.html"],
   ["/faq", "faq/index.html"],
@@ -265,7 +269,7 @@ function recordSharedHtmlChecks(record, path, text) {
   );
   if (path === "/terms" || path === "/privacy" || path === "/pricing" || path === "/faq" || path === "/") {
     record(
-      /Saved export history is not currently provided|does not provide a stored export history|does not currently provide an in-account export history|not stored for later retrieval/i.test(text),
+      /Saved export history is not currently provided|Saved export history is not available|does not provide a stored export history|does not currently provide an in-account export history|not stored for later retrieval/i.test(text),
       `${path} states current export history is not provided`,
     );
   }
@@ -453,11 +457,10 @@ async function check() {
   } catch {
     payload = {};
   }
-  record(closed.status === 200 && payload.state === "payments_closed" && payload.payments_open !== true, "checkout returns payments_closed");
-  if (typeof payload.message === "string") {
-    record(payload.message.includes(SUPPORT_EMAIL), "checkout closed message uses the official support email");
-    record(!payload.message.includes("[DOMAIN]"), "checkout closed message has no [DOMAIN] placeholder");
-  }
+  record(
+    closed.status === 401 && payload?.error?.code === "login_required",
+    "unauthenticated checkout is rejected with login_required",
+  );
 
   if (!isPreview) {
     const qaHome = await fetchRaw(base + "/?qa=1", { host: pageHost });

@@ -1,123 +1,123 @@
 # Terms of Use
 
-**Draft for review. These Terms are a product contract draft. They are not a lawyer’s opinion, not a guarantee of any legal outcome, and not a claim that the service is certified under any statute.**
-
-- Service: Writey
+- Service: Niblume
 - Website: `https://text2handwriting.site`
-- Operator: The legal person that operates Writey will be named on this page once it is confirmed.
 - Support: `support@text2handwriting.site`
-- Last updated: 14 November 2026 (draft; export history wording revised so it is not described as a live feature)
-- Effective date: This policy is a draft for review and does not yet have a confirmed effective date.
+- Effective date: 27 November 2026
+- Last updated: 7 December 2026
 
-These Terms, together with the [Privacy Policy](/privacy), [Cookie Policy](/cookie), [Refund & Cancellation Policy](/refund), and [Acceptable Use](/acceptable-use) pages, govern your use of Writey. If you do not agree, do not use the service.
+These Terms govern your access to and use of Niblume. They should be read together with our [Privacy Policy](/privacy), [Cookie Policy](/cookie), [Refund & Cancellation Policy](/refund), and [Acceptable Use Policy](/acceptable-use). By using Niblume, creating an account, or subscribing to Pro, you agree to these Terms. If you do not agree, do not use the service.
 
 ## 1. The service
 
-Writey is an online tool that turns typed or pasted English or Hindi (Devanagari) text into handwriting-style pages. You can preview pages and export them as PDF or PNG, within the limits of your plan.
+Niblume is a browser-based software-as-a-service tool that converts typed or pasted English or Hindi (Devanagari) text into handwriting-style pages for PDF or PNG export.
 
-Please read this description carefully:
+- Output is a typographic rendering. Niblume does not clone a real person's handwriting.
+- Niblume is not a school, examination board, government service, or document-certification service.
+- Niblume does not guarantee that an export will be accepted by a school, employer, printer, or authority.
+- The current service does not currently provide an in-account export history or later re-download of past files. Exports are generated in your browser for you to save.
 
-- The output is a typographic, handwriting-style rendering. It is not a scan of anyone’s real handwriting, and it does not clone “your own” handwriting.
-- Aesthetic variation (such as tilt, ink pressure, or slight drift) is provided so pages look more natural. It is **not** a tool for evading teachers, OCR, or detection systems, and we do not offer features for that purpose.
-- Writey is not an official, government, school, or examination-board service. It does not produce official documents, certificates, or guaranteed academic results.
-- We do not claim that results are 100% accurate, identical to human handwriting, or fit for any particular official use.
-
-The core editor can be used without an account, subject to Free limits. An account is required to keep quota across days and to subscribe to Pro. The current service does not provide a stored export history or a server-side re-download library.
+The editor may be used as a guest within Free limits. Guest, signed-in Free, and Pro downloads are watermark-free. An account is required only for persistent account quota and Pro subscriptions.
 
 ## 2. Eligibility
 
-The exact minimum age has not been set. As a draft rule:
+You must be at least 18 years old and legally able to enter into a contract to create an account or purchase Pro. A person under 18 may use the guest editor only with the involvement and permission of a parent or legal guardian.
 
-- You may use the Free tool if you can understand these Terms and use the site lawfully.
-- A paid Pro subscription may only be purchased by a person with legal capacity to contract, or by a parent or guardian paying on a student’s behalf.
-- If you use Writey for a school or college, you remain responsible for complying with that institution’s academic integrity rules.
+If you use Niblume for school, college, work, or another organisation, you are responsible for following its rules, including academic-integrity requirements.
 
-## 3. Accounts and guest use
+## 3. Accounts and security
 
-- You are responsible for the activity on your account and for keeping login details confidential.
-- Guest quota may be tracked with essential cookies and/or IP address on a best-effort basis. Signing in may merge recent guest usage into your account so that limits stay accurate.
-- We may refuse, suspend, or rate-limit access to protect the service from abuse, automation, or security risk.
-- The authentication provider, if any, has not been named.
+- Provide an email address you control and keep your account information accurate.
+- You are responsible for activity under your account and for keeping your credentials secure.
+- Notify `support@text2handwriting.site` promptly if you believe your account has been accessed without permission.
+- You may use email/password authentication or Google sign-in. Do not share your account or use another person's account without authorization.
+- We may rate-limit, suspend, or close accounts to prevent abuse, fraud, security threats, payment disputes, or material breaches of these Terms.
 
-## 4. Plans, quotas, and prices
+## 4. Plans, prices, and quotas
 
-Current list prices (Owner-confirmed, in USD). Payments are not open yet:
+Current public prices are shown in USD:
 
-| Plan | Price (display) | Main commercial limits |
+| Plan | Price | Main included features |
 |---|---|---|
-| Free | $0, USD | Up to 8 export pages per calendar month, visible watermark, standard export quality, 8 handwriting styles, daily preview cap. No stored re-download library is currently provided. |
-| Pro | $3.99 / month or $39 / year, USD | Up to 150 export pages per calendar month, no watermark, higher export quality, all licensed styles. A 30-day stored export history is not currently provided. |
+| Free | $0 | Up to 8 watermark-free export pages per calendar month, 11 handwriting styles, and standard-quality PDF and PNG export |
+| Pro monthly | $3.99 each month | Up to 150 export pages per calendar month, all 23 styles, higher-quality export, and higher daily limits |
+| Pro yearly | $39 each year | The same Pro features, billed yearly |
 
-Exports are generated in the browser for you to save at the time of export. The current service does not offer in-account history viewing or later re-download of past exports. A Free short re-download window or a Pro 30-day export history, if later offered, has not been set and must not be described as available until it is implemented.
+Daily preview, pages-per-preview, and export-job limits also apply. Neither plan is unlimited. Current details are displayed on the public [Pricing page](/pricing).
 
-The display and list currency is USD, as confirmed by the Owner on 13 November 2026. This supersedes the earlier INR recommended prices (₹299 / month or ₹2,499 / year), which must not be used. The Owner-confirmed list prices are Free $0 and Pro $3.99 / month or $39 / year, in USD. The billing timezone, GST or other tax treatment, and the payment provider have not been confirmed. Payments are not open yet. Do not show an unregulated INR price alongside USD, and do not treat an exchange-rate snapshot as a fixed front-end conversion.
+We may change plan features, quotas, or prices. A price change will not be applied to a completed billing period. Where required, we will provide reasonable advance notice before a changed renewal price takes effect.
 
-Additional rules that will not be softened:
+## 5. Subscriptions, payments, and taxes
 
-- Neither plan is unlimited. Pro has a monthly page cap. Previews also have daily and per-job caps.
-- We do not sell a Lifetime plan.
-- Business, Teams, or Education access, if shown, is Contact / Waitlist only. It is not available for immediate purchase and has no public price.
-- We do not sell detection-avoidance features, “exam season” or “assignment” passes, or handwriting-clone, high-quality maths/tables, or extra Indian languages as paid add-ons.
+Pro is a recurring subscription. By selecting a paid plan and completing checkout, you authorize recurring charges of the displayed amount for the chosen monthly or yearly billing cycle until you cancel.
 
-If a payment fails, is cancelled, or a subscription expires, access returns to Free limits. Pages already used in the period still count against the server-side record.
+- Monthly subscriptions automatically renew each month.
+- Yearly subscriptions automatically renew each year.
+- Applicable taxes, if any, are calculated and displayed at checkout.
+- Waffo Pancake acts as merchant of record and processes checkout, payment, tax, receipts, refunds, and payment-method data. Niblume does not store full card numbers or payment credentials.
+- A failed, reversed, or refunded payment may prevent or end Pro access.
 
-Production charging must use a real checkout, or a clear “payments are not open yet” state. We will not present a fake Buy button that charges nothing and pretends to upgrade you.
+## 6. Cancellation
 
-## 5. Acceptable use and academic integrity
+You may cancel at any time through the Waffo Pancake customer portal. When signed in with an active Pro plan, open the [Pricing page](/pricing) and select **Manage subscription**.
 
-You must follow the [Acceptable Use](/acceptable-use) page, which is part of these Terms.
+Cancellation stops future renewals. Unless a refund is approved, Pro remains available until the end of the already-paid billing period and then returns to Free. You may contact `support@text2handwriting.site` if you need help accessing the cancellation portal.
 
-You may use Writey for personal notes, revision, letters, journals, accessibility needs, and teacher or classroom examples.
+## 7. Refunds and billing disputes
 
-You may not use Writey to commit academic dishonesty, including submitting generated pages as if they were your own handwritten school or college work when that would violate your institution’s rules. You may not use Writey to bypass teachers, OCR, or detection tools, and you may not ask us to build or enable Anti-Copy, Auto Mistake, scan-disguise, or similar features.
+Refund eligibility and request instructions are set out in the [Refund & Cancellation Policy](/refund), which forms part of these Terms.
 
-We may remove content, limit exports, or close accounts that reasonably appear to violate these rules. That does not make us an academic investigation body, and we do not monitor every page you create.
+If you believe a charge is incorrect or duplicated, contact `support@text2handwriting.site` with your account email and transaction reference. Never send a full card number, password, PIN, or one-time code.
 
-## 6. Your content and our intellectual property
+## 8. Acceptable use
 
-- You retain whatever rights you already have in the text you type or paste. You grant us a limited licence to process that text solely to provide the preview, export, quota, security, and support functions described in the Privacy Policy.
-- The Writey name, site, software, paper textures, and licensed fonts are owned by us or our licensors. We do not grant you a licence to download, extract, or redistribute font files, or to reuse our paper textures or brand assets outside the exported pages you create for your own use.
-- The typefaces shipped with this site are Newsreader, IBM Plex Sans, Caveat, Patrick Hand, Kalam, Indie Flower, Shadows Into Light, Architects Daughter, Covered By Your Grace, Dekko, and Amita, each licensed under the SIL Open Font License, Version 1.1; Dancing Script, also SIL OFL 1.1, which has a Reserved Font Name and is displayed in the product as “Studio Loop”; and Homemade Apple, licensed under the Apache License, Version 2.0, displayed in the product as “Orchard Script”. Copies of those licences are kept with the font files.
-- You are responsible for the text you enter (including that you have the right to use it, and that it is lawful).
-- Exported pages are provided for your personal or internal use as described in these Terms. They are not official records.
+You must follow the [Acceptable Use Policy](/acceptable-use). In particular, you may not use Niblume to:
 
-## 7. Payments, renewal, and cancellation
+- commit academic dishonesty or misrepresent generated pages as personally handwritten work where that would violate applicable rules;
+- create illegal, fraudulent, deceptive, infringing, threatening, hateful, or abusive content;
+- forge signatures, official records, certificates, identity documents, or evidence;
+- evade teachers, OCR, detection tools, quotas, security controls, or payment;
+- disrupt, scrape, reverse-engineer, overload, or gain unauthorized access to the service; or
+- resell or sublicense the service without written permission.
 
-- Pro is a recurring subscription (monthly or yearly) once payments are enabled. The payment provider and methods (for example UPI, card, or net banking) have not been named.
-- How renewals and invoices will be handled, and whether prices are shown inclusive or exclusive of GST, has not been confirmed. This page does not state that prices are inclusive or exclusive of GST.
-- You can cancel future renewals through the account or payment-provider flow once that flow exists, or by contacting `support@text2handwriting.site`.
-- After cancellation, Pro usually remains available until the end of the paid period, then reverts to Free. Whether any unused time is refunded is described in the [Refund & Cancellation Policy](/refund) and is not finally confirmed in this draft.
-- Taxes, any GSTIN, and how tax invoices will be issued have not been confirmed.
+## 9. Your content and intellectual property
 
-## 8. Disclaimers
+You retain the rights you already hold in text you enter. You grant the operator a limited, non-exclusive right to process that text only as needed to provide the requested preview and export. Source text is processed in the browser and is not accepted by Niblume's quota API.
 
-To the fullest extent permitted by applicable law:
+You are responsible for ensuring that your text is lawful and that you have the right to use it.
 
-- The service is provided on an “as is” and “as available” basis. We do not warrant uninterrupted or error-free operation.
-- We do not warrant that output will be accepted by any school, employer, printer, or authority, or that it will be indistinguishable from handwriting produced by a person.
-- We do not guarantee grades, marks, academic outcomes, or that use of the service will be undetectable.
-- Nothing on the site is legal, tax, or academic advice.
+Niblume's software, brand, design, textures, and other service materials belong to the operator or applicable licensors. The bundled handwriting and interface fonts are licensed under the SIL Open Font License 1.1 or Apache License 2.0, as identified with the font files. You may use lawful exports you create, but may not extract or redistribute the underlying software, font files, textures, or brand assets except as their licences permit.
 
-Some rights under Indian consumer or other law may not be excluded. Those mandatory rights are not limited by this section. The exact effect of this disclaimer has not been settled and should be reviewed by qualified counsel before a paid launch.
+## 10. Availability and disclaimers
 
-## 9. Liability
+The service is provided on an “as is” and “as available” basis. To the maximum extent permitted by law, we do not guarantee uninterrupted availability, error-free output, exact visual results, fitness for a particular purpose, academic outcomes, or acceptance by any institution.
 
-Subject to any non-waivable rights that may apply, and once the operator is confirmed, we intend to limit our aggregate liability for a claim relating to the service to the amount you paid us for Pro in the three (3) months before the claim, or, if you used only the Free plan, to a modest fixed cap that counsel will confirm. This is a **draft commercial position**, not a legal conclusion, and the final cap, exceptions (for example fraud, death or personal injury caused by negligence, or other liabilities that cannot be limited), and enforceability have not been settled.
+Niblume provides a formatting tool, not legal, tax, academic, medical, or professional advice. Mandatory consumer rights that cannot lawfully be excluded remain unaffected.
 
-We are not liable for losses caused by misuse, academic or professional consequences of how you use exports, matters outside our reasonable control, or payment-provider outages, except where a mandatory law says otherwise.
+## 11. Limitation of liability
 
-## 10. Changes and termination
+To the maximum extent permitted by applicable law, the operator is not liable for indirect, incidental, special, consequential, or punitive loss arising from use or inability to use Niblume. The operator's aggregate liability relating to the service will not exceed the amount you paid for Pro during the 12 months immediately before the event giving rise to the claim.
 
-We may change the service, these Terms, or plan limits. For material changes, we will update this page and, where reasonable, notify account holders. If you do not agree, you should stop using the service and cancel any subscription.
+These limitations do not apply where liability cannot legally be limited, including liability arising from fraud or other non-excludable obligations.
 
-We may suspend or end the service or an account if we reasonably believe these Terms have been broken, if we must do so for legal or security reasons, or if the service is discontinued. Prepaid refunds in a discontinuation scenario have not been settled and will follow the Refund Policy and any mandatory law.
+## 12. Suspension and termination
 
-## 11. Governing law
+We may suspend or terminate access when reasonably necessary to address a material breach, fraud, unlawful use, security risk, payment reversal, legal requirement, or discontinuation of the service. If we discontinue paid service for reasons unrelated to your breach, we will provide an appropriate refund or credit for the unused prepaid period where required by law or this policy.
 
-Governing law and venue have not been settled, because the legal entity is not yet confirmed. The draft intention, given that the product is aimed at users in India, is that the laws of India will govern, and that courts in a city in India (to be named once the operator is confirmed) will have jurisdiction, without limiting any mandatory consumer-forum rights you may have. This is not a concluded legal choice-of-law opinion.
+You may request account closure by emailing `privacy@text2handwriting.site`. Subscription cancellation and account closure are separate actions; cancel your subscription before closing your account.
 
-## 12. Contact
+## 13. Governing law and disputes
 
-- Support: `support@text2handwriting.site`
-- Privacy: `privacy@text2handwriting.site`
-- Operator: The legal person that operates Writey, and its registered address, will be named on this page once they are confirmed.
+These Terms are governed by applicable law. Nothing in these Terms overrides mandatory consumer protections that apply in your place of residence.
+
+Before starting formal proceedings, contact `support@text2handwriting.site` so we can try to resolve the matter. Any unresolved dispute will be submitted to a court with competent jurisdiction under applicable law.
+
+## 14. Changes
+
+We may update these Terms. For material changes, we will provide reasonable notice on the website or by email before the new terms take effect where required. The date at the top of this page will show the latest revision.
+
+## 15. Contact
+
+- Service provider: Niblume
+- Support, billing, cancellations, and refunds: `support@text2handwriting.site`
+- Privacy and account deletion: `privacy@text2handwriting.site`

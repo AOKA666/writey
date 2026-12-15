@@ -17,8 +17,9 @@ export type Entitlement = {
   pages_per_preview_limit: number;
   quota_reset_at: string;
   watermark: boolean;
-  payments_open: false;
-  payments_state: "payments_closed";
+  payments_open: boolean;
+  payments_state: "payments_closed" | "payments_open";
+  payment_provider: "none" | "waffo";
 };
 
 export type QuotaKind = "pages" | "jobs" | "previews" | "pages_per_export";
@@ -52,7 +53,7 @@ export function limitsFor(plan: PlanId) {
     pages_per_preview_limit: paid
       ? PRICES.proPagesPerPreview
       : PRICES.freePagesPerPreview,
-    watermark: !paid,
+    watermark: false,
   };
 }
 
@@ -72,9 +73,10 @@ export function defaultEntitlement(partial?: Partial<Entitlement>): Entitlement 
     ...limits,
     ...partial,
     plan_id: plan,
-    watermark: plan !== "pro",
+    watermark: false,
     payments_open: false,
     payments_state: "payments_closed",
+    payment_provider: "none",
   };
 }
 

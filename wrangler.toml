@@ -1,4 +1,4 @@
-# writey Workers: preview (default) and production ([env.production]).
+# Niblume Workers: preview (default) and production ([env.production]).
 # Tech stack is Cloudflare-first but still [待确认].
 # Do not put secrets here. Do not bind a custom domain in this file.
 
@@ -23,6 +23,12 @@ html_handling = "none"
 # Public, non-secret config.
 [vars]
 SITE_URL = ""
+PAYMENT_PROVIDER = "waffo"
+WAFFO_MODE = "test"
+WAFFO_MERCHANT_ID = "MER_6wQ7z7KLzMg68Lg400P1wA"
+WAFFO_STORE_ID = "STO_3j4lrNeLWAtpWu4vImhBmc"
+WAFFO_MONTHLY_PRODUCT_ID = "PROD_4vL8HaAAflZejtD9iyHSYM"
+WAFFO_YEARLY_PRODUCT_ID = "PROD_1g3UQetCXimQLJ55aV5DRS"
 
 # Preview D1 only. Never point the preview Worker at the production database.
 [[d1_databases]]
@@ -50,6 +56,12 @@ html_handling = "none"
 
 [env.production.vars]
 SITE_URL = "https://text2handwriting.site"
+PAYMENT_PROVIDER = "waffo"
+WAFFO_MODE = "prod"
+WAFFO_MERCHANT_ID = "MER_6wQ7z7KLzMg68Lg400P1wA"
+WAFFO_STORE_ID = "STO_3j4lrNeLWAtpWu4vImhBmc"
+WAFFO_MONTHLY_PRODUCT_ID = "PROD_4vL8HaAAflZejtD9iyHSYM"
+WAFFO_YEARLY_PRODUCT_ID = "PROD_1g3UQetCXimQLJ55aV5DRS"
 
 [[env.production.d1_databases]]
 binding = "DB"

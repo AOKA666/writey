@@ -8,30 +8,29 @@ import {
   A4_HEIGHT_PX,
   A4_WIDTH_PX,
   MM_TO_PX,
-  MOBILE_PREVIEW_FONT_PX,
   MOBILE_PREVIEW_LINE_HEIGHT_PX,
   MOBILE_PREVIEW_MAX_WIDTH_PX,
   MOBILE_PREVIEW_RULING_PX,
-  PREVIEW_FONT_PX,
   fontRuns,
   layoutDocument,
   layoutMobilePreviewDocument,
+  mobilePreviewFontSize,
+  mobilePreviewLineSpacing,
 } from "@/lib/typography";
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 
 type Props = {
   text: string;
   settings: EditorSettings;
-  watermark: boolean;
   loading?: boolean;
   error?: string | null;
   languageLabel: string;
 };
 
 const SAMPLE_EN =
-  "Welcome to Writey — thanks for visiting. Type on the left, choose a handwriting style, and this preview is the page you can export as a PDF or PNG.";
+  "Welcome to Niblume — thanks for visiting. Type on the left, choose a handwriting style, and this preview is the page you can export as a PDF or PNG.";
 const SAMPLE_HI =
-  "Writey में आपका स्वागत है, आने के लिए धन्यवाद। बाईं ओर अपना पाठ लिखें, लिखावट शैली चुनें — यह पूर्वावलोकन वही पृष्ठ है जो PDF या PNG में मिलेगा।";
+  "Niblume में आपका स्वागत है, आने के लिए धन्यवाद। बाईं ओर अपना पाठ लिखें, लिखावट शैली चुनें — यह पूर्वावलोकन वही पृष्ठ है जो PDF या PNG में मिलेगा।";
 
 const MOBILE_PREVIEW_MQ = `(max-width: ${MOBILE_PREVIEW_MAX_WIDTH_PX}px)`;
 
@@ -132,7 +131,7 @@ function BilingualSpecimen({
   );
 }
 
-export function PaperPreview({ text, settings, watermark, loading, error, languageLabel }: Props) {
+export function PaperPreview({ text, settings, loading, error, languageLabel }: Props) {
   const trimmed = text.trim();
   const isMobilePreview = useMobilePreview();
   const [fontsReady, setFontsReady] = useState(
@@ -194,6 +193,12 @@ export function PaperPreview({ text, settings, watermark, loading, error, langua
   const mobilePadTop = readableBox.width > 0 ? readableBox.width * (settings.marginTop / (A4_WIDTH_PX / MM_TO_PX)) : 0;
   const mobilePadBottom = readableBox.width > 0 ? readableBox.width * (settings.marginBottom / (A4_WIDTH_PX / MM_TO_PX)) : 0;
   const contentWidthPx = Math.max(0, readableBox.width - mobilePadLeft - mobilePadRight);
+  const readableFontSize = mobilePreviewFontSize(settings.fontSize);
+  const readableLineSpacing = mobilePreviewLineSpacing(settings.lineSpacing);
+  const readableLineHeight = Math.max(
+    readableLineSpacing - (MOBILE_PREVIEW_RULING_PX - MOBILE_PREVIEW_LINE_HEIGHT_PX),
+    readableFontSize + 2,
+  );
   // Use a tall canvas so the readable view wraps to width only and does not
   // paginate. Extra pages inside the fixed 32rem wrap shrink the first card.
   const readableCanvasHeightPx = 10000;
@@ -215,7 +220,7 @@ export function PaperPreview({ text, settings, watermark, loading, error, langua
   const padTop = isMobilePreview ? mobilePadTop : padTopA4;
   const padLeft = isMobilePreview ? mobilePadLeft : padLeftA4;
   const readableSettings: EditorSettings = isMobilePreview
-    ? { ...settings, lineSpacing: MOBILE_PREVIEW_RULING_PX }
+    ? { ...settings, lineSpacing: readableLineSpacing }
     : settings;
 
   return (
@@ -232,14 +237,13 @@ export function PaperPreview({ text, settings, watermark, loading, error, langua
               style={
                 {
                   "--line": isMobilePreview
-                    ? `${MOBILE_PREVIEW_RULING_PX}px`
+                    ? `${readableLineSpacing}px`
                     : `${settings.lineSpacing * (scale || 1)}px`,
                   "--pad-top": isMobilePreview ? `${mobilePadTop}px` : `${padTopA4 * (scale || 1)}px`,
                   "--pad-left": isMobilePreview ? `${mobilePadLeft}px` : `${padLeftA4 * (scale || 1)}px`,
                 } as CSSProperties
               }
             >
-              {watermark ? <div className="sheet-watermark sheet-watermark--fill">WRITEY FREE</div> : null}
               <div className="sheet-date">
                 {trimmed ? (
                   <span className="sheet-item-label">
@@ -271,8 +275,8 @@ export function PaperPreview({ text, settings, watermark, loading, error, langua
                             key={`${page}-${i}`}
                             line={line}
                             settings={readableSettings}
-                            fontSize={MOBILE_PREVIEW_FONT_PX}
-                            lineHeight={MOBILE_PREVIEW_LINE_HEIGHT_PX}
+                            fontSize={readableFontSize}
+                            lineHeight={readableLineHeight}
                           />
                         ))}
                       </div>
@@ -315,7 +319,7 @@ export function PaperPreview({ text, settings, watermark, loading, error, langua
                             }}
                           >
                             {pageLines.map((line, i) => (
-                              <LineView key={`${page}-${i}`} line={line} settings={settings} fontSize={PREVIEW_FONT_PX} />
+                              <LineView key={`${page}-${i}`} line={line} settings={settings} fontSize={settings.fontSize} />
                             ))}
                           </div>
                         ) : page === 0 ? (
@@ -333,7 +337,7 @@ export function PaperPreview({ text, settings, watermark, loading, error, langua
                 )}
               </div>
               <div className="sheet-footer">
-                <span>Writey</span>
+                <span>Niblume</span>
                 <span>
                   Page {page + 1} of {pages}
                 </span>

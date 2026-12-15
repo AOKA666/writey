@@ -17,11 +17,15 @@ export function Header() {
       <div className="site-header__inner">
         <Link className="brand" to="/" onClick={close}>
           <IconPen />
-          <span>Writey</span>
+          <span>Niblume</span>
         </Link>
         <nav className="primary-nav" aria-label="Primary">
           {PRIMARY_NAV.map((item) =>
-            item.href.startsWith("/#") ? (
+            item.href === "/handwriting-styles" ? (
+              <a key={item.href} href={item.href}>
+                {item.label}
+              </a>
+            ) : item.href.startsWith("/#") ? (
               <Link
                 key={item.href}
                 to={item.href}
@@ -48,7 +52,9 @@ export function Header() {
                 Log out
               </button>
             </>
-          ) : null}
+          ) : (
+            <Link className="header-quiet-action" to="/login">Log in</Link>
+          )}
           <button
             type="button"
             className="menu-toggle"
@@ -62,16 +68,22 @@ export function Header() {
         </div>
       </div>
       <nav id="mobile-nav" className="mobile-nav" hidden={!open} aria-label="Mobile">
-        {PRIMARY_NAV.map((item) => (
-          <Link key={item.href} to={item.href} onClick={close}>
-            {item.label}
-          </Link>
-        ))}
+        {PRIMARY_NAV.map((item) =>
+          item.href === "/handwriting-styles" ? (
+            <a key={item.href} href={item.href}>{item.label}</a>
+          ) : (
+            <Link key={item.href} to={item.href} onClick={close}>
+              {item.label}
+            </Link>
+          ),
+        )}
         {entitlement.signed_in ? (
           <button type="button" className="linkish" onClick={() => { close(); void logoutUser(); }}>
             Log out
           </button>
-        ) : null}
+        ) : (
+          <Link to="/login" onClick={close}>Log in</Link>
+        )}
       </nav>
     </header>
   );

@@ -15,6 +15,7 @@ import {
   login,
   logout,
   register,
+  type CheckoutResult,
 } from "@/lib/api";
 import {
   defaultEntitlement,
@@ -36,7 +37,7 @@ type SessionCtx = {
   consume: (kind: "pages" | "jobs" | "previews", pages?: number) => Promise<Entitlement>;
   setPlanForQa: (plan: PlanId) => void;
   forceQuotaExhausted: (on: boolean) => void;
-  requestCheckout: () => Promise<"payments_closed">;
+  requestCheckout: (billingPeriod: "monthly" | "yearly") => Promise<CheckoutResult>;
   checkExport: (pageCount: number) => ReturnType<typeof evaluateExport>;
   checkPreview: () => ReturnType<typeof evaluatePreview>;
 };
@@ -124,9 +125,8 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     );
   }, []);
 
-  const requestCheckout = useCallback(async () => {
-    await checkout();
-    return "payments_closed" as const;
+  const requestCheckout = useCallback(async (billingPeriod: "monthly" | "yearly") => {
+    return checkout(billingPeriod);
   }, []);
 
   const visible = useMemo(() => applyQa(entitlement, qa), [entitlement, qa]);

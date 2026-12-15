@@ -5,13 +5,11 @@ import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
+import { pricingMarkup, pricingOverviewMarkup } from "../shared/pricing-markup.ts";
 import { scrubPlaceholderHostUrls } from "../shared/site-origin.ts";
+import { HANDWRITING_STYLES } from "../src/content/handwriting.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-
-const PRICE_STATUS_SENTENCE =
-  "Prices are shown in USD. Payments are not open yet.";
-const TAX_LINE = "Applicable taxes will be shown at checkout.";
 
 function esc(s) {
   return String(s)
@@ -63,9 +61,9 @@ const PRICING_FAQ = [
       "No. Pro allows up to 150 export pages per month, and previews have daily caps.",
   },
   {
-    question: "Do I need to pay to try Writey?",
+    question: "Do I need to pay to try Niblume?",
     answer:
-      "No. The Free plan is $0 and can complete a useful preview and export, with a watermark and monthly limits.",
+      "No. The Free plan is $0, and guest downloads are watermark-free. Monthly limits still apply.",
   },
   {
     question: "Can I buy a Lifetime plan?",
@@ -86,9 +84,9 @@ const HINDI_FAQ = [
     answer: "No. The interface is in English. Hindi is supported for input, preview, and export.",
   },
   {
-    question: "Is Hindi the main keyword for the whole site?",
+    question: "Is Hindi the main focus of the whole site?",
     answer:
-      "No. This page explains a supported language in the converter. The homepage keyword is text to handwriting ai.",
+      "No. This page explains one supported language in the same English and Hindi converter.",
   },
 ];
 
@@ -96,12 +94,12 @@ const HOME_FAQ = [
   {
     question: "Do I need an account to convert text to handwriting?",
     answer:
-      "No. You can paste text in this free online editor, preview a page, and download a PDF or PNG without signing in. An account is needed to keep quota across days or subscribe to Pro. Saved export history is not currently provided.",
+      "No. You can paste text, preview a page, and download a watermark-free PDF or PNG without signing in. Log in only to keep quota across days or subscribe to Pro. Saved export history is not currently provided.",
   },
   {
-    question: "Is Writey a text to handwriting ai model that writes like a person?",
+    question: "Does Niblume use generative AI?",
     answer:
-      "No. Writey is a typography tool: you type or paste text, choose a handwriting-style font and paper, preview the page in this free online editor, and export PDF or PNG. People often search for text to handwriting ai for this job. Writey does not clone a person’s handwriting and does not use a generative model that writes like a human.",
+      "No. Niblume is a browser-based typography tool. It uses licensed handwriting-style fonts and page-layout controls to render the text you enter. It does not call a generative AI model, write content for you, or clone a person’s handwriting.",
   },
   {
     question: "Can I convert Hindi text as well as English?",
@@ -111,12 +109,12 @@ const HOME_FAQ = [
   {
     question: "What file formats can I download?",
     answer:
-      "You can download PDF or PNG. This free online tool includes both formats on Free and Pro. Quality and watermark rules depend on your plan.",
+      "You can download watermark-free PDF or PNG on Free and Pro, including as a guest. Pro adds higher export quality.",
   },
   {
     question: "Is it okay to submit these pages as handwritten school work?",
     answer:
-      "No, not if that would break your school or college rules. Writey is for personal notes, revision, letters, journals, accessibility needs, and teacher or classroom examples. See Acceptable Use.",
+      "No, not if that would break your school or college rules. Niblume is for personal notes, revision, letters, journals, accessibility needs, and teacher or classroom examples. See Acceptable Use.",
   },
 ];
 
@@ -131,6 +129,7 @@ function siteFooter() {
     ["Refund & Cancellation", "/refund"],
     ["Acceptable Use", "/acceptable-use"],
     ["Hindi support", "/hindi"],
+    ["Browse all styles", "/handwriting-styles"],
     ["Open the editor", "/#editor"],
   ]
     .map(([label, href]) => `<li><a href="${href}">${label}</a></li>`)
@@ -140,8 +139,9 @@ function siteFooter() {
       <div class="site-footer__inner">
         <div class="site-footer__grid">
           <div>
-            <p class="headline-md" style="margin: 0">Writey</p>
+            <p class="headline-md" style="margin: 0">Niblume</p>
             <p class="muted body-sm">text to handwriting converter</p>
+            <a class="directory-badge" href="https://askaiforit.com/tools/niblume" target="_blank" rel="noopener noreferrer"><img src="https://askaiforit.com/badges/badge-3.svg" alt="Listed on Ask AI For It" width="150" height="44"></a>
           </div>
           <ul class="footer-links">
               ${links}
@@ -152,7 +152,7 @@ function siteFooter() {
           ·
           Privacy: <a href="mailto:privacy@text2handwriting.site">privacy@text2handwriting.site</a>
           <br />
-          © ${year} Writey.
+          © ${year} Niblume.
         </p>
       </div>
     </footer>`;
@@ -198,25 +198,19 @@ function renderLegal(id, h1) {
         <div class="hero-block">
           <h1 class="display-md">${esc(h1)}</h1>
         </div>
-        <div class="draft-banner">
-          <strong>Draft for review — Draft v2026-11-13</strong>
-          <p style="margin: 0">
-            This page is a product policy draft, not a legal opinion and not a certification of compliance with any law. The legal person that operates Writey, and the effective date of this policy, will be named once they are confirmed.
-          </p>
-        </div>
         <div class="legal-layout">
           <article class="legal-body">${body}</article>
         </div>
       </main>`;
 }
 
-function homeBody() {
+function homeBody(paymentsOpen = false) {
   return `<main id="main" class="page-wrap">
         <div class="hero-block">
           <p class="hero-eyebrow">Bilingual English &amp; Hindi</p>
-          <h1 class="display-md">Text to Handwriting AI Converter</h1>
+          <h1 class="display-md">Text to Handwriting Converter</h1>
           <p class="lede">
-            This text to handwriting ai tool turns typed or pasted text into handwriting-style pages. Choose a style and paper, preview the page, and export a PDF or PNG. English and Hindi are both supported.
+            This converter turns typed or pasted text into handwriting-style pages. Choose a style and paper, preview the page, and export a PDF or PNG. English and Hindi are both supported.
           </p>
         </div>
         <section class="section output-comparison" id="output-comparison">
@@ -230,14 +224,14 @@ function homeBody() {
                 <figcaption class="compare-label">On-screen preview</figcaption>
                 <article class="compare-sheet is-lined">
                   <div class="compare-hand-latin">Personal notes — 13 November<br><br>- Pack a letter to Asha<br>- Revision points on light and shade<br>- A short journal after the evening walk</div>
-                  <div class="compare-sheet-footer">Writey Preview Mode</div>
+                  <div class="compare-sheet-footer">Niblume Preview Mode</div>
                 </article>
               </figure>
               <figure class="compare-card">
                 <figcaption class="compare-label">Exported PDF page</figcaption>
                 <article class="compare-sheet is-lined">
                   <div class="compare-hand-latin">Personal notes — 13 November<br><br>- Pack a letter to Asha<br>- Revision points on light and shade<br>- A short journal after the evening walk</div>
-                  <div class="compare-sheet-footer">Writey Page 1 (Exported PDF)</div>
+                  <div class="compare-sheet-footer">Niblume Page 1 (Exported PDF)</div>
                 </article>
               </figure>
             </div>
@@ -272,7 +266,7 @@ function homeBody() {
             </div>
             <div class="copy-card copy-card--sheet">
               <p class="prose-muted">
-                The preview shows your chosen handwriting style, paper, margins, line spacing, and ink colour before you download. When the page looks right, export a PDF or PNG. Free exports include a visible brand watermark that does not cover your text.
+                The preview shows your chosen handwriting style, paper, margins, line spacing, and ink colour before you download. When the page looks right, export a watermark-free PDF or PNG, even as a guest.
               </p>
             </div>
           </div>
@@ -293,16 +287,16 @@ function homeBody() {
           </div>
         </section>
         <section class="section copy-card-section">
-          <h2>What text to handwriting ai means on Writey</h2>
+          <h2>How Niblume turns text into handwriting</h2>
           <div class="copy-cards">
             <div class="copy-card copy-card--sheet">
               <p class="prose-muted">
-                People search for text to handwriting ai when they want to convert typed text into a handwritten look. Writey does that job with typography: you type or paste text, choose a handwriting-style font and paper, preview the page, and export PDF or PNG.
+                Niblume is a browser-based typography tool. You type or paste text, choose a licensed handwriting-style font and paper, preview the page, and export PDF or PNG.
               </p>
             </div>
             <div class="copy-card copy-card--sheet">
               <p class="prose-muted">
-                The output is typographic, not a scan of anyone’s real handwriting, and not a generative model that writes like a real person. Writey does not clone your own handwriting, and you do not upload a handwriting sample. Writey is not an official school, board, or government service.
+                The output is typographic, not AI-generated and not a scan of anyone’s real handwriting. Niblume does not write content for you or clone your handwriting, and you do not upload a handwriting sample. Niblume is not an official school, board, or government service.
               </p>
             </div>
           </div>
@@ -329,7 +323,7 @@ function homeBody() {
             <div>
               <h2>Choose a handwriting style</h2>
               <p class="prose-muted">
-                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 15 licensed styles (the 11 Free styles plus 4 Pro styles). Writey does not clone your own handwriting.
+                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 23 licensed styles (the 11 Free styles plus 12 Pro styles), including natural journal, cursive, signature, and marker looks. Niblume does not clone your own handwriting.
               </p>
             </div>
             <div id="hindi-support">
@@ -344,13 +338,13 @@ function homeBody() {
           <div class="copy-stack-block">
             <h2>Download PDF or PNG</h2>
             <p class="prose-muted">
-              Both Free and Pro can export PDF and PNG from this online editor. Start on the Free plan, preview the page, then download a PDF or PNG. Free uses standard export quality and a visible watermark. Pro removes the watermark and uses higher export quality.
+              Both Free and Pro can export watermark-free PDF and PNG files from this online editor, including for guests. Pro adds higher export quality.
             </p>
           </div>
           <div class="uses-grid">
             <div class="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
               <h2>Appropriate uses</h2>
-              <p class="prose-muted">Writey is designed for:</p>
+              <p class="prose-muted">Niblume is designed for:</p>
               <ul class="list-plain">
                 <li>Personal notes and organisation</li>
                 <li>Revision materials for your own learning</li>
@@ -361,53 +355,18 @@ function homeBody() {
               <p class="prose-muted">These are the uses we show on the site. Read Acceptable Use before you export.</p>
             </div>
             <div class="copy-card copy-card--paper copy-card--inset copy-card--pad-8">
-              <h2>What Writey does not do</h2>
+              <h2>What Niblume does not do</h2>
               <ul class="list-plain">
                 <li>We do not build or sell features whose purpose is to evade teachers, OCR, or detection tools.</li>
                 <li>We do not offer a Lifetime plan.</li>
                 <li>We do not promise unlimited pages or unlimited previews. Every plan has caps.</li>
-                <li>Maths, tables, and languages beyond Hindi are not included. Writey does not clone your handwriting.</li>
+                <li>Maths, tables, and languages beyond Hindi are not included. Niblume does not clone your handwriting.</li>
               </ul>
             </div>
           </div>
         </section>
-        <section class="section copy-card-section">
-          <div class="plan-intro">
-            <h2>Free and Pro plans</h2>
-            <p class="prose-muted">
-              Start with a useful Free allowance. Upgrade to Pro for more pages, more handwriting styles, higher export quality, and no watermark.
-            </p>
-            <p class="prose-muted">${esc(PRICE_STATUS_SENTENCE)}</p>
-          </div>
-          <div class="plan-cards">
-            <article class="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-              <h3>Free</h3>
-              <p class="plan-price">$0</p>
-              <p class="muted">8 export pages per month, with a watermark.</p>
-              <ul class="list-plain">
-                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l5 5 9-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> Visible brand watermark</li>
-                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l5 5 9-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> PDF and PNG</li>
-                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l5 5 9-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> 11 basic styles, including usable Latin and Devanagari handwriting styles</li>
-                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l5 5 9-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> Start without an account</li>
-              </ul>
-            </article>
-            <article class="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-              <h3>Pro</h3>
-              <p class="plan-price">$3.99 / month or $39 / year</p>
-              <p class="muted">150 export pages per month, no watermark.</p>
-              <ul class="list-plain">
-                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l5 5 9-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> No watermark</li>
-                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l5 5 9-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> Higher export quality</li>
-                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l5 5 9-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> All 15 licensed styles (the 11 Free styles plus 4 Pro styles; does not include handwriting cloning)</li>
-                <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l5 5 9-11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"></path></svg> Higher daily caps — still not unlimited</li>
-              </ul>
-            </article>
-          </div>
-          <p class="prose-muted">Neither plan is unlimited. ${esc(TAX_LINE)}</p>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="/#editor">Start free</a>
-            <a class="btn btn-secondary" href="/pricing">See pricing</a>
-          </div>
+        <section class="section home-pricing-section">
+          ${pricingOverviewMarkup(true, paymentsOpen, false, false, "guest_free", paymentsOpen ? "waffo" : "none", "h2")}
         </section>
         <section class="section copy-card-section">
           <h2>Frequently asked questions</h2>
@@ -422,7 +381,7 @@ function homeBody() {
           <div class="copy-card copy-card--sheet copy-card--inset cta-inset">
             <h2>Convert your text now</h2>
             <p class="prose-muted">
-              Open this text to handwriting ai converter, paste your text, and preview a handwriting-style page. You can start without an account.
+              Open the text to handwriting converter, paste your text, and preview a handwriting-style page. You can start without an account.
             </p>
             <div class="btn-row">
               <a class="btn btn-primary" href="/#editor">Start converting</a>
@@ -438,7 +397,7 @@ function hindiBody() {
         <div class="hero-block">
           <h1 class="display-md">Convert Hindi text to handwriting</h1>
           <p class="lede">
-            Type or paste Hindi in Devanagari, preview a handwriting-style page, and export PDF or PNG. This page explains Hindi support in the same Writey editor.
+            Type or paste Hindi in Devanagari, preview a handwriting-style page, and export PDF or PNG. This page explains Hindi support in the same Niblume editor.
           </p>
           <div class="btn-row" style="margin-top: 1rem">
             <a class="btn btn-primary" href="/#editor?lang=hi">Open the editor in Hindi</a>
@@ -453,7 +412,7 @@ function hindiBody() {
           <div class="copy-stack-block">
             <h2>Devanagari support</h2>
             <p class="prose-muted">
-              Writey can preview and export Hindi text written in Devanagari. The handwriting style should look handwritten, not like a plain print font dropped onto the page. English remains available in the same editor.
+              Niblume can preview and export Hindi text written in Devanagari. The handwriting style should look handwritten, not like a plain print font dropped onto the page. English remains available in the same editor.
             </p>
             <p class="prose-muted">
               Specimen fonts are licensed under SIL OFL 1.1. Devanagari quality is still a limitation of these specimens. Do not treat Hindi first-class commercial fonts as already delivered, and do not treat handwriting cloning as supported.
@@ -469,7 +428,7 @@ function hindiBody() {
             <div>
               <h2>Export PDF or PNG</h2>
               <p class="prose-muted">
-                When the preview looks right, download PDF or PNG from this online editor. Free exports include a visible brand watermark. Pro removes the watermark and uses higher export quality.
+                When the preview looks right, download a watermark-free PDF or PNG from this online editor, including as a guest. Pro also uses higher export quality.
               </p>
             </div>
           </div>
@@ -503,183 +462,42 @@ function hindiBody() {
       </main>`;
 }
 
-function pricingBody() {
-  return `<main id="main" class="page-wrap">
-        <div class="hero-block">
-          <h1 class="display-md">Pricing</h1>
-          <p class="lede">
-            Start with a useful Free allowance. Upgrade to Pro for more pages, more handwriting styles, higher export quality, and no watermark.
-          </p>
-          <p class="prose-muted">${esc(PRICE_STATUS_SENTENCE)} ${esc(TAX_LINE)}</p>
-        </div>
-        <section class="section copy-card-section">
-          <div class="copy-stack-block">
-            <h2>Who these plans are for</h2>
-            <p class="prose-muted">
-              Writey is for people who want to turn typed or pasted English or Hindi text into handwriting-style pages for personal notes, revision, letters, journals, accessibility needs, or classroom examples.
-            </p>
-          </div>
-          <div class="plan-cards">
-            <article class="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-              <h2>Free plan</h2>
-              <p class="plan-price">$0, USD</p>
-              <ul class="list-plain">
-                <li>8 export pages per calendar month</li>
-                <li>Visible brand watermark that does not cover your text</li>
-                <li>Standard export quality</li>
-                <li>11 basic styles, including usable Latin and Devanagari handwriting styles</li>
-                <li>PDF and PNG export</li>
-                <li>Up to 10 preview refreshes per day, and up to 8 pages per preview</li>
-                <li>Up to 2 export jobs per day, still limited by the monthly page cap</li>
-                <li>Saved export history is not currently provided.</li>
-                <li>Core path works without an account; sign in to keep quota across days</li>
-              </ul>
-              <a class="btn btn-primary" href="/#editor" style="margin-top: 1rem">Start free</a>
-            </article>
-            <article class="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-              <h2>Pro plan</h2>
-              <p class="plan-price">
-                $3.99 / month or $39 / year, USD
-              </p>
-              <ul class="list-plain">
-                <li>150 export pages per calendar month</li>
-                <li>No watermark</li>
-                <li>Higher export quality</li>
-                <li>All 15 licensed styles (the 11 Free styles plus 4 Pro styles; does not include handwriting cloning)</li>
-                <li>PDF and PNG export</li>
-                <li>Up to 50 preview refreshes per day, and up to 20 pages per preview</li>
-                <li>Up to 10 export jobs per day, still limited by the monthly page cap</li>
-                <li>Saved export history is not currently provided.</li>
-                <li>Account required for billing and quota</li>
-              </ul>
-              <p class="prose-muted">
-                Neither plan is unlimited. After you reach a cap, wait for the quota to reset or contact support.
-              </p>
-              <button type="button" class="btn btn-primary" style="margin-top: 1rem">Upgrade to Pro</button>
-            </article>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <h2>Plan comparison</h2>
-          <div class="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-            <div class="comparison-table">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Item</th>
-                    <th>Free</th>
-                    <th>Pro</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>Display price</td>
-                    <td>$0</td>
-                    <td>$3.99 / month or $39 / year</td>
-                  </tr>
-                  <tr>
-                    <td>Currency</td>
-                    <td>USD</td>
-                    <td>USD</td>
-                  </tr>
-                  <tr>
-                    <td>Export pages / month</td>
-                    <td>8</td>
-                    <td>150</td>
-                  </tr>
-                  <tr>
-                    <td>Watermark</td>
-                    <td>Visible brand watermark that does not cover your text</td>
-                    <td>No watermark</td>
-                  </tr>
-                  <tr>
-                    <td>Export formats</td>
-                    <td>PDF, PNG</td>
-                    <td>PDF, PNG</td>
-                  </tr>
-                  <tr>
-                    <td>Export quality</td>
-                    <td>Standard</td>
-                    <td>Higher export quality</td>
-                  </tr>
-                  <tr>
-                    <td>Styles</td>
-                    <td>11 basic styles, including usable Latin and Devanagari handwriting styles</td>
-                    <td>All 15 licensed styles (the 11 Free styles plus 4 Pro styles; does not include handwriting cloning)</td>
-                  </tr>
-                  <tr>
-                    <td>Preview</td>
-                    <td>Up to 10 refreshes / day; up to 8 pages per preview</td>
-                    <td>Up to 50 refreshes / day; up to 20 pages per preview</td>
-                  </tr>
-                  <tr>
-                    <td>Daily export jobs</td>
-                    <td>Up to 2, still limited by the monthly page cap</td>
-                    <td>Up to 10, still limited by the monthly page cap</td>
-                  </tr>
-                  <tr>
-                    <td>History</td>
-                    <td>Saved export history is not currently provided.</td>
-                    <td>Saved export history is not currently provided.</td>
-                  </tr>
-                  <tr>
-                    <td>Login</td>
-                    <td>Core path works without an account; sign in to keep quota across days</td>
-                    <td>Account required for billing and quota</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <h2>What is not included</h2>
-          <div class="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-            <ul class="list-plain">
-              <li>No Lifetime plan</li>
-              <li>No immediate purchase of Business, Teams, or Education</li>
-              <li>No detection-avoidance features</li>
-              <li>No handwriting cloning, high-quality maths or tables, or languages beyond Hindi</li>
-              <li>No unlimited preview or unlimited export promise</li>
-            </ul>
-            <p class="prose-muted">We do not sell detection-avoidance features, exam-season passes, or a Lifetime plan.</p>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <h2>Taxes, refunds, and payments</h2>
-          <div class="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-            <p class="prose-muted">${esc(TAX_LINE)}</p>
-            <p class="prose-muted">
-              Payments will be processed by a third-party provider, to be confirmed. We do not name a payment vendor as if it were already contracted.
-            </p>
-            <p class="prose-muted">
-              Refund requests are handled under our Refund Policy. The commercial window is still being confirmed. This draft does not take away rights that applicable law says you cannot give up.
-            </p>
-            <p class="prose-muted">
-              See <a href="/terms">Terms of Use</a> and <a href="/refund">Refund &amp; Cancellation Policy</a>. Also read <a href="/acceptable-use">Acceptable Use</a>.
-            </p>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <h2>Teams and Education</h2>
-          <div class="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-            <p class="prose-muted">
-              If you need Teams or Education access, join the waitlist or contact us. This is not a paid plan and has no public price.
-            </p>
-            <button type="button" class="btn btn-secondary">Join the waitlist</button>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <h2>Pricing questions</h2>
-          <div class="home-faq-list">
-            ${faqCardBlock(PRICING_FAQ)}
-          </div>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="/#editor">Start free</a>
-            <button type="button" class="btn btn-secondary">Upgrade to Pro</button>
-          </div>
-        </section>
-      </main>`;
+function handwritingStylesBody() {
+  const cards = HANDWRITING_STYLES.map((style) => {
+    const hindi = style.script === "devanagari" || style.script === "both";
+    const scriptLabel = style.script === "both" ? "Latin + Hindi" : style.script === "devanagari" ? "Hindi" : "Latin";
+    const sample = style.script === "devanagari"
+      ? "व्यक्तिगत नोट — आशा को एक पत्र लिखो। शाम की सैर के बाद थोड़ी डायरी लिखो।"
+      : "Personal notes — write a letter to Asha. Add a short journal after the evening walk.";
+    const target = style.plan === "pro" ? "/pricing" : hindi ? "/#editor?lang=hi" : "/#editor";
+    const action = style.plan === "pro" ? "Included with Pro" : hindi ? "Open the editor in Hindi" : "Open the editor";
+    return `<article class="style-gallery-card${style.plan === "pro" ? " is-pro" : ""}">
+      <div class="style-gallery-card__meta">
+        <h3 style="font-family:${esc(style.fontFamily)}">${esc(style.name)}</h3>
+        <span class="style-gallery-pill${style.plan === "pro" ? " is-pro" : ""}">${style.plan === "pro" ? "Pro" : "Free"}</span>
+        <span class="style-gallery-pill is-script">${scriptLabel}</span>
+      </div>
+      <div class="style-gallery-sheet"><p style="font-family:${esc(style.fontFamily)}">${sample}</p><small>Typographic preview — not a photograph</small></div>
+      <p class="style-gallery-licence">${esc(style.licenceLabel)}</p>
+      <a class="btn btn-secondary" href="${target}">${action}</a>
+    </article>`;
+  }).join("\n");
+
+  return `<main id="main" class="page-wrap style-gallery-page">
+    <div class="hero-block style-gallery-hero">
+      <p class="eyebrow">HANDWRITING STYLE GALLERY</p>
+      <h1 class="display-md">Convert text to handwriting and preview 23 styles</h1>
+      <p class="lede">Eleven styles come with Free. Pro unlocks twelve more. Compare the same line of text, then open the editor to preview a full page and export PDF or PNG.</p>
+      <div class="btn-row"><a class="btn btn-primary" href="/#editor">Open the editor</a><a class="btn btn-secondary" href="/pricing">See pricing</a></div>
+    </div>
+    <section class="section style-gallery-section" aria-label="Handwriting style previews">
+      <div class="style-gallery-grid">${cards}</div>
+    </section>
+  </main>`;
+}
+
+function pricingBody(paymentsOpen) {
+  return pricingMarkup(true, paymentsOpen, false, false, "guest_free", paymentsOpen ? "waffo" : "none");
 }
 
 function faqBody() {
@@ -712,14 +530,16 @@ function faqBody() {
       </main>`;
 }
 
-export function pageBody(path) {
+export function pageBody(path, { paymentsOpen = false } = {}) {
   switch (path) {
     case "/":
-      return wrapPage(homeBody());
+      return wrapPage(homeBody(paymentsOpen));
     case "/hindi":
       return wrapPage(hindiBody());
+    case "/handwriting-styles":
+      return wrapPage(handwritingStylesBody());
     case "/pricing":
-      return wrapPage(pricingBody());
+      return wrapPage(pricingBody(paymentsOpen));
     case "/faq":
       return wrapPage(faqBody());
     case "/privacy":
@@ -746,7 +566,7 @@ export function pageBody(path) {
         <div class="desk-well auth-card">
           <h1 class="display-md">Create account</h1>
           <p class="muted">
-            Create an account to keep quota across days and upgrade to Pro. You can still preview and complete a useful Free export without signing in.
+            Create an account to keep quota across days or subscribe to Pro. Guest and signed-in downloads are both watermark-free.
           </p>
         </div>
       </main>`);

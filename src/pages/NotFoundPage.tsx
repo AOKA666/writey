@@ -10,7 +10,7 @@ export function NotFoundPage() {
     <>
       <Seo
         path="/404"
-        jsonLd={webPageJsonLd("/404", "Page not found | Writey", [
+        jsonLd={webPageJsonLd("/404", "Page not found | Niblume", [
           { name: "Home", path: "/" },
         ])}
       />
