@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Seo } from "@/components/Seo";
 import { HINDI_FAQ } from "@/content/faq";
 import { hindiPageJsonLd } from "@/lib/schema";
+import { LANDING_PAGES } from "../../shared/landing-pages.ts";
 
 export function HindiPage() {
   return (
@@ -110,6 +111,25 @@ export function HindiPage() {
             <Link className="btn btn-primary" to="/#editor?lang=hi">
               Open the editor in Hindi
             </Link>
+          </div>
+        </section>
+        <section className="section copy-card-section">
+          <div className="copy-stack-block">
+            <h2>同一转换器的其他搜索名称</h2>
+            <p className="prose-muted">
+              下面的指南各自解释一个常见搜索词，例如 handwriting generator、handwriting converter、text to
+              handwriting generator。它们指的都是同一个工具：在首页编辑器里粘贴文字、预览手写风格页面并导出
+              PDF/PNG，印地语（Devanagari）可直接在编辑器中切换。每篇指南都会链接回首页工具。
+            </p>
+            <ul className="list-plain">
+              {LANDING_PAGES.map((page) => (
+                <li key={page.slug}>
+                  <Link to={page.canonicalPath}>{page.keyword}</Link>
+                  {" — "}
+                  {page.intentSummary}
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
       </main>

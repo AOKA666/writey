@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Seo } from "@/components/Seo";
 import { FAQ_GROUPS } from "@/content/faq";
 import { faqPageJsonLd } from "@/lib/schema";
+import { LANDING_PAGES } from "../../shared/landing-pages.ts";
 
 export function FaqPage() {
   return (
@@ -30,6 +31,24 @@ export function FaqPage() {
             </div>
           </section>
         ))}
+        <section className="section copy-card-section">
+          <div className="copy-stack-block">
+            <h2>Guides for each common search name</h2>
+            <p className="prose-muted">
+              These answers describe one converter that several searches name differently. Each guide below covers one
+              of those names and links back to the homepage tool.
+            </p>
+            <ul className="list-plain">
+              {LANDING_PAGES.map((page) => (
+                <li key={page.slug}>
+                  <Link to={page.canonicalPath}>{page.keyword}</Link>
+                  {" — "}
+                  {page.intentSummary}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
         <section className="section copy-card-section">
           <div className="copy-card copy-card--sheet copy-card--inset cta-inset">
             <div className="btn-row">

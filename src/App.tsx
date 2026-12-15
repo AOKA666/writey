@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { SessionProvider } from "@/hooks/useSession";
 import { FaqPage } from "@/pages/FaqPage";
+import { HandwritingLandingPage } from "@/pages/HandwritingLandingPage";
 import { HindiPage } from "@/pages/HindiPage";
 import { HomePage } from "@/pages/HomePage";
 import { LegalPage } from "@/pages/LegalPage";
@@ -9,6 +10,7 @@ import { LoginPage } from "@/pages/LoginPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { PricingPage } from "@/pages/PricingPage";
 import { RegisterPage } from "@/pages/RegisterPage";
+import { LANDING_PAGES } from "../shared/landing-pages.ts";
 
 function ScrollToHash() {
   const location = useLocation();
@@ -42,6 +44,13 @@ export function App() {
         <Route path="/signup" element={<Navigate to="/register" replace />} />
         <Route path="/sign-up" element={<Navigate to="/register" replace />} />
         <Route path="/create-account" element={<Navigate to="/register" replace />} />
+        {LANDING_PAGES.map((page) => (
+          <Route
+            key={page.slug}
+            path={page.canonicalPath}
+            element={<HandwritingLandingPage slug={page.slug} />}
+          />
+        ))}
         <Route path="*" element={<NotFoundPage />} />
       </Routes>
     </SessionProvider>
