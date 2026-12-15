@@ -64,6 +64,7 @@ const redirects301 = [
 const ok200 = [
   "/",
   "/handwriting-styles",
+  "/custom-handwriting-generator",
   "/hindi",
   "/pricing",
   "/faq",
@@ -81,6 +82,7 @@ const ok200 = [
 const marketing = [
   "/",
   "/handwriting-styles",
+  "/custom-handwriting-generator",
   "/hindi",
   "/pricing",
   "/faq",
@@ -94,6 +96,7 @@ const marketing = [
 const pageH1 = {
   "/": "Text to Handwriting Converter",
   "/handwriting-styles": "Convert text to handwriting and preview 23 styles",
+  "/custom-handwriting-generator": "Custom Handwriting Generator",
   "/hindi": "Convert Hindi text to handwriting",
   "/pricing": "Choose your plan",
   "/faq": "Frequently asked questions",
@@ -130,6 +133,7 @@ function isLoopbackBase(base) {
 const PRODUCTION_PRERENDER_PAGES = [
   ["/", "index.html"],
   ["/handwriting-styles", "handwriting-styles/index.html"],
+  ["/custom-handwriting-generator", "custom-handwriting-generator/index.html"],
   ["/hindi", "hindi/index.html"],
   ["/pricing", "pricing/index.html"],
   ["/faq", "faq/index.html"],
