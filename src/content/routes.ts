@@ -1,7 +1,18 @@
+import { LANDING_PAGES } from "../../shared/landing-pages.ts";
+
 /** Route Contract: seo-copy-freeze §0 and legal-route-contract.md + PRD §10.1 */
 
 export const INDEXABLE_PATHS = [
   "/",
+  "/handwriting-generator",
+  "/handwriting-font-generator",
+  "/handwriting-ai",
+  "/text-to-handwritten",
+  "/handwriting-typing",
+  "/text-to-handwriting-generator",
+  "/handwriting-converter",
+  "/free-handwriting-generator",
+  "/fake-handwriting-generator",
   "/handwriting-styles",
   "/custom-handwriting-generator",
   "/hindi",
@@ -200,6 +211,20 @@ export const SEO: Record<string, SeoMeta> = {
     inSitemap: false,
   },
 };
+
+/** Search landing page group: the shared nine-page definition is the single
+ *  source of truth for path, title, description, and H1, so client, prerender,
+ *  and Worker stay in sync. */
+for (const page of LANDING_PAGES) {
+  SEO[page.canonicalPath] = {
+    path: page.canonicalPath,
+    title: page.title,
+    description: page.description,
+    h1: page.h1,
+    robots: "index, follow",
+    inSitemap: true,
+  };
+}
 
 export type NavLink = { label: string; href: string };
 

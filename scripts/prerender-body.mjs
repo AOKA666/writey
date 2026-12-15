@@ -8,6 +8,7 @@ import { marked } from "marked";
 import { pricingMarkup, pricingOverviewMarkup } from "../shared/pricing-markup.ts";
 import { scrubPlaceholderHostUrls } from "../shared/site-origin.ts";
 import { HANDWRITING_STYLES } from "../src/content/handwriting.ts";
+import { LANDING_PAGES, landingPageByPath } from "../shared/landing-pages.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -204,6 +205,68 @@ function renderLegal(id, h1) {
       </main>`;
 }
 
+/** Context links to all nine shared landing pages; used by home, faq, and hindi bodies. */
+function landingLinksBlock(indent) {
+  const pad = indent || "";
+  const items = LANDING_PAGES.map(
+    (page) =>
+      `${pad}  <li><a href="${page.canonicalPath}">${esc(page.keyword)}</a> — ${esc(page.intentSummary)}</li>`,
+  ).join("\n");
+  return `${pad}<section class="section copy-card-section">
+${pad}  <h2>Other names for this converter</h2>
+${pad}  <p class="prose-muted">
+${pad}    This converter is also described under several common search names. Each guide below explains one of those names and links back to the homepage editor.
+${pad}  </p>
+${pad}  <ul class="list-plain">
+${items}
+${pad}  </ul>
+${pad}</section>`;
+}
+
+/** Frozen-copy body for the nine shared handwriting search landing pages. */
+function landingBody(page) {
+  const sections = page.sections
+    .map(
+      (section) => `<section class="section copy-card-section">
+          <div class="copy-stack-block">
+            <h2>${esc(section.heading)}</h2>
+            <p class="prose-muted">${esc(section.body)}</p>
+          </div>
+        </section>`,
+    )
+    .join("\n        ");
+  return `<main id="main" class="page-wrap">
+        <div class="hero-block">
+          <h1 class="display-md">${esc(page.h1)}</h1>
+          <p class="lede">
+            ${esc(page.intro)}
+          </p>
+          <div class="btn-row" style="margin-top: 1rem">
+            <a class="btn btn-primary" href="/#editor">${esc(page.cta.label)}</a>
+          </div>
+        </div>
+        ${sections}
+        <section class="section copy-card-section">
+          <h2>Frequently asked questions</h2>
+          <div class="home-faq-list">
+            ${faqCardBlock(page.faq)}
+          </div>
+          <div class="btn-row">
+            <a class="btn btn-primary" href="/#editor">${esc(page.cta.label)}</a>
+          </div>
+        </section>
+        <section class="section copy-card-section">
+          <div class="copy-card copy-card--sheet copy-card--inset cta-inset">
+            <h2>${esc(page.cta.heading)}</h2>
+            <p class="prose-muted">${esc(page.cta.body)}</p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/#editor">${esc(page.cta.label)}</a>
+            </div>
+          </div>
+        </section>
+      </main>`;
+}
+
 function homeBody(paymentsOpen = false) {
   return `<main id="main" class="page-wrap">
         <div class="hero-block">
@@ -368,6 +431,7 @@ function homeBody(paymentsOpen = false) {
         <section class="section home-pricing-section">
           ${pricingOverviewMarkup(true, paymentsOpen, false, false, "guest_free", paymentsOpen ? "waffo" : "none", "h2")}
         </section>
+        ${landingLinksBlock("        ")}
         <section class="section copy-card-section">
           <h2>Frequently asked questions</h2>
           <div class="home-faq-list">
@@ -459,6 +523,7 @@ function hindiBody() {
             <a class="btn btn-secondary" href="/pricing">See pricing</a>
           </div>
         </section>
+        ${landingLinksBlock("        ")}
       </main>`;
 }
 
@@ -519,6 +584,7 @@ function faqBody() {
           </p>
         </div>
         ${sections}
+        ${landingLinksBlock("        ")}
         <section class="section copy-card-section">
           <div class="copy-card copy-card--sheet copy-card--inset cta-inset">
             <div class="btn-row">
@@ -579,8 +645,10 @@ export function pageBody(path, { paymentsOpen = false } = {}) {
           </p>
         </div>
       </main>`);
-    default:
-      return "";
+    default: {
+      const landing = landingPageByPath(path);
+      return landing ? wrapPage(landingBody(landing)) : "";
+    }
   }
 }
 
@@ -588,5 +656,7 @@ export function faqItemsFor(path) {
   if (path === "/") return HOME_FAQ;
   if (path === "/faq") return faqData.groups.flatMap((g) => g.items);
   if (path === "/hindi") return HINDI_FAQ;
+  const landing = landingPageByPath(path);
+  if (landing) return landing.faq;
   return undefined;
 }

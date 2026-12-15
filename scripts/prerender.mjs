@@ -13,6 +13,7 @@ import { fileURLToPath } from "node:url";
 import { confirmedProductionOrigin, scrubPlaceholderHostUrls } from "../shared/site-origin.ts";
 import { buildHomeJsonLd, buildWebPageJsonLd } from "../shared/jsonld.ts";
 import { faqItemsFor, pageBody } from "./prerender-body.mjs";
+import { LANDING_PAGES } from "../shared/landing-pages.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
@@ -166,6 +167,19 @@ const pages = [
     omitCanonical: true,
     crumbs: [{ name: "Home", path: "/" }],
   },
+  // Nine shared handwriting search landing pages; shared/landing-pages.ts is
+  // the single source of truth for path, title, and description.
+  ...LANDING_PAGES.map((page) => ({
+    path: page.canonicalPath,
+    file: `${page.slug}/index.html`,
+    title: page.title,
+    description: page.description,
+    indexable: true,
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: page.h1, path: page.canonicalPath },
+    ],
+  })),
 ];
 
 
