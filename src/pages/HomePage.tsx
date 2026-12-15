@@ -119,7 +119,7 @@ function BeforeAfterExample() {
       </span>
       <div className="compare-row">
         <figure className="compare-card">
-          <figcaption className="compare-label">Before — 你粘贴的原文（打字输入）</figcaption>
+          <figcaption className="compare-label">Before — the text as pasted (typed input)</figcaption>
           <article className="compare-sheet is-print">
             <div className="compare-print-latin">
               <RevisionSampleLines />
@@ -127,7 +127,7 @@ function BeforeAfterExample() {
           </article>
         </figure>
         <figure className="compare-card">
-          <figcaption className="compare-label">After — 同一段文字的手写页面（导出 PDF/PNG）</figcaption>
+          <figcaption className="compare-label">After — the same text as a handwriting page (exported PDF/PNG)</figcaption>
           <article className="compare-sheet is-lined">
             <div className="compare-hand-latin">
               <RevisionSampleLines />
@@ -137,7 +137,7 @@ function BeforeAfterExample() {
         </figure>
       </div>
       <p className="compare-caption compare-caption--after">
-        两个面板逐字一致；改变的是纸张、页边距、行距和手写风格字体，不是任何一个字。
+        The two panels match word for word; what changes is the paper, margins, line spacing, and handwriting-style font — not a single character.
       </p>
     </div>
   );
@@ -157,7 +157,7 @@ function FaqSupplementInline() {
         ))}
       </div>
       <p className="prose-muted">
-        这两条回答收录在本页完整 FAQ 区：<a href="#faq">跳到常见问题</a>。
+        Both answers are included in the full FAQ section on this page: <a href="#faq">jump to the FAQ</a>.
       </p>
     </>
   );

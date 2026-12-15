@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Navigate, Route, Routes, useLocation } from "react-router-dom";
 import { SessionProvider } from "@/hooks/useSession";
+import { CustomHandwritingGeneratorPage } from "@/pages/CustomHandwritingGeneratorPage";
 import { FaqPage } from "@/pages/FaqPage";
 import { HandwritingLandingPage } from "@/pages/HandwritingLandingPage";
 import { HindiPage } from "@/pages/HindiPage";
@@ -31,6 +32,7 @@ export function App() {
       <ScrollToHash />
       <Routes>
         <Route path="/" element={<HomePage />} />
+        <Route path="/custom-handwriting-generator" element={<CustomHandwritingGeneratorPage />} />
         <Route path="/hindi" element={<HindiPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/faq" element={<FaqPage />} />

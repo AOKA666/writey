@@ -27,78 +27,92 @@ export function HindiPage() {
 
         <section className="section copy-card-section">
           <div className="copy-stack-block">
-            <h2>印地语手写转换（工具优先，可直接用）</h2>
+            <h2>Hindi handwriting conversion (tool first, ready to use)</h2>
             <p className="prose-muted">
-              直接回答：印地语手写转换不需要安装任何软件。下面的按钮会把你带进站点自己的{" "}
-              <Link to="/">text to handwriting converter</Link>
-              编辑器，并自动切换到 Hindi（Devanagari）输入。粘贴或输入印地语文字，选一种天城文手写风格、纸张和墨色，看实时预览，确认后即可导出。这个
-              hindi handwriting converter 与英文转换器是同一个工具，切换语言不会丢失已输入的文字，所以同一页也可以混排英文和印地文。
+              Direct answer: Hindi handwriting conversion requires no software installation. The button below takes you
+              into this site’s own{" "}
+              <Link to="/">text to handwriting converter</Link>{" "}
+              editor and switches the input to Hindi (Devanagari) automatically. Paste or type your Hindi text, choose a
+              Devanagari handwriting style, paper, and ink colour, watch the live preview, and export once it looks
+              right. This hindi handwriting converter is the same tool as the English converter, and switching language
+              never loses the text you have already entered, so the same page can mix English and Hindi.
             </p>
             <div className="btn-row">
               <Link className="btn btn-primary" to="/#editor?lang=hi">
-                转换印地语手写：打开编辑器
+                Convert Hindi handwriting: open the editor
               </Link>
             </div>
             <p className="prose-muted">
-              这类工具在搜索里有很多叫法：hindi handwriting、hindi text to handwriting、hindi handwriting
-              converter。它们指的都是同一件事——把你输入的天城文文字排成一页像手写的、可以打印的 A4
-              文档。无论从哪个词进来，上面的按钮都是最短的路径。
+              This kind of tool goes by many names in search: hindi handwriting, hindi text to handwriting, hindi
+              handwriting converter. They all mean the same thing — arranging the Devanagari text you type into one
+              printable page that looks handwritten. Whichever term you arrive from, the button above is the shortest
+              path.
             </p>
           </div>
         </section>
 
         <section className="section copy-card-section">
           <div className="copy-stack-block">
-            <h2>天城文字体与墨色选择</h2>
+            <h2>Devanagari fonts and ink colours</h2>
             <p className="prose-muted">
-              天城文有 matras 和连写字，必须由专门的字形来排版，所以印地语文字只从覆盖 Devanagari
-              的字体里选择：kalam（Kavya Devanagari）、dekko（Patra Devanagari）、tillana（Baithak
-              Cursive，同时覆盖拉丁字母）和 amita（Mela
-              Script）。只有拉丁字母的手写风格无法正确渲染 Devanagari，因此不会被用在印地语页面上。墨色提供
-              blue、black、navy 三种预设，切换后预览即时更新。所有字体均为授权字体（SIL OFL
-              1.1），完整目录见 <Link to="/handwriting-styles">handwriting styles</Link> 页。
+              Devanagari has matras and conjuncts that require dedicated glyph shaping, so Hindi text is offered only
+              from fonts that cover Devanagari: kalam (Kavya Devanagari), dekko (Patra Devanagari), tillana (Baithak
+              Cursive, which also covers the Latin alphabet), and amita (Mela Script). Handwriting styles that cover
+              only the Latin alphabet cannot render Devanagari correctly, so they are never applied to Hindi pages. Ink
+              comes in the blue, black, and navy presets, and the preview updates the moment you switch. Every font is a
+              licensed font (SIL OFL 1.1); the full catalogue is on the <Link to="/handwriting-styles">handwriting styles</Link> page.
             </p>
           </div>
         </section>
 
         <section className="section copy-card-section">
           <div className="copy-stack-block">
-            <h2>横线与方格作业纸样式</h2>
+            <h2>Lined and grid sheet styles</h2>
             <p className="prose-muted">
-              纸张固定为 A4（210 × 297 mm），提供横线（lined）、空白（blank）和方格（grid）三种作业纸样式。横线纸适合印地语作业、听写和笔记练习；方格纸适合清单、学习计划和图表式笔记；空白纸适合短句、留言和要张贴的内容。换纸张只换背景不换字；页边距、行距和字号都能在导出前调整，并即时反映在预览里。
+              Paper is fixed at A4 (210 × 297 mm) and comes in three sheet styles: lined, blank, and grid. Lined paper
+              suits Hindi homework, dictation, and handwriting practice; grid paper suits lists, study plans, and
+              chart-style notes; blank paper suits short sentences, messages, and things you will pin up. Changing the
+              paper swaps the background only, never the words; margins, line spacing, and font size can all be adjusted
+              before export and are reflected in the preview immediately.
             </p>
           </div>
         </section>
 
         <section className="section copy-card-section">
           <div className="copy-stack-block">
-            <h2>真实示例：文字转换前后对比</h2>
+            <h2>Real example: text before and after conversion</h2>
             <p className="prose-muted">
-              转换前，你粘贴进编辑器的是一行屏幕字体的天城文，例如：“मैं हिंदी में लिखना सीख रहा
-              हूँ।”（我在学习用印地语书写。）转换后，同一句话以 kalam（Kavya Devanagari）手写风格写在横线作业纸上：蓝色墨色、左侧留出页边距、行距均匀，读起来像一页工整的印地语手写作业。matras、词序和分段与原文逐字一致——改变的是整页的呈现方式，不是任何一个字。你可以把自己的一段真实印地语笔记粘贴进编辑器，得到同样的对照结果。
+              Before conversion, what you paste into the editor is Devanagari in a screen font, for example: “मैं हिंदी
+              में लिखना सीख रहा हूँ।” (I am learning to write in Hindi.) After conversion, the same sentence is written
+              on the lined sheet in the kalam (Kavya Devanagari) handwriting style: blue ink, a margin on the left, and
+              even line spacing — it reads like a neat page of Hindi handwriting homework. Matras, word order, and
+              paragraphing match the original word for word; what changes is how the whole page is presented, not a
+              single character. Paste a passage from your own real Hindi notes into the editor and you will get the same
+              side-by-side result.
             </p>
           </div>
         </section>
 
         <section className="section copy-card-section">
           <div className="copy-stack-block">
-            <h2>下载 PDF 或 PNG 的步骤</h2>
-            <p className="prose-muted">从文字到可下载的文件一共四步：</p>
+            <h2>Steps to download a PDF or PNG</h2>
+            <p className="prose-muted">From text to a downloadable file takes four steps:</p>
             <ol className="list-plain">
-              <li>打开编辑器并切换到 Hindi，粘贴或输入你的印地语（Devanagari）文字。</li>
-              <li>选择一种天城文手写风格、作业纸样式（横线、空白或方格）和墨色。</li>
-              <li>查看实时预览，按需调整字号、行距和页边距。</li>
-              <li>选择 Download PDF 或 Download PNG，文件在浏览器里直接生成。</li>
+              <li>Open the editor, switch to Hindi, and paste or type your Hindi (Devanagari) text.</li>
+              <li>Choose a Devanagari handwriting style, a sheet style (lined, blank, or grid), and an ink colour.</li>
+              <li>Check the live preview and adjust the font size, line spacing, and margins as needed.</li>
+              <li>Choose Download PDF or Download PNG. The file is generated directly in your browser.</li>
             </ol>
             <p className="prose-muted">
-              PDF 适合按 A4 尺寸打印或发送，PNG 适合插入文档、幻灯片或消息。导出前请阅读{" "}
-              <Link to="/acceptable-use">Acceptable Use</Link>。
+              PDF suits printing or sending at A4 size; PNG suits pasting into documents, slides, or messages. Before
+              exporting, read{" "}
+              <Link to="/acceptable-use">Acceptable Use</Link>.
             </p>
           </div>
         </section>
 
         <section className="section copy-card-section">
-          <h2>印地语使用常见问题</h2>
+          <h2>Frequently asked questions about Hindi</h2>
           <div className="home-faq-list">
             {HINDI_FAQ.map((item) => (
               <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item" key={item.id}>

@@ -39,6 +39,18 @@ const pages = [
     jsonLd: "home",
   },
   {
+    path: "/custom-handwriting-generator",
+    file: "custom-handwriting-generator/index.html",
+    title: "Custom Handwriting Generator — Fonts, Ink and Paper Settings | Niblume",
+    description:
+      "Build a custom handwriting page: pick a handwriting font, set blue, black or navy ink, choose lined, blank or grid A4 paper, and export a watermark-free PDF or PNG.",
+    indexable: true,
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Custom handwriting generator", path: "/custom-handwriting-generator" },
+    ],
+  },
+  {
     path: "/hindi",
     file: "hindi/index.html",
     title: "Convert Hindi Text to Handwriting | Niblume",
