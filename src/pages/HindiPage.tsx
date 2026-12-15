@@ -29,7 +29,7 @@ export function HindiPage() {
             <h2>印地语手写转换（工具优先，可直接用）</h2>
             <p className="prose-muted">
               直接回答：印地语手写转换不需要安装任何软件。下面的按钮会把你带进站点自己的{" "}
-              <Link to="/">text to handwriting</Link>
+              <Link to="/">text to handwriting converter</Link>
               编辑器，并自动切换到 Hindi（Devanagari）输入。粘贴或输入印地语文字，选一种天城文手写风格、纸张和墨色，看实时预览，确认后即可导出。这个
               hindi handwriting converter 与英文转换器是同一个工具，切换语言不会丢失已输入的文字，所以同一页也可以混排英文和印地文。
             </p>
