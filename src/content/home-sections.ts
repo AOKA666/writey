@@ -99,6 +99,48 @@ export const HOME_SECTIONS: HomeSection[] = [
       href: "/#editor",
     },
   },
+  {
+    id: "what-is-text-to-handwriting-30s",
+    title: "文字转手写是什么：30 秒直答",
+    paragraphs: [
+      "30 秒直答：文字转手写（convert text to handwriting）就是把你在电脑或手机上打好的字，变成一页看起来像手写的文档。在本站编辑器里粘贴英文或印地语文字，选一种手写风格和纸张（横线、空白或方格），浏览器里立刻显示整页预览，然后免注册导出无水印的 PDF 或 PNG。全程不安装软件、不上传文件，直接在浏览器里完成。",
+      "它解决的是排版问题：纸张、页边距、行距、字号和墨色由你决定，文字内容原样保留——你粘贴了什么，页面上就是什么。这也是 text to handwriting converter 与单纯换一个字体的区别：它给你的是可以打印、可以发送的一整页，而不是几行变了形状的字。",
+    ],
+  },
+  {
+    id: "handwriting-generator-same-thing",
+    title: "手写生成器与它是同一件事吗",
+    paragraphs: [
+      "是同一件事。手写生成器（handwriting generator）只是同一类工具的另一种叫法，和 text to handwriting converter 指向的结果一致：把打字的输入变成手写样式的整页输出。叫法不同，流程相同——粘贴文字、选手写风格与纸张、浏览器内预览、免注册导出无水印 PDF 或 PNG。",
+      "需要区分的是另一些同名工具：有的 handwriting generator 只输出一行或一个单词的图片，给不了带纸张和分页的一页；有的则要求注册、加水印或限制导出格式。本站编辑器是整页版本：A4 纸张、可调边距与行距，英文与印地语（Devanagari）都可输入，预览与导出都在浏览器里完成，不需要先创建账号。",
+    ],
+  },
+  {
+    id: "diary-before-after-example",
+    title: "真实示例：一段打字日记变成手写页",
+    paragraphs: [
+      "下面用一段真实的打字日记做前后对照。转换前，也就是粘贴进编辑器的原文，逐字如下：",
+      "Sunday, 14 December. Woke up late and made tea. The balcony plants needed water, so I did that first. Read two chapters, then walked to the market for tomatoes and coriander. In the evening, called Amma and talked for an hour. Slept early.",
+      "转换后，同一段文字以手写风格字体写在横线 A4 纸张上，蓝色墨色，页边距与行距保持默认预设；日期行仍独立在页首，每个句子单独成行，分段与原文一致。PDF 版本适合按 A4 打印或存档，PNG 版本适合插入文档或发送消息。两个版本都没有水印，文字与你的输入逐字相同——这就是 convert text to handwriting 的真实结果：变的只是排版，不是内容。",
+    ],
+  },
+  {
+    id: "redo-example-in-editor",
+    title: "用下方编辑器复做这个示例（同预设）",
+    paragraphs: [
+      "你可以在本站编辑器里复做上面这段日记，使用同样的预设：纸张选横线 A4，墨色选蓝色，边距与行距保持默认，手写风格任选一款。四步走完，就能得到和示例同一版式的手写页：",
+    ],
+    items: [
+      "第一步：把英文或印地语文字粘贴进编辑器，上面这段日记的原文可以直接复制使用。",
+      "第二步：选手写风格与纸张（横线、空白或方格），需要时微调边距、行距、字号和墨色。",
+      "第三步：在浏览器内查看实时预览，确认页面效果后再决定是否导出。",
+      "第四步：免注册导出无水印的 PDF 或 PNG，无需创建账号即可完成下载。",
+    ],
+    cta: {
+      label: "打开编辑器，复做这段日记",
+      href: "/#editor",
+    },
+  },
 ];
 
 /** Free plan export allowance, quoted by the component. Exported for the component. */
