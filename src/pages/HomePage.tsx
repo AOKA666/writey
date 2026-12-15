@@ -6,6 +6,7 @@ import { Header } from "@/components/Header";
 import { QaControls } from "@/components/QaControls";
 import { Seo } from "@/components/Seo";
 import { ALL_FAQ_ITEMS, FAQ_GROUPS } from "@/content/faq";
+import { LANDING_PAGES } from "../../shared/landing-pages.ts";
 import { PricingContent } from "@/components/PricingContent";
 import { homeJsonLd } from "@/lib/schema";
 import {
@@ -346,6 +347,25 @@ export function HomePage() {
 
         <section className="section home-pricing-section">
           <PricingContent />
+        </section>
+
+        <section className="section copy-card-section" id="search-guides">
+          <div className="copy-stack-block">
+            <h2>Other names for this converter</h2>
+            <p className="prose-muted">
+              The editor on this page is the same tool behind many common search names. Each guide below explains one
+              of those names — what it covers and where it stops — and every guide links back to this converter.
+            </p>
+            <ul className="list-plain">
+              {LANDING_PAGES.map((page) => (
+                <li key={page.slug}>
+                  <Link to={page.canonicalPath}>{page.keyword}</Link>
+                  {" — "}
+                  {page.intentSummary}
+                </li>
+              ))}
+            </ul>
+          </div>
         </section>
 
         <section className="section copy-card-section" id="faq">
