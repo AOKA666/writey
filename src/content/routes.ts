@@ -3,6 +3,7 @@
 export const INDEXABLE_PATHS = [
   "/",
   "/handwriting-styles",
+  "/custom-handwriting-generator",
   "/hindi",
   "/pricing",
   "/faq",
@@ -87,6 +88,15 @@ export const SEO: Record<string, SeoMeta> = {
     description:
       "Convert text to handwriting in 23 styles, then preview and export PDF or PNG. Compare Free and Pro looks for English and Hindi.",
     h1: "Convert text to handwriting and preview 23 styles",
+    robots: "index, follow",
+    inSitemap: true,
+  },
+  "/custom-handwriting-generator": {
+    path: "/custom-handwriting-generator",
+    title: "Custom Handwriting Generator — Fonts, Ink and Paper Settings | Niblume",
+    description:
+      "Build a custom handwriting page: pick a handwriting font, set blue, black or navy ink, choose lined, blank or grid A4 paper, and export a watermark-free PDF or PNG.",
+    h1: "Custom Handwriting Generator",
     robots: "index, follow",
     inSitemap: true,
   },
@@ -214,6 +224,7 @@ export const FOOTER_LINKS: NavLink[] = [
 
 export const FOOTER_OPTIONAL: NavLink[] = [
   { label: "Browse all styles", href: "/handwriting-styles" },
+  { label: "Custom handwriting generator", href: "/custom-handwriting-generator" },
   { label: "Hindi support", href: "/hindi" },
   { label: "Open the editor", href: "/#editor" },
 ];
