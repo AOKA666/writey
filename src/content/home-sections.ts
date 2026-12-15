@@ -38,7 +38,7 @@ export const HOME_SECTIONS: HomeSection[] = [
     id: "text-to-handwriting-three-steps",
     title: "文字变手写：三步直接解答",
     paragraphs: [
-      "直接回答：把文字变手写只需要三步。第一步，把你的英文或印地文文本粘贴到本页顶部的编辑器；第二步，选一种手写风格和纸张（横线、空白或方格）；第三步，查看实时预览，确认后导出水印免费的 PDF 或 PNG。全程在浏览器里完成，不需要安装任何东西。",
+      "直接回答：把文字变手写只需要三步。第一步，把你的英文或印地文文本粘贴到本页顶部的编辑器；第二步，选一种手写风格和纸张（横线、空白或方格）；第三步，查看实时预览，确认后导出水印免费的 PDF 或 PNG。全程在浏览器里免费在线完成，无需注册，不需要安装任何东西。",
       "这类需求在搜索里有很多叫法：text to handwriting converter、handwriting generator、text to handwriting generator，或者直接说 convert text to handwriting。它们指的都是同一件事——用打字输入的文字生成一份看起来像手写的、可以打印的整页文档。本页顶部的编辑器就是做这件事的工具，下面每一节的说明都对应编辑器里真实存在的设置。",
       "也要说清楚边界：这是一个排版工具，使用的是授权的手写风格字体（licensed handwriting-style fonts）。它不替你编写内容，不克隆任何人的真实笔迹，你粘贴了什么字，页面上就是什么字。",
     ],

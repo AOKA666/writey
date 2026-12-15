@@ -219,7 +219,7 @@ export function HomePage() {
         <div className="hero-block home-hero">
           <h1 className="display-md">Text to Handwriting Converter</h1>
           <p className="lede">
-            English &amp; Hindi · Preview and export PDF or PNG.
+            Free and online, no sign-up needed: paste your English or Hindi text, preview it as a handwriting-style page, and export a watermark-free PDF or PNG. Example: paste “The water cycle has four stages: evaporation, condensation, precipitation, collection” and this editor renders that exact sentence in handwriting-style lettering on a lined A4 page you can download. The <a href="#text-to-handwriting-three-steps">three-step answer below</a> explains every setting it uses.
           </p>
         </div>
         <Editor />

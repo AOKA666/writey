@@ -30,9 +30,9 @@ const pages = [
   {
     path: "/",
     file: "index.html",
-    title: "Text to Handwriting Converter & Generator | Niblume",
+    title: "Free Text to Handwriting Converter Online — PDF & PNG, No Sign-Up | Niblume",
     description:
-      "Convert text to handwriting with a live preview: 23 styles, lined, blank or grid paper, then export PDF or PNG. English and Hindi supported.",
+      "Convert text to handwriting online, free and without an account: paste English or Hindi text, preview the page, and export a watermark-free PDF or PNG — no sign-up required.",
     indexable: true,
     crumbs: [{ name: "Home", path: "/" }],
     jsonLd: "home",
