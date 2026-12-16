@@ -8,6 +8,7 @@ import {
 } from "@waffo/pancake-ts";
 import {
   ACCOUNT_ALIASES_301,
+  HOMEPAGE_REDIRECTS_301,
   INDEXABLE_PATHS,
   LEGAL_ALIASES_308,
   NOT_DO_PATHS_301,
@@ -1002,6 +1003,14 @@ app.all("*", async (c) => {
 
   if (LEGAL_ALIASES_308[path]) {
     return c.redirect(LEGAL_ALIASES_308[path], 308);
+  }
+  if (HOMEPAGE_REDIRECTS_301.includes(path)) {
+    // Retired pages (e.g. /handwriting-generator) were merged into "/".
+    // Permanent, cacheable redirect, served before any asset handling.
+    return c.body(null, 301, {
+      Location: "/",
+      "Cache-Control": "public, max-age=31536000",
+    });
   }
   if (PRODUCT_SYNONYMS_301.includes(path) || NOT_DO_PATHS_301.includes(path)) {
     return c.redirect("/", 301);

@@ -25,6 +25,9 @@ export const PRODUCT_SYNONYMS_301 = [
   "/convert",
 ];
 
+/** Retired routes whose content was merged into the home page (permanent 301 to "/"). */
+export const HOMEPAGE_REDIRECTS_301 = ["/handwriting-generator"];
+
 export const NOT_DO_PATHS_301 = [
   "/assignment",
   "/text-to-handwriting-assignment",
