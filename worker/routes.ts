@@ -1,3 +1,5 @@
+import { LANDING_PAGE_PATHS } from "../shared/landing-pages.ts";
+
 export const LEGAL_ALIASES_308: Record<string, string> = {
   "/privacy-policy": "/privacy",
   "/privacy_policy": "/privacy",
@@ -57,10 +59,17 @@ export const INDEXABLE_PATHS = [
   "/acceptable-use",
 ];
 
+/** Page paths served as HTML with 200: prerendered file first, SPA entry
+ *  (/index.html) as fallback. Anything outside this set keeps hitting the
+ *  404 handler, so unknown paths never get a mistaken 200. */
 export const SPA_PATHS = new Set([
   ...INDEXABLE_PATHS,
+  // Registered SPA route kept out of the sitemap list above (sitemap output unchanged).
+  "/custom-handwriting-generator",
   "/login",
   "/register",
+  // The nine handwriting keyword landing pages, from the shared source of truth.
+  ...LANDING_PAGE_PATHS,
 ]);
 
 export function normalizePath(pathname: string): string {

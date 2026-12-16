@@ -982,6 +982,10 @@ async function asset(c: { req: Request | { url: string; raw?: Request }; env: En
   const url = new URL(raw.url);
   url.pathname = path;
   const res = await c.env.ASSETS.fetch(new Request(url.toString(), raw));
+  // html_handling = "none" matches exact files only; a miss arrives as 404.
+  // Return upstream failures untouched so the SPA branch can fall back to
+  // /index.html instead of masking the miss as the caller's status.
+  if (res.status >= 400) return res;
   const headers = new Headers(res.headers);
   const logicalPath = requestPath ?? (status === 404 ? "/404" : path);
   const host = hostnameFromRequest(raw);
@@ -1035,6 +1039,10 @@ app.all("*", async (c) => {
     return c.env.ASSETS.fetch(c.req.raw);
   }
 
+  // Registered page routes (incl. the nine landing pages): serve the
+  // prerendered file when it exists, otherwise fall back to the SPA entry
+  // with 200 so the client router renders the matching page. Paths not in
+  // SPA_PATHS skip this block and reach the 404 handler below.
   if (SPA_PATHS.has(path)) {
     const file = path === "/" ? "/index.html" : `${path}/index.html`;
     const res = await asset(c, file, 200, path);
