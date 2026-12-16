@@ -116,6 +116,93 @@ export const HOME_SECTIONS: HomeSection[] = [
     ],
   },
   {
+    id: "handwriting-generator-typed-text",
+    title: "Handwriting Generator for Typed Text",
+    paragraphs: [
+      "A handwriting generator should do more than swap a document font. Niblume places your typed or pasted English or Hindi text on lined, blank, or grid paper, lets you adjust the page, and shows a preview before you export PDF or PNG.",
+    ],
+  },
+  {
+    id: "build-a-page-not-just-a-word-sample",
+    title: "Build a page, not just a word sample",
+    paragraphs: [
+      "Choose a licensed handwriting style, paper type, margins, line spacing, and blue, black, or navy ink. The browser preview shows how those choices work together across the page.",
+    ],
+  },
+  {
+    id: "review-the-result-before-export",
+    title: "Review the result before export",
+    paragraphs: [
+      "Edit the source text whenever a line break or page layout needs attention. Once the preview looks right, download PDF or PNG within the limits of your plan.",
+    ],
+  },
+  {
+    id: "designed-for-appropriate-everyday-uses",
+    title: "Designed for appropriate everyday uses",
+    paragraphs: [
+      "Create personal notes, letters, journal pages, revision materials, accessibility-friendly pages, or classroom examples. Do not use generated pages to break academic or institutional rules.",
+      "Open the homepage text to handwriting tool, paste your text, choose a style and paper, and preview the page before downloading it.",
+    ],
+    cta: {
+      label: "Open the handwriting generator",
+      href: "/#editor",
+    },
+  },
+  {
+    id: "custom-handwriting-generator",
+    title: "Custom Handwriting Generator",
+    paragraphs: [
+      "A custom handwriting generator lets you decide how the page looks before you export it: pick the handwriting font, set the ink colour, choose lined, blank or grid paper, then download the finished A4 page as a PDF or PNG. The Niblume editor does all of it in your browser, no sign-up needed.",
+    ],
+  },
+  {
+    id: "how-to-pick-a-handwriting-font",
+    title: "How to pick a handwriting font",
+    paragraphs: [
+      "Direct answer: open the style picker in the editor and choose from 23 licensed handwriting-style fonts. Eleven come with the Free plan, including Latin faces such as Oxford Cursive, Drafting Script, Margin Flower, and Window Light, plus Devanagari faces such as Kavya Devanagari for Hindi text. Pro unlocks twelve more, including journal, cursive, signature, and marker looks. Every face is a licensed font (SIL OFL 1.1 or Apache License 2.0), not a clone of any person’s handwriting. Pick a style and the preview re-renders immediately, so you can compare two or three faces on your own text before committing. The full catalogue with specimens is on the handwriting styles page.",
+    ],
+  },
+  {
+    id: "how-to-adjust-the-ink-colour",
+    title: "How to adjust the ink colour",
+    paragraphs: [
+      "The editor offers three ink presets: blue, black, and navy. Blue is the classic handwritten blue, black reads like a fine-liner, and navy is a softer iron-gall tone that suits letters and journal pages. Click a swatch and the text in the live preview recolours instantly; the paper background does not change. Ink colour, font, and paper are independent settings, so you can test any combination — for example navy ink on grid paper — and see the exact result before you export.",
+    ],
+  },
+  {
+    id: "how-to-set-the-paper-style",
+    title: "How to set the paper style",
+    paragraphs: [
+      "Paper is fixed at A4 (210 × 297 mm) and comes in three styles: lined, blank, and grid. Lined paper suits notes, revision, and diary pages; blank paper suits short messages and things you will pin or post; grid paper suits lists, study plans, and chart-style notes. Changing paper swaps the background only — the words stay exactly as you typed them. You can also adjust the page margins, line spacing, and font size in pixels, and every change is reflected in the preview before you download.",
+    ],
+  },
+  {
+    id: "how-to-export-the-page-as-pdf-or-png",
+    title: "How to export the page as PDF or PNG",
+    paragraphs: [
+      "From custom settings to a finished file takes four steps:",
+      "The preview itself is free and does not count against export limits; only real downloads do. PDF suits printing or sending at A4 size; PNG suits pasting into documents, slides, or messages. Before exporting, read Acceptable Use so the page is used appropriately.",
+    ],
+    items: [
+      "Step 1: Open the editor and paste or type your English or Hindi (Devanagari) text.",
+      "Step 2: Choose a handwriting font, a paper style (lined, blank, or grid), and an ink colour.",
+      "Step 3: Check the live preview and fine-tune the margins, line spacing, and font size.",
+      "Step 4: Choose Download PDF or Download PNG. The file is generated in your browser, watermark-free on every plan, including for guests.",
+    ],
+  },
+  {
+    id: "what-custom-includes",
+    title: "What “custom” includes — and what it does not",
+    paragraphs: [
+      "Custom means you control the typography: font, ink, paper, margins, spacing, and page size. It does not mean the tool writes content for you, clones a real person’s handwriting, or generates AI text — every word on the exported page comes from what you typed. That keeps the output predictable and honest: change the presentation, keep the content.",
+      "Open the editor, pick a font, ink, and paper, and export a watermark-free PDF or PNG in your browser. You can start without an account.",
+    ],
+    cta: {
+      label: "Open the editor",
+      href: "/#editor",
+    },
+  },
+  {
     id: "diary-before-after-example",
     title: "Real example: a typed diary entry becomes a handwriting page",
     paragraphs: [

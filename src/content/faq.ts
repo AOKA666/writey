@@ -165,6 +165,26 @@ export const FAQ_GROUPS: FaqGroup[] = [
         "answer": "Email `support@text2handwriting.site` for Business, Teams, or Education enquiries. These are not currently available as checkout plans."
       }
     ]
+  },
+  {
+    "heading": "Handwriting generator",
+    "items": [
+      {
+        "id": 26,
+        "question": "How does the handwriting generator work?",
+        "answer": "Type or paste English or Hindi text in the Niblume editor, select a handwriting style and paper, adjust the layout, preview the page, and export PDF or PNG."
+      },
+      {
+        "id": 27,
+        "question": "Does the generator copy my personal handwriting?",
+        "answer": "No. Niblume uses licensed handwriting-style fonts and does not ask for a handwriting sample or clone your handwriting."
+      },
+      {
+        "id": 28,
+        "question": "Can a generated page be used for school work?",
+        "answer": "Only when your school or institution permits it. Niblume is not intended to help present generated pages as personally handwritten work when that would violate a rule."
+      }
+    ]
   }
 ];
 
