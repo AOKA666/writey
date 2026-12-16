@@ -358,7 +358,7 @@ export function HomePage() {
               handwriting generator guide itself now lives on this page, in the sections above.
             </p>
             <ul className="list-plain">
-              {LANDING_PAGES.filter((page) => page.canonicalPath !== "/handwriting-generator").map((page) => (
+              {LANDING_PAGES.map((page) => (
                 <li key={page.slug}>
                   <Link to={page.canonicalPath}>{page.keyword}</Link>
                   {" — "}
