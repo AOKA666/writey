@@ -5,7 +5,6 @@
  */
 
 export const LANDING_PAGE_KEYWORDS = [
-  "handwriting generator",
   "handwriting font generator",
   "handwriting AI",
   "text to handwritten",
@@ -62,53 +61,6 @@ export type LandingPageDefinition = {
 };
 
 export const LANDING_PAGES = [
-  {
-    keyword: "handwriting generator",
-    slug: "handwriting-generator",
-    canonicalPath: "/handwriting-generator",
-    intent: "generate-handwriting-pages",
-    intentSummary: "Create complete handwriting-style pages from typed or pasted text, then preview and export them.",
-    title: "Handwriting Generator for PDF and PNG Pages | Writey",
-    description:
-      "Use this handwriting generator to turn English or Hindi text into handwriting-style pages. Choose paper and ink, preview the result, and export PDF or PNG.",
-    h1: "Handwriting Generator for Typed Text",
-    intro:
-      "A handwriting generator should do more than swap a document font. Writey places your typed or pasted English or Hindi text on lined, blank, or grid paper, lets you adjust the page, and shows a preview before you export PDF or PNG.",
-    sections: [
-      {
-        heading: "Build a page, not just a word sample",
-        body: "Choose a licensed handwriting style, paper type, margins, line spacing, and blue, black, or navy ink. The browser preview shows how those choices work together across the page.",
-      },
-      {
-        heading: "Review the result before export",
-        body: "Edit the source text whenever a line break or page layout needs attention. Once the preview looks right, download PDF or PNG within the limits of your plan.",
-      },
-      {
-        heading: "Designed for appropriate everyday uses",
-        body: "Create personal notes, letters, journal pages, revision materials, accessibility-friendly pages, or classroom examples. Do not use generated pages to break academic or institutional rules.",
-      },
-    ],
-    cta: {
-      heading: "Generate a handwriting-style page",
-      body: "Open Writey’s homepage text to handwriting tool, paste your text, choose a style and paper, and preview the page before downloading it.",
-      label: "Open the handwriting generator",
-      href: "/#editor",
-    },
-    faq: [
-      {
-        question: "How does the handwriting generator work?",
-        answer: "Type or paste English or Hindi text in the Writey editor, select a handwriting style and paper, adjust the layout, preview the page, and export PDF or PNG.",
-      },
-      {
-        question: "Does the generator copy my personal handwriting?",
-        answer: "No. Writey uses licensed handwriting-style fonts and does not ask for a handwriting sample or clone your handwriting.",
-      },
-      {
-        question: "Can a generated page be used for school work?",
-        answer: "Only when your school or institution permits it. Writey is not intended to help present generated pages as personally handwritten work when that would violate a rule.",
-      },
-    ],
-  },
   {
     keyword: "handwriting font generator",
     slug: "handwriting-font-generator",

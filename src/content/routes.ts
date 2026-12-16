@@ -4,7 +4,6 @@ import { LANDING_PAGES } from "../../shared/landing-pages.ts";
 
 export const INDEXABLE_PATHS = [
   "/",
-  "/handwriting-generator",
   "/handwriting-font-generator",
   "/handwriting-ai",
   "/text-to-handwritten",
