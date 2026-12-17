@@ -61,6 +61,11 @@ const CUSTOM_GUIDE_BODIES = {
     <h2>Related guides</h2>
     <p class="prose-muted">The <a href="/handwriting-converter">handwriting converter</a> guide explains the text-in, page-out conversion in detail, and the <a href="/text-to-handwritten">text to handwritten</a> guide covers making existing typed copy look handwritten. Both link back to the <a href="/#editor">homepage editor</a>, where the conversion itself happens.</p>
   </div></section>
+  <p class="footer-meta">
+    Contact: <a href="mailto:support@text2handwriting.site">support@text2handwriting.site</a>
+    ·
+    Privacy: <a href="mailto:privacy@text2handwriting.site">privacy@text2handwriting.site</a>
+  </p>
 </main>`,
 };
 
