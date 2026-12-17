@@ -13,6 +13,7 @@ export const INDEXABLE_PATHS = [
   "/free-handwriting-generator",
   "/fake-handwriting-generator",
   "/handwriting-styles",
+  "/pdf-to-handwriting",
   "/custom-handwriting-generator",
   "/hindi",
   "/pricing",
