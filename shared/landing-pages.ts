@@ -309,39 +309,55 @@ export const LANDING_PAGES = [
       "Convert typed English or Hindi into handwriting-style pages. Review the conversion in your browser, adjust paper and ink, and save the result as PDF or PNG.",
     h1: "Handwriting Converter for English and Hindi Text",
     intro:
-      "Writey is a handwriting converter for turning digital text into a handwriting-style page. Paste or type the source, select how the page should look, inspect the conversion, and export a PDF or PNG without uploading a handwriting sample.",
+      "Writey is a handwriting converter for typed text: paste English or Hindi into the homepage editor, choose a handwriting style, paper, and ink colour, review the page preview, then export PDF or PNG. The conversion runs on text you supply — no handwriting sample upload — and each section below explains one real step of that workflow.",
     sections: [
       {
-        heading: "A clear text-in, page-out conversion",
-        body: "The input is editable English or Hindi text. The output is a rendered page that combines the same words with a licensed handwriting style, paper, spacing, margins, and ink.",
+        heading: "Handwriting converter editor",
+        body: "Direct answer: the Writey handwriting converter is the homepage editor. Paste your text into the editor, choose a handwriting style, a paper type, and an ink colour, check the full-page preview, then export PDF or PNG. Every step runs in your browser — nothing to install and no handwriting sample to upload.",
       },
       {
-        heading: "Correct the conversion in the preview",
-        body: "Check whether content wraps cleanly and whether the selected style supports the language. Return to the input or layout controls whenever the page needs a change.",
+        heading: "What it converts: typed English or Hindi text",
+        body: "The input is typed or pasted text in English (Latin) or Hindi (Devanagari). The converter keeps every word, punctuation mark, and paragraph break exactly as written and re-renders it with a licensed handwriting-style font on a configurable page. It does not rewrite, translate, or summarize your content — the conversion changes the presentation, never the wording.",
       },
       {
-        heading: "Save as PDF or PNG",
-        body: "Choose the format that fits your next step. PDF preserves document pages, while PNG provides a page image; plan limits and Free watermark rules remain visible before export.",
+        heading: "Real example: assignment paragraph, before and after",
+        body: "Before conversion, a pasted study paragraph reads as plain text: ‘The water cycle has four main stages. Evaporation turns liquid water into vapour. Condensation builds clouds. Precipitation returns the water as rain or snow, and collection completes the cycle.’ After conversion, the same sentences appear on lined A4 paper in a handwriting-style font, blue ink, with a left margin and even line spacing — word for word the same, only the layout differs. Paste the paragraph into the editor to reproduce this result with your own text, and review Acceptable Use before sharing any exported page.",
+      },
+      {
+        heading: "Paper, ink and margin controls",
+        body: "Choose lined, blank, or grid A4 paper; pick blue, black, or navy ink; and adjust margins, line spacing, and font size. Paper and ink changes affect only the presentation, and the preview re-renders immediately so you can compare combinations — for example navy ink on grid paper — before you export anything.",
+      },
+      {
+        heading: "Honest limits: photos and scanned handwriting are not input",
+        body: "The converter accepts typed text only. Photographs of handwritten pages, scans, and image files are not valid input, and there is no OCR that reads them. Writey also does not clone a person’s handwriting or turn a sample into a font. What you get is typographic: licensed handwriting-style fonts applied to the text you provide, described exactly as that.",
+      },
+      {
+        heading: "Converter FAQ",
+        body: "The answers below cover what the converter accepts, whether the downloaded output stays editable, and how preview and export work. They describe the tool as it exists today, without feature claims the editor does not support.",
+      },
+      {
+        heading: "Download PDF or PNG",
+        body: "Four steps take the page from pasted text to a finished file: (1) paste or type your English or Hindi text in the editor; (2) choose a handwriting style, paper, and ink; (3) review the live preview and fine-tune margins and line spacing; (4) choose Download PDF for a document workflow or Download PNG for an image. The file is generated in your browser, and previewing does not count as exporting.",
       },
     ],
     cta: {
       heading: "Convert your typed text",
-      body: "Open the homepage handwriting converter, add English or Hindi text, and review the handwriting-style page before downloading PDF or PNG.",
+      body: "Open the homepage handwriting converter editor, paste English or Hindi text, choose a style, paper, and ink, and review the page before downloading PDF or PNG.",
       label: "Open the handwriting converter",
       href: "/#editor",
     },
     faq: [
       {
-        question: "What can the handwriting converter accept?",
-        answer: "It accepts typed or pasted English and Hindi text. It does not convert photographs, scanned handwriting, tables, or handwriting samples.",
+        question: "What does the handwriting converter accept?",
+        answer: "Typed or pasted English and Hindi text. It does not convert photographs, scanned handwriting, tables, or handwriting samples, and it does not clone anyone’s handwriting.",
       },
       {
-        question: "Can the converter return an editable handwriting document?",
-        answer: "The source remains editable inside the Writey editor, but downloaded output is PDF or PNG rather than an editable word-processing or font file.",
+        question: "Is the converted output an editable document?",
+        answer: "Your source text stays editable inside the Writey editor. The downloaded file is PDF or PNG — a finished page, not a word-processing document or a font file.",
       },
       {
-        question: "Does conversion happen before I can review the page?",
-        answer: "Writey provides a browser preview so you can review wording and layout before choosing to download the converted page.",
+        question: "Can I check the page before downloading?",
+        answer: "Yes. The browser preview shows the converted page with your chosen style, paper, and ink, so you can review wording and layout before exporting PDF or PNG.",
       },
     ],
   },
