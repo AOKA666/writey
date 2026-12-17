@@ -13,6 +13,7 @@ export const LANDING_PAGE_KEYWORDS = [
   "handwriting converter",
   "free handwriting generator",
   "fake handwriting generator",
+  "pdf to handwriting",
 ] as const;
 
 export type LandingPageKeyword = (typeof LANDING_PAGE_KEYWORDS)[number];
@@ -26,7 +27,8 @@ export type LandingPageIntent =
   | "generate-pages-from-text"
   | "convert-and-export-text"
   | "try-free-handwriting-output"
-  | "simulate-handwriting-safely";
+  | "simulate-handwriting-safely"
+  | "extract-pdf-text-to-handwrite";
 
 export type LandingPageFaq = {
   question: string;
@@ -434,6 +436,57 @@ export const LANDING_PAGES = [
       {
         question: "What are appropriate uses for simulated handwriting?",
         answer: "Examples include personal notes, letters, journals, visual mockups, accessibility needs, revision materials, and permitted teacher or classroom examples.",
+      },
+    ],
+  },
+  {
+    keyword: "pdf to handwriting",
+    slug: "pdf-to-handwriting",
+    canonicalPath: "/pdf-to-handwriting",
+    intent: "extract-pdf-text-to-handwrite",
+    intentSummary: "Turn lecture or note text taken out of a PDF into a handwriting-style page by pasting the text; no PDF upload is accepted.",
+    title: "PDF to Handwriting: Convert Extracted Text | Niblume",
+    description:
+      "Turn PDF lecture and note text into handwriting-style pages: extract the text, paste it into the editor, preview, and export PDF or PNG. No PDF upload required.",
+    h1: "PDF to Handwriting from Pasted Text",
+    intro:
+      "Niblume does not accept PDF uploads. The workflow is paste-first: open the PDF, copy the lecture or note text you need, and paste that text into the editor, which renders it as a handwriting-style page you can preview and export as PDF or PNG.",
+    sections: [
+      {
+        heading: "Step 1: Extract the text from the PDF",
+        body: "Open the PDF in any reader, select the lecture or note text, and copy it. Most readers also offer a plain-text export. The goal is the wording only: images, tables, and scanned handwriting are not converted.",
+      },
+      {
+        heading: "Step 2: Paste the whole page of text into the editor",
+        body: "Open the homepage editor and paste the copied text in one go. The editor accepts typed or pasted English and Hindi text; there is no file input and nothing to upload.",
+      },
+      {
+        heading: "Step 3: Choose the handwriting style and paper",
+        body: "Pick a handwriting style and lined, blank, or grid paper, then adjust margins, line spacing, and ink colour until the page preview looks right.",
+      },
+      {
+        heading: "Step 4: Preview and export the handwriting page",
+        body: "Read the preview to catch missing words or awkward line breaks, then export the page as PDF or PNG within the Free or Pro plan limits.",
+      },
+    ],
+    cta: {
+      heading: "Convert your PDF text to handwriting",
+      body: "Paste the text you extracted into the homepage editor and preview it as a handwriting-style page before export.",
+      label: "Paste your text in the editor",
+      href: "/#editor",
+    },
+    faq: [
+      {
+        question: "Can I upload a PDF to Niblume?",
+        answer: "No. Niblume accepts pasted or typed text only. Extract the text from your PDF first, then paste it into the editor.",
+      },
+      {
+        question: "How do I get the text out of a PDF?",
+        answer: "Open the PDF in a reader, select the text on the page, copy it, and paste it into the editor. Scanned pages without selectable text must be transcribed manually.",
+      },
+      {
+        question: "What can I export after converting?",
+        answer: "After reviewing the preview, you can download the handwriting-style page as PDF or PNG within the applicable plan limits.",
       },
     ],
   },
