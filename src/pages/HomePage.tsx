@@ -163,6 +163,61 @@ function FaqSupplementInline() {
   );
 }
 
+function HomeConverterAnswer() {
+  return (
+    <section className="section copy-card-section home-converter-answer" id="converter-answer">
+      <div className="copy-stack-block">
+        <h2>What the converter does in one line</h2>
+        <p className="prose-muted">
+          This text to handwriting converter turns typed English or Hindi into a handwriting-style page that you can preview and export; use it to convert text to handwriting without changing your words.
+        </p>
+      </div>
+
+      <section className="copy-stack-block" id="converter-step-1">
+        <h2>Step 1 paste English or Hindi text</h2>
+        <p className="prose-muted">
+          Paste your notes, letter, or revision text into the editor above. English (Latin) and Hindi (Devanagari) are supported, and the converter keeps the wording, punctuation, and paragraph breaks you supplied.
+        </p>
+      </section>
+
+      <section className="copy-stack-block" id="converter-step-2">
+        <h2>Step 2 pick style, paper, margins</h2>
+        <p className="prose-muted">
+          Choose a handwriting style and lined, blank, or grid paper, then adjust the margins, line spacing, font size, and ink to shape the page. The preview updates as you make changes.
+        </p>
+      </section>
+
+      <section className="copy-stack-block" id="converter-step-3">
+        <h2>Step 3 preview and export PDF or PNG</h2>
+        <p className="prose-muted">
+          Read the full-page preview, correct the source text if needed, and then export the finished page as a PDF for printing or a PNG for documents, slides, and messages. You can start without an account.
+        </p>
+      </section>
+
+      <section className="copy-stack-block" id="converter-real-example">
+        <h2>Real example: three lines of notes before and after</h2>
+        <p className="prose-muted">Before: “Light travels in straight lines. A shadow forms when an object blocks the light. Shadows are longest at sunrise and sunset.”</p>
+        <p className="prose-muted">After: the same three lines appear in a handwriting-style font on lined A4 paper, with blue ink, a left margin, and even line spacing. The words do not change; only the presentation does.</p>
+      </section>
+
+      <section className="copy-stack-block" id="converter-does-not-do">
+        <h2>What it does not do</h2>
+        <p className="prose-muted">
+          It does not write or rewrite your content, turn photographs or scans into text, clone a person’s real handwriting, or create a font file. It applies licensed handwriting-style fonts to the text you provide.
+        </p>
+      </section>
+
+      <section className="copy-stack-block" id="converter-faq">
+        <h2>FAQ: account, formats, PDF, watermark</h2>
+        <p className="prose-muted">Do I need an account? No—you can start in the editor without signing up. Which formats can I export? PDF and PNG are available. Can I export a PDF? Yes, select Download PDF after reviewing the preview. Is there a watermark? Downloads are watermark-free on every plan, subject to the plan’s export limits.</p>
+        <p className="prose-muted">
+          For another way to try the same editor, visit our <Link to="/free-handwriting-generator">free handwriting generator</Link>.
+        </p>
+      </section>
+    </section>
+  );
+}
+
 function HomeLongFormSections() {
   return (
     <>
@@ -219,12 +274,11 @@ export function HomePage() {
       <main id="main" className="page-wrap">
         <div className="hero-block home-hero">
           <h1 className="display-md">Text to Handwriting Converter</h1>
-          <p className="lede">
-            Free and online, no sign-up needed: paste your English or Hindi text, preview it as a handwriting-style page, and export a watermark-free PDF or PNG. Example: paste “The water cycle has four stages: evaporation, condensation, precipitation, collection” and this editor renders that exact sentence in handwriting-style lettering on a lined A4 page you can download. The <a href="#text-to-handwriting-three-steps">three-step answer below</a> explains every setting it uses.
-          </p>
+          <p className="lede">Paste English or Hindi, preview a handwriting-style page, and export PDF or PNG.</p>
         </div>
         <Editor />
         {import.meta.env.VITE_ENABLE_QA === "1" ? <QaControls /> : null}
+        <HomeConverterAnswer />
         <OutputComparison />
 
         <section className="section copy-card-section">
