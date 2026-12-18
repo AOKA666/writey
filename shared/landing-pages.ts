@@ -396,15 +396,23 @@ export const LANDING_PAGES = [
     faq: [
       {
         question: "Is the handwriting generator really free to try?",
-        answer: "Yes. The Free plan costs $0 and supports a useful preview and PDF or PNG export, subject to its page caps and watermark.",
+        answer: "Yes. The Free plan supports a useful preview and PDF or PNG export, subject to the current page and job limits shown in the editor. Free does not mean unlimited use.",
       },
       {
         question: "Does free use require an account?",
-        answer: "No. You can start as a guest. An account is needed to keep quota across days or subscribe to Pro, not to begin the core Free workflow.",
+        answer: "No. You can open the homepage handwriting editor and start the core workflow as a guest. An account is needed for subscriptions and to keep quota across days.",
       },
       {
-        question: "Are free handwriting exports unlimited?",
-        answer: "No. Free has monthly export-page limits plus daily preview and per-job caps. Free exports also include a visible brand watermark.",
+        question: "Can this realistic handwriting generator clone my own or someone else’s handwriting?",
+        answer: "No. It selects licensed handwriting-style fonts and applies them to typed text. It does not upload a sample, create a custom font, or reproduce an individual’s handwriting.",
+      },
+      {
+        question: "Can the AI handwriting generator create the note content?",
+        answer: "No. Paste or type all content yourself. The generator changes presentation and page layout; it does not write, translate, or rewrite your words.",
+      },
+      {
+        question: "Which file formats can I export?",
+        answer: "After checking the live preview, you can download the page as PDF or PNG. The available export quota and any Free-plan conditions are shown before you download.",
       },
     ],
   },
