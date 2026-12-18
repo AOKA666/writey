@@ -223,80 +223,89 @@ export function HomePage() {
         {import.meta.env.VITE_ENABLE_QA === "1" ? <QaControls /> : null}
         <OutputComparison />
 
-        <section className="section copy-card-section" id="text-to-handwriting-converter">
+        <section className="section copy-card-section" id="what-the-converter-does">
           <div className="copy-stack-block">
-            <h2>What this text to handwriting converter does</h2>
+            <h2>What the converter does in one line</h2>
             <p className="prose-muted">
-              This text to handwriting converter turns typed English or Hindi into a complete handwriting-style page. It keeps your wording exactly as written and changes the presentation, so you can preview, print, share, or reuse the result.
+              This text to handwriting converter turns English or Hindi text into a handwriting-style page you can preview and export as PDF or PNG.
             </p>
-          </div>
-
-          <div className="how-grid">
-            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
-              <h3>1. Paste your English or Hindi text</h3>
-              <p className="prose-muted">
-                Open the editor above and paste or type English or Hindi. Paragraph breaks and punctuation stay in the order you entered them.
-              </p>
-            </article>
-            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
-              <h3>2. Choose a style, paper, and margins</h3>
-              <p className="prose-muted">
-                Choose a licensed handwriting style, lined, blank, or grid paper, then adjust margins, line spacing, font size, and ink colour as needed.
-              </p>
-            </article>
-            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
-              <h3>3. Preview and export</h3>
-              <p className="prose-muted">
-                Check the live page preview, then export a watermark-free PDF for printing or a PNG for documents, slides, and messages.
-              </p>
-            </article>
           </div>
         </section>
 
-        <section className="section copy-card-section" id="three-line-note-example">
+        <section className="section copy-card-section" id="step-1-paste-text">
           <div className="copy-stack-block">
-            <h2>Real three-line note, before and after conversion</h2>
+            <h2>Step 1 paste English or Hindi text</h2>
             <p className="prose-muted">
-              This example uses the same three lines on both sides. The words do not change; the handwriting-style font, paper, margins, and line spacing do.
+              Paste or type your words in the editor above. To convert text to handwriting, keep the wording, punctuation, and paragraph breaks you want on the finished page.
+            </p>
+          </div>
+        </section>
+
+        <section className="section copy-card-section" id="step-2-choose-style-paper-margins">
+          <div className="copy-stack-block">
+            <h2>Step 2 pick style, paper, margins</h2>
+            <p className="prose-muted">
+              Choose a handwriting style, lined, blank, or grid paper, then adjust margins and the other page settings until the preview looks right.
+            </p>
+          </div>
+        </section>
+
+        <section className="section copy-card-section" id="step-3-preview-export">
+          <div className="copy-stack-block">
+            <h2>Step 3 preview and export PDF or PNG</h2>
+            <p className="prose-muted">
+              Review the live page, then export a PDF for fixed-size documents or a PNG for images, slides, and messages.
+            </p>
+          </div>
+        </section>
+
+        <section className="section copy-card-section" id="real-example-before-after">
+          <div className="copy-stack-block">
+            <h2>Real example: three lines of notes before and after</h2>
+            <p className="prose-muted">
+              The same three lines appear below as typed input and as a handwriting-style page. The words stay identical; only the presentation changes.
             </p>
           </div>
           <BeforeAfterExample />
         </section>
 
-        <section className="section copy-card-section" id="text-to-handwriting-limits">
+        <section className="section copy-card-section" id="what-it-does-not-do">
           <div className="copy-stack-block">
-            <h2>What this converter does not do</h2>
+            <h2>What it does not do</h2>
             <p className="prose-muted">
-              It does not write or rewrite your content, generate AI text, clone a real person’s handwriting, or scan a handwriting sample. It is a typesetting tool: your exact text is placed on a page using licensed handwriting-style fonts and layout controls.
+              It does not write or rewrite content, generate AI text, clone a real person’s handwriting, or scan handwriting samples. It is a typography and layout tool that places your exact text on a page.
             </p>
           </div>
         </section>
 
-        <section className="section copy-card-section" id="text-to-handwriting-faq">
+        <section className="section copy-card-section" id="converter-faq">
           <div className="copy-stack-block">
-            <h2>Text to handwriting converter FAQ</h2>
+            <h2>FAQ: account, formats, PDF, watermark</h2>
             <p className="prose-muted">
-              Everything you need to know before using the homepage editor.
+              Start converting without signing up, then choose the format that fits your next step.
             </p>
           </div>
           <div className="home-faq-list">
             <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item">
               <h3 className="q">Do I need an account?</h3>
-              <p className="muted">No. You can use the editor and export without signing up. An account is useful only when you want your monthly allowance to stay linked to you across days.</p>
+              <p className="muted">No. You can paste text, preview it, and export without signing up. An account helps keep your monthly allowance linked to you across days.</p>
             </div>
             <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item">
-              <h3 className="q">Which output formats can I download?</h3>
-              <p className="muted">You can export PDF and PNG. PDF is suited to fixed-size printing and sharing; PNG is suited to inserting into documents, slides, or messages.</p>
+              <h3 className="q">Which output formats are available?</h3>
+              <p className="muted">You can export PDF and PNG. PDF suits fixed-size documents and printing; PNG suits images, slides, and messages.</p>
             </div>
             <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item">
-              <h3 className="q">Does a PDF export work?</h3>
-              <p className="muted">Yes. The PDF reproduces the A4 page you preview, including the selected paper, margins, line spacing, font, and ink colour.</p>
+              <h3 className="q">Does PDF export work?</h3>
+              <p className="muted">Yes. The PDF follows the A4 page you preview, including the selected paper, margins, spacing, style, and ink.</p>
             </div>
             <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item">
-              <h3 className="q">Are the downloads watermarked?</h3>
-              <p className="muted">No. PDF and PNG downloads are watermark-free for guests and signed-in Free users as well as Pro users.</p>
+              <h3 className="q">Is there a watermark?</h3>
+              <p className="muted">PDF and PNG downloads are watermark-free for guests and signed-in users within the applicable plan limits.</p>
             </div>
           </div>
+          <p className="prose-muted">
+            Looking for a quick starting point? Try the <Link to="/free-handwriting-generator">free handwriting generator</Link> guide.
+          </p>
         </section>
 
         <section className="section copy-card-section">
