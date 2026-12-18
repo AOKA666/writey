@@ -710,6 +710,18 @@ a {
   line-height: var(--lh-lede);
   max-width: 46rem;
 }
+.landing-editor-hint {
+  margin: 0 0 0.75rem;
+  color: var(--muted);
+  font-size: var(--fs-caption);
+  line-height: 1.4;
+}
+.free-generator-answer {
+  margin-top: var(--section-y-mobile);
+}
+@media (min-width: 768px) {
+  .free-generator-answer { margin-top: var(--section-y-desktop); }
+}
 
 /* Home is a tool-first page: keep the value proposition compact so the
    complete workbench, rather than marketing copy, owns the first viewport. */
