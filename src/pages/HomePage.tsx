@@ -356,7 +356,7 @@ export function HomePage() {
             <div>
               <h2>Choose a handwriting style</h2>
               <p className="prose-muted">
-                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 23 licensed styles (the 11 Free styles plus 12 Pro styles), including natural journal, cursive, signature, and marker looks. Niblume does not clone your own handwriting. Browse the full catalogue of <Link to="/handwriting-styles">handwriting styles</Link> before you pick one. For how the font, ink colour, and paper settings work together, the custom handwriting generator walkthrough is on this page below.
+                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 23 licensed styles (the 11 Free styles plus 12 Pro styles), including natural journal, cursive, signature, and marker looks. Niblume does not clone your own handwriting. Browse the full catalogue of <Link to="/handwriting-styles">handwriting styles</Link> before you pick one. For how the font, ink colour, and paper settings work together, the custom handwriting generator walkthrough is on this page below. You can also use the <Link to="/text-to-handwritten">text to handwritten</Link> tool.
               </p>
             </div>
             <div id="hindi-support">
