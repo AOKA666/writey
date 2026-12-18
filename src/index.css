@@ -722,6 +722,10 @@ a {
 /* Mobile-only: tighten marketing-hero space above the workbench.
    Legal pages keep the original .hero-block margins. Desktop ≥960 is unchanged. */
 @media (max-width: 959px) {
+  .home-hero .lede {
+    font-size: 0.95rem;
+    line-height: 1.35;
+  }
   main.page-wrap:not(:has(.legal-layout)) > .hero-block {
     margin: 0.5rem 0 0.5rem;
   }
