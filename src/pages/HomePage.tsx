@@ -89,15 +89,11 @@ function ContractCta({
 function RevisionSampleLines() {
   return (
     <>
-      Revision notes — Chapter 4, Light and Shade:
+      Revision notes — Chapter 4
       <br />
       1. Light travels in straight lines.
       <br />
       2. A shadow forms when an object blocks the light.
-      <br />
-      3. Shadows are longest at sunrise and sunset.
-      <br />
-      4. A pinhole camera shows an inverted image.
     </>
   );
 }
@@ -220,25 +216,85 @@ export function HomePage() {
         <div className="hero-block home-hero">
           <h1 className="display-md">Text to Handwriting Converter</h1>
           <p className="lede">
-            Free and online, no sign-up needed: paste your English or Hindi text, preview it as a handwriting-style page, and export a watermark-free PDF or PNG. Example: paste “The water cycle has four stages: evaporation, condensation, precipitation, collection” and this editor renders that exact sentence in handwriting-style lettering on a lined A4 page you can download. The <a href="#text-to-handwriting-three-steps">three-step answer below</a> explains every setting it uses.
+            Paste English or Hindi text, preview a handwriting-style page, and export a watermark-free PDF or PNG.
           </p>
         </div>
         <Editor />
         {import.meta.env.VITE_ENABLE_QA === "1" ? <QaControls /> : null}
         <OutputComparison />
 
-        <section className="section copy-card-section">
-          <h2>Preview before you download</h2>
-          <div className="copy-cards">
-            <div className="copy-card copy-card--sheet">
+        <section className="section copy-card-section" id="text-to-handwriting-converter">
+          <div className="copy-stack-block">
+            <h2>What this text to handwriting converter does</h2>
+            <p className="prose-muted">
+              This text to handwriting converter turns typed English or Hindi into a complete handwriting-style page. It keeps your wording exactly as written and changes the presentation, so you can preview, print, share, or reuse the result.
+            </p>
+          </div>
+
+          <div className="how-grid">
+            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
+              <h3>1. Paste your English or Hindi text</h3>
               <p className="prose-muted">
-                You do not have to guess how the page will look. Paste your text, choose a style and paper, and preview the handwriting-style page in your browser. English and Hindi both preview in the same editor. You can start without creating an account.
+                Open the editor above and paste or type English or Hindi. Paragraph breaks and punctuation stay in the order you entered them.
               </p>
+            </article>
+            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
+              <h3>2. Choose a style, paper, and margins</h3>
+              <p className="prose-muted">
+                Choose a licensed handwriting style, lined, blank, or grid paper, then adjust margins, line spacing, font size, and ink colour as needed.
+              </p>
+            </article>
+            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
+              <h3>3. Preview and export</h3>
+              <p className="prose-muted">
+                Check the live page preview, then export a watermark-free PDF for printing or a PNG for documents, slides, and messages.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section className="section copy-card-section" id="three-line-note-example">
+          <div className="copy-stack-block">
+            <h2>Real three-line note, before and after conversion</h2>
+            <p className="prose-muted">
+              This example uses the same three lines on both sides. The words do not change; the handwriting-style font, paper, margins, and line spacing do.
+            </p>
+          </div>
+          <BeforeAfterExample />
+        </section>
+
+        <section className="section copy-card-section" id="text-to-handwriting-limits">
+          <div className="copy-stack-block">
+            <h2>What this converter does not do</h2>
+            <p className="prose-muted">
+              It does not write or rewrite your content, generate AI text, clone a real person’s handwriting, or scan a handwriting sample. It is a typesetting tool: your exact text is placed on a page using licensed handwriting-style fonts and layout controls.
+            </p>
+          </div>
+        </section>
+
+        <section className="section copy-card-section" id="text-to-handwriting-faq">
+          <div className="copy-stack-block">
+            <h2>Text to handwriting converter FAQ</h2>
+            <p className="prose-muted">
+              Everything you need to know before using the homepage editor.
+            </p>
+          </div>
+          <div className="home-faq-list">
+            <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item">
+              <h3 className="q">Do I need an account?</h3>
+              <p className="muted">No. You can use the editor and export without signing up. An account is useful only when you want your monthly allowance to stay linked to you across days.</p>
             </div>
-            <div className="copy-card copy-card--sheet">
-              <p className="prose-muted">
-                The preview shows your chosen handwriting style, paper, margins, line spacing, and ink colour before you download. When the page looks right, export a watermark-free PDF or PNG, even as a guest.
-              </p>
+            <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item">
+              <h3 className="q">Which output formats can I download?</h3>
+              <p className="muted">You can export PDF and PNG. PDF is suited to fixed-size printing and sharing; PNG is suited to inserting into documents, slides, or messages.</p>
+            </div>
+            <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item">
+              <h3 className="q">Does a PDF export work?</h3>
+              <p className="muted">Yes. The PDF reproduces the A4 page you preview, including the selected paper, margins, line spacing, font, and ink colour.</p>
+            </div>
+            <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item">
+              <h3 className="q">Are the downloads watermarked?</h3>
+              <p className="muted">No. PDF and PNG downloads are watermark-free for guests and signed-in Free users as well as Pro users.</p>
             </div>
           </div>
         </section>
