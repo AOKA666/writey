@@ -230,6 +230,7 @@ export type NavLink = { label: string; href: string };
 
 export const PRIMARY_NAV: NavLink[] = [
   { label: "Converter", href: "/#editor" },
+  { label: "text to handwritten", href: "/text-to-handwritten" },
   { label: "Browse all styles", href: "/handwriting-styles" },
   { label: "Hindi", href: "/hindi" },
   { label: "Pricing", href: "/pricing" },
