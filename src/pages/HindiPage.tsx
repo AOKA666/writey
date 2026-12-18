@@ -29,7 +29,7 @@ export function HindiPage() {
           <div className="copy-stack-block">
             <h2>Hindi text to handwriting editor</h2>
             <p className="prose-muted">
-              The shortest path from hindi handwriting to a finished page runs through the on-site Writey editor, in
+              The shortest path from hindi handwriting to a finished page runs through the on-site Niblume editor, in
               four steps: paste your Hindi (Devanagari) text into the editor, choose a Devanagari handwriting style,
               check the live preview of the full page, and export it as a PDF or PNG. Nothing is installed, no account
               is needed to start, and the text you paste is rendered exactly as written — the editor arranges the page,
