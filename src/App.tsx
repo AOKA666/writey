@@ -33,6 +33,8 @@ export function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/custom-handwriting-generator" element={<CustomHandwritingGeneratorPage />} />
+        <Route path="/text-to-handwritten" element={<HomePage />} />
+        <Route path="/free-handwriting-generator" element={<HomePage />} />
         <Route path="/hindi" element={<HindiPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/faq" element={<FaqPage />} />
