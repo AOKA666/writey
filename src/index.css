@@ -723,6 +723,10 @@ a {
   .free-generator-answer { margin-top: var(--section-y-desktop); }
 }
 
+#converter-accepts-export .copy-stack-block {
+  margin-bottom: 0;
+}
+
 /* Home is a tool-first page: keep the value proposition compact so the
    complete workbench, rather than marketing copy, owns the first viewport. */
 .home-hero {
