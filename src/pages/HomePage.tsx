@@ -220,6 +220,22 @@ export function HomePage() {
           </p>
         </div>
         <Editor />
+        <section className="section copy-card-section" id="converter-accepts-export">
+          <div className="copy-stack-block">
+            <h2>What the converter accepts</h2>
+            <p className="prose-muted">
+              Paste English or Hindi text into the editor above. Choose a handwriting style and paper, then use the live preview to review the page before exporting it.
+            </p>
+            <h3>What you get: preview, PDF, PNG</h3>
+            <p className="prose-muted">
+              The converter gives you a live page preview and lets you export the finished handwriting-style page as a PDF or PNG.
+            </p>
+            <h3>Which files it is for</h3>
+            <p className="prose-muted">
+              Use the converter for text you want to turn into a handwriting-style page for printing, sharing, or including in documents and slides. PDF and PNG are the available export formats.
+            </p>
+          </div>
+        </section>
         {import.meta.env.VITE_ENABLE_QA === "1" ? <QaControls /> : null}
         <OutputComparison />
 
@@ -365,7 +381,7 @@ export function HomePage() {
             <div>
               <h2>Choose a handwriting style</h2>
               <p className="prose-muted">
-                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 23 licensed styles (the 11 Free styles plus 12 Pro styles), including natural journal, cursive, signature, and marker looks. Niblume does not clone your own handwriting. Browse the full catalogue of <Link to="/handwriting-styles">handwriting styles</Link> before you pick one. For how the font, ink colour, and paper settings work together, the custom handwriting generator walkthrough is on this page below. You can also use the <Link to="/text-to-handwritten">text to handwritten</Link> tool.
+                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 23 licensed styles (the 11 Free styles plus 12 Pro styles), including natural journal, cursive, signature, and marker looks. Niblume does not clone your own handwriting. Browse the full catalogue of <Link to="/handwriting-styles">handwriting styles</Link> before you pick one. For how the font, ink colour, and paper settings work together, the custom handwriting generator walkthrough is on this page below. You can also use the <Link to="/free-handwriting-generator">free handwriting generator</Link> or the <Link to="/text-to-handwritten">text to handwritten</Link> tool.
               </p>
             </div>
             <div id="hindi-support">

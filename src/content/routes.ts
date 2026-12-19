@@ -93,6 +93,15 @@ export const SEO: Record<string, SeoMeta> = {
     robots: "index, follow",
     inSitemap: true,
   },
+  "/free-handwriting-generator": {
+    path: "/free-handwriting-generator",
+    title: "Free Handwriting Generator Online — Preview & Export | Niblume",
+    description:
+      "Free handwriting generator with no sign-up: preview English or Hindi text in a handwriting style, then export PDF or PNG within the stated Free limits.",
+    h1: "Free Handwriting Generator Online",
+    robots: "index, follow",
+    inSitemap: true,
+  },
   "/handwriting-styles": {
     path: "/handwriting-styles",
     title: "Convert Text to Handwriting in 23 Styles | Niblume",
