@@ -220,6 +220,22 @@ export function HomePage() {
           </p>
         </div>
         <Editor />
+        <section className="section copy-card-section" id="converter-accepts-export">
+          <div className="copy-stack-block">
+            <h2>What the converter accepts</h2>
+            <p className="prose-muted">
+              Paste English or Hindi text into the editor above. Choose a handwriting style and paper, then use the live preview to review the page before exporting it.
+            </p>
+            <h3>What you get: preview, PDF, PNG</h3>
+            <p className="prose-muted">
+              The converter gives you a live page preview and lets you export the finished handwriting-style page as a PDF or PNG.
+            </p>
+            <h3>Which files it is for</h3>
+            <p className="prose-muted">
+              Use the converter for text you want to turn into a handwriting-style page for printing, sharing, or including in documents and slides. PDF and PNG are the available export formats.
+            </p>
+          </div>
+        </section>
         {import.meta.env.VITE_ENABLE_QA === "1" ? <QaControls /> : null}
         <OutputComparison />
 
