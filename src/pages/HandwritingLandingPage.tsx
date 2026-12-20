@@ -4,17 +4,210 @@ import { Header } from "@/components/Header";
 import { Seo } from "@/components/Seo";
 import { configuredSiteUrl } from "@/content/site";
 import { buildWebPageJsonLd } from "../../shared/jsonld.ts";
-import { LANDING_PAGES, type LandingPageDefinition } from "../../shared/landing-pages.ts";
+import { LANDING_PAGES, type LandingPageDefinition, type LandingPageFaq } from "../../shared/landing-pages.ts";
 import { Editor } from "@/components/Editor";
 
 /** Widened once so the template reads plain sections/FAQ arrays instead of const tuples. */
 const LANDING_PAGE_LIST: readonly LandingPageDefinition[] = LANDING_PAGES;
 
 /**
+ * /handwriting-converter body. The embedded editor is the site converter:
+ * paste → choose a style and paper → preview → export watermark-free PDF/PNG.
+ * The eight sections below the tool are unique to this page.
+ */
+function ConverterCompareMock() {
+  const sampleLines = (
+    <>
+      Notes for Monday
+      <br />
+      <br />
+      - Return the library books
+      <br />
+      - Revise chapter 4 on light and shade
+      <br />
+      - Ask about the two unclear questions
+    </>
+  );
+  return (
+    <div
+      className="compare-pair"
+      role="img"
+      aria-label="Side-by-side typographic mock: the same note with only a handwriting font applied, and the same note converted into a full page with lined paper, a margin, and even line spacing."
+    >
+      <span className="sr-only">
+        Side-by-side typographic mock: the same note with only a handwriting font applied, and the same note converted into a full page with lined paper, a margin, and even line spacing.
+      </span>
+      <div className="compare-row">
+        <figure className="compare-card">
+          <figcaption className="compare-label">Handwriting font only — letter shapes change</figcaption>
+          <article className="compare-sheet is-print">
+            <div className="compare-hand-latin">{sampleLines}</div>
+          </article>
+        </figure>
+        <figure className="compare-card">
+          <figcaption className="compare-label">Converter output — the whole page is set</figcaption>
+          <article className="compare-sheet is-lined">
+            <div className="compare-hand-latin">{sampleLines}</div>
+            <div className="compare-sheet-footer">Niblume · A4 lined · PDF/PNG</div>
+          </article>
+        </figure>
+      </div>
+      <p className="compare-caption compare-caption--after">
+        The words are identical in both panels. The font alone changes letter shapes; the converter also arranges the paper, margins, line spacing, and page breaks — which is what turns the text into a usable page.
+      </p>
+    </div>
+  );
+}
+
+function ConverterPageContent({ faq }: { faq: readonly LandingPageFaq[] }) {
+  return (
+    <>
+      <Editor />
+      <div className="free-generator-answer">
+        <section className="section copy-card-section" id="converter-whole-page">
+          <div className="copy-stack-block">
+            <h2>The converter changes the whole page: style, paper, line spacing, ink colour</h2>
+            <p className="prose-muted">
+              A handwriting converter earns its name by returning a complete page, and that is what this text to handwriting converter does. Instead of recolouring a few lines, it re-sets everything you paste onto a full A4 sheet: one of the licensed handwriting styles, lined, blank, or grid paper, adjustable margins, line spacing, and font size, and blue, black, or navy ink. Each control applies to the whole page at once, and the preview re-renders immediately, so the combined effect of style, paper, spacing, and ink is visible before you export anything. The wording never changes: paste your text, convert it, and the words, punctuation, and paragraph breaks stay exactly as written.
+            </p>
+            <p className="prose-muted">
+              You can use this handwriting converter online in any browser — nothing to install, nothing to upload, and no handwriting sample required. If you want to compare faces first, browse the full catalogue of <Link to="/handwriting-styles">handwriting styles</Link>: 11 Free styles and 12 Pro styles, including Devanagari faces for Hindi.
+            </p>
+          </div>
+        </section>
+
+        <section className="section copy-card-section" id="converter-vs-font">
+          <div className="copy-stack-block">
+            <h2>Converter vs handwriting font: an on-page comparison</h2>
+            <p className="prose-muted">
+              A handwriting font on its own changes only the shapes of the letters in the lines you apply it to. The paper, margins, line spacing, ink colour, and what happens when text runs past one page are still left to you. A handwriting converter treats those as part of the same job. The mock below shows the difference on the same note: on the left, only the letter shapes have changed; on the right, the text has been converted into a complete page.
+            </p>
+          </div>
+          <ConverterCompareMock />
+        </section>
+
+        <section className="section copy-card-section" id="converter-three-steps">
+          <div className="copy-stack-block">
+            <h2>Three steps: paste, choose a style, export</h2>
+            <p className="prose-muted">
+              To convert text to handwriting online, work through three steps in the editor at the top of this page:
+            </p>
+          </div>
+          <div className="how-grid">
+            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
+              <h3>1. Paste your text</h3>
+              <p className="muted">Paste or type your English or Hindi paragraph in the editor above. Keep the wording, punctuation, and paragraph breaks you want on the finished page — the converter never rewrites them.</p>
+            </article>
+            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
+              <h3>2. Choose a style and paper</h3>
+              <p className="muted">Pick a handwriting style and lined, blank, or grid paper, then set the ink colour. Adjust margins, line spacing, and font size until the preview looks right.</p>
+            </article>
+            <article className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
+              <h3>3. Export PDF or PNG</h3>
+              <p className="muted">Download a watermark-free PDF or PNG. The first useful export works without an account, within the Free limits shown in the editor.</p>
+            </article>
+          </div>
+        </section>
+
+        <section className="section copy-card-section" id="converter-languages">
+          <div className="copy-stack-block">
+            <h2>Full-paragraph English and Hindi support</h2>
+            <p className="prose-muted">
+              The converter accepts whole paragraphs, not single lines. Paste multi-sentence text and it keeps every sentence, list line, and paragraph break, then flows the content across as many A4 pages as needed. The language toggle switches between English (Latin) and Hindi (Devanagari); Devanagari is rendered with its own licensed handwriting fonts, and both scripts can be mixed on one page while keeping the order you pasted.
+            </p>
+            <p className="prose-muted">
+              For a focused walkthrough of Hindi input, preview, and export, see the <Link to="/hindi">Hindi support page</Link>.
+            </p>
+          </div>
+        </section>
+
+        <section className="section copy-card-section" id="converter-preview-export">
+          <div className="copy-stack-block">
+            <h2>Preview before export: what you see is what you export</h2>
+            <p className="prose-muted">
+              The preview uses the same layout as the downloaded file, so the page you check is the page you get. Use it to catch a wrong line break, a cramped margin, or an awkward page break before touching your monthly export allowance — previews do not count as exports; only real downloads do.
+            </p>
+            <p className="prose-muted">
+              When the preview looks right, export a watermark-free PDF for printing or sharing at A4 size, or a PNG for slides, documents, and messages. Both formats are watermark-free on Free and Pro, including for guests.
+            </p>
+          </div>
+        </section>
+
+        <section className="section copy-card-section" id="converter-uses">
+          <div className="copy-stack-block">
+            <h2>Suitable and unsuitable uses</h2>
+          </div>
+          <div className="uses-grid">
+            <div className="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
+              <h2>Suitable</h2>
+              <p className="prose-muted">This converter is designed for:</p>
+              <ul className="list-plain">
+                <li>Personal notes and organisation</li>
+                <li>Revision materials for your own learning</li>
+                <li>Letters and journal pages</li>
+                <li>Accessibility needs, when writing at length is difficult</li>
+                <li>Teacher or classroom examples, where that is allowed</li>
+              </ul>
+            </div>
+            <div className="copy-card copy-card--paper copy-card--inset copy-card--pad-8">
+              <h2>Not suitable</h2>
+              <ul className="list-plain">
+                <li>Submitting generated pages as handwritten school work when that would break your institution’s rules</li>
+                <li>Evading teachers, OCR, or detection tools — no feature is built or sold for that</li>
+                <li>Cloning a real person’s handwriting or copying a signature</li>
+                <li>Converting photos or scans — the converter accepts typed or pasted text only</li>
+              </ul>
+            </div>
+          </div>
+          <p className="prose-muted">
+            Read <Link to="/acceptable-use">Acceptable Use</Link> before you export.
+          </p>
+        </section>
+
+        <section className="section copy-card-section" id="converter-faq">
+          <div className="copy-stack-block">
+            <h2>FAQ: only questions unique to this converter</h2>
+            <p className="prose-muted">
+              These answers cover only what is specific to this page: what the converter accepts, whether the downloaded file stays editable, and how to check the page before exporting. For accounts, quotas, languages, payments, and refunds, the <Link to="/faq">full FAQ</Link> has the complete set.
+            </p>
+          </div>
+          <div className="home-faq-list">
+            {faq.map((item) => (
+              <div
+                className="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item"
+                key={item.question}
+              >
+                <h3 className="q">{item.question}</h3>
+                <p className="muted">{item.answer}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        <section className="section copy-card-section" id="converter-open">
+          <div className="copy-card copy-card--sheet copy-card--inset cta-inset">
+            <h2>Open the converter now</h2>
+            <p className="prose-muted">
+              The editor sits at the top of this page. Paste your text, choose a handwriting style and paper, check the preview, and export a watermark-free PDF or PNG — you can start without an account.
+            </p>
+            <div className="btn-row">
+              <a className="btn btn-primary" href="#editor">
+                Open the converter
+              </a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </>
+  );
+}
+
+/**
  * Reusable search landing page template. Titles, descriptions, H1s, intros,
- * sections, FAQs, and the homepage tool CTA all come from the shared nine-page
- * definition in shared/landing-pages.ts, so one implementation renders nine
- * unique, indexable pages that each link back to the homepage editor (/#editor).
+ * sections, FAQs, and the tool CTA all come from the shared nine-page
+ * definition in shared/landing-pages.ts. The handwriting-converter and
+ * free-handwriting-generator slugs embed the editor on the page; the other
+ * seven pages link back to the homepage editor (/#editor).
  */
 export function HandwritingLandingPage({ slug }: { slug: string }) {
   const page = LANDING_PAGE_LIST.find((candidate) => candidate.slug === slug);
@@ -39,15 +232,25 @@ export function HandwritingLandingPage({ slug }: { slug: string }) {
       <main id="main" className="page-wrap">
         <div className="hero-block">
           <h1 className="display-md">{page.h1}</h1>
-          <p className="lede hero-note">{page.intro}</p>
-          <div className="btn-row" style={{ marginTop: "1rem" }}>
-            <Link className="btn btn-primary" to={page.cta.href}>
-              {page.cta.label}
-            </Link>
-          </div>
+          {page.slug === "handwriting-converter" ? (
+            <p className="landing-editor-hint">
+              The converter is directly below: paste your text, choose a style and paper, preview, then export a watermark-free PDF or PNG.
+            </p>
+          ) : (
+            <>
+              <p className="lede hero-note">{page.intro}</p>
+              <div className="btn-row" style={{ marginTop: "1rem" }}>
+                <Link className="btn btn-primary" to={page.cta.href}>
+                  {page.cta.label}
+                </Link>
+              </div>
+            </>
+          )}
         </div>
 
-        {page.slug === "free-handwriting-generator" ? (
+        {page.slug === "handwriting-converter" ? (
+          <ConverterPageContent faq={page.faq} />
+        ) : page.slug === "free-handwriting-generator" ? (
           <>
             <p className="landing-editor-hint">Paste your text, choose a style and paper, then preview and export.</p>
             <Editor />
