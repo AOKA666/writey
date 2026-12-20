@@ -27,7 +27,7 @@ export function CustomHandwritingGeneratorPage() {
         <div className="hero-block">
           <h1 className="display-md">Custom Handwriting Generator</h1>
           <p className="lede">
-            A custom handwriting generator lets you decide how the page looks before you export it: pick the handwriting font, set the ink colour, choose lined, blank or grid paper, then download the finished A4 page as a PDF or PNG. The Niblume editor does all of it in your browser, no sign-up needed.
+            A custom handwriting generator lets you decide how the page looks before you export it: pick the handwriting font, set the ink colour, choose lined, blank or grid paper, then download the finished A4 page as a PDF or PNG. The Niblume editor does all of it in your browser, no sign-up needed. If you would rather follow the straight paste-convert-export flow, the <Link to="/handwriting-converter">handwriting converter</Link> page is the dedicated guide.
           </p>
           <div className="btn-row" style={{ marginTop: "1rem" }}>
             <Link className="btn btn-primary" to="/#editor">Open the custom handwriting editor</Link>

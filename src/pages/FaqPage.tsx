@@ -55,7 +55,9 @@ export function FaqPage() {
             <p>
               Learn more about the <Link to="/">text to handwriting converter</Link> before you start, or see how
               the{" "}
-              <Link to="/">text to handwriting</Link> editor turns typed words into a finished page.
+              <Link to="/">text to handwriting</Link> editor turns typed words into a finished page. The{" "}
+              <Link to="/handwriting-converter">handwriting converter</Link> page walks through the same flow as a
+              dedicated guide.
             </p>
             <Link className="btn btn-primary" to="/#editor">Open the converter</Link>
             <Link className="btn btn-secondary" to="/acceptable-use">Read acceptable use</Link>

@@ -114,6 +114,10 @@ export const HOME_SECTIONS: HomeSection[] = [
       "Yes — the same thing. Handwriting generator is just another name for this kind of tool, and it points to the same result as text to handwriting converter: typed input becomes a full page of handwriting-style output. Different name, same process — paste text, choose a handwriting style and paper, preview in the browser, and export a watermark-free PDF or PNG without signing up.",
       "What needs separating are other tools that share the name: some handwriting generators output only a one-line or single-word image and cannot give you a page with paper and pagination; others require registration, add watermarks, or limit export formats. The editor on this site is the full-page version: A4 paper, adjustable margins and line spacing, English and Hindi (Devanagari) input, with preview and export completed in the browser — no account needed first.",
     ],
+    secondaryCta: {
+      label: "Read the handwriting converter walkthrough",
+      href: "/handwriting-converter",
+    },
   },
   {
     id: "handwriting-generator-typed-text",
