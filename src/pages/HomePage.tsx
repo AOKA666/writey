@@ -234,6 +234,10 @@ export function HomePage() {
             <p className="prose-muted">
               Use the converter for text you want to turn into a handwriting-style page for printing, sharing, or including in documents and slides. PDF and PNG are the available export formats.
             </p>
+            <p className="prose-muted">
+              Already have the text saved as a PDF? The <Link to="/pdf-to-handwriting">pdf to handwriting</Link> guide
+              explains how to copy that text into the editor above and export the result as a handwriting-style page.
+            </p>
           </div>
         </section>
         {import.meta.env.VITE_ENABLE_QA === "1" ? <QaControls /> : null}
