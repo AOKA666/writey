@@ -66,6 +66,7 @@ export const SPA_PATHS = new Set([
   ...INDEXABLE_PATHS,
   // Registered SPA route kept out of the sitemap list above (sitemap output unchanged).
   "/custom-handwriting-generator",
+  "/word-to-handwriting",
   "/login",
   "/register",
   // The nine handwriting keyword landing pages, from the shared source of truth.

@@ -47,6 +47,12 @@ export function HandwritingLandingPage({ slug }: { slug: string }) {
           </div>
         </div>
 
+        {page.slug === "handwriting-converter" ? (
+          <p className="landing-editor-hint">
+            Paste English or Hindi text into the homepage editor, choose a handwriting style, paper, and ink, then preview and export PDF or PNG.
+          </p>
+        ) : null}
+
         {page.slug === "free-handwriting-generator" ? (
           <>
             <p className="landing-editor-hint">Paste your text, choose a style and paper, then preview and export.</p>
@@ -158,6 +164,20 @@ export function HandwritingLandingPage({ slug }: { slug: string }) {
                 </div>
               </section>
             ))}
+
+            {page.slug === "handwriting-converter" || page.slug === "text-to-handwritten" ? (
+              <section className="section copy-card-section">
+                <div className="copy-stack-block">
+                  <h2>Starting from a PDF file?</h2>
+                  <p className="prose-muted">
+                    This guide starts from text you paste yourself. If your words are already saved as a PDF, the{" "}
+                    <Link to="/pdf-to-handwriting">pdf to handwriting</Link> guide covers the same workflow from
+                    that starting point: copy the text out of the PDF, paste it into the editor, choose a handwriting
+                    style, paper, and ink, then preview and export PDF or PNG.
+                  </p>
+                </div>
+              </section>
+            ) : null}
 
             <section className="section copy-card-section">
               <h2>Frequently asked questions</h2>

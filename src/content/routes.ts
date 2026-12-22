@@ -14,6 +14,7 @@ export const INDEXABLE_PATHS = [
   "/fake-handwriting-generator",
   "/handwriting-styles",
   "/pdf-to-handwriting",
+  "/word-to-handwriting",
   "/custom-handwriting-generator",
   "/hindi",
   "/pricing",
@@ -144,6 +145,15 @@ export const SEO: Record<string, SeoMeta> = {
     description:
       "Answers about Niblume’s text to handwriting converter: accounts, English and Hindi, PDF and PNG export, plan limits, and acceptable use.",
     h1: "Frequently asked questions",
+    robots: "index, follow",
+    inSitemap: true,
+  },
+  "/word-to-handwriting": {
+    path: "/word-to-handwriting",
+    title: "Word to Handwriting — Paste Document Text and Export PDF | Niblume",
+    description:
+      "Turn Word document text into a handwriting-style page: copy the text, paste it into the editor, choose a handwriting style and paper, preview it, then export PDF or PNG.",
+    h1: "Word to Handwriting from Pasted Text",
     robots: "index, follow",
     inSitemap: true,
   },

@@ -304,20 +304,24 @@ export const LANDING_PAGES = [
     canonicalPath: "/handwriting-converter",
     intent: "convert-and-export-text",
     intentSummary: "Convert typed text into a reviewed handwriting-style document with explicit input and output formats.",
-    title: "Handwriting Converter for Typed Text | Writey",
+    title: "Handwriting Converter for Typed Text | Niblume",
     description:
       "Convert typed English or Hindi into handwriting-style pages. Review the conversion in your browser, adjust paper and ink, and save the result as PDF or PNG.",
     h1: "Handwriting Converter for English and Hindi Text",
     intro:
-      "Writey is a handwriting converter for typed text: paste English or Hindi into the homepage editor, choose a handwriting style, paper, and ink colour, review the page preview, then export PDF or PNG. The conversion runs on text you supply — no handwriting sample upload — and each section below explains one real step of that workflow.",
+      "Niblume is a handwriting converter for typed text: paste English or Hindi into the homepage editor, choose a handwriting style, paper, and ink colour, review the page preview, then export PDF or PNG. The conversion runs on text you supply — no handwriting sample upload — and each section below explains one real step of that workflow.",
     sections: [
       {
         heading: "Handwriting converter editor",
-        body: "Direct answer: the Writey handwriting converter is the homepage editor. Paste your text into the editor, choose a handwriting style, a paper type, and an ink colour, check the full-page preview, then export PDF or PNG. Every step runs in your browser — nothing to install and no handwriting sample to upload.",
+        body: "Direct answer: the Niblume handwriting converter is the homepage editor. Paste your text into the editor, choose a handwriting style, a paper type, and an ink colour, check the full-page preview, then export PDF or PNG. Every step runs in your browser — nothing to install and no handwriting sample to upload.",
       },
       {
         heading: "What it converts: typed English or Hindi text",
         body: "The input is typed or pasted text in English (Latin) or Hindi (Devanagari). The converter keeps every word, punctuation mark, and paragraph break exactly as written and re-renders it with a licensed handwriting-style font on a configurable page. It does not rewrite, translate, or summarize your content — the conversion changes the presentation, never the wording.",
+      },
+      {
+        heading: "Four steps: paste, choose, preview, export",
+        body: "Four steps take the page from pasted text to a finished file: (1) paste or type your English or Hindi text in the editor; (2) choose a handwriting style, paper, and ink; (3) review the live preview and fine-tune margins and line spacing; (4) choose Download PDF for a document workflow or Download PNG for an image. The file is generated in your browser, and previewing does not count as exporting.",
       },
       {
         heading: "Real example: assignment paragraph, before and after",
@@ -329,15 +333,11 @@ export const LANDING_PAGES = [
       },
       {
         heading: "Honest limits: photos and scanned handwriting are not input",
-        body: "The converter accepts typed text only. Photographs of handwritten pages, scans, and image files are not valid input, and there is no OCR that reads them. Writey also does not clone a person’s handwriting or turn a sample into a font. What you get is typographic: licensed handwriting-style fonts applied to the text you provide, described exactly as that.",
+        body: "The converter accepts typed text only. Photographs of handwritten pages, scans, and image files are not valid input, and there is no OCR that reads them. Niblume also does not clone a person’s handwriting or turn a sample into a font. What you get is typographic: licensed handwriting-style fonts applied to the text you provide, described exactly as that.",
       },
       {
         heading: "Converter FAQ",
         body: "The answers below cover what the converter accepts, whether the downloaded output stays editable, and how preview and export work. They describe the tool as it exists today, without feature claims the editor does not support.",
-      },
-      {
-        heading: "Download PDF or PNG",
-        body: "Four steps take the page from pasted text to a finished file: (1) paste or type your English or Hindi text in the editor; (2) choose a handwriting style, paper, and ink; (3) review the live preview and fine-tune margins and line spacing; (4) choose Download PDF for a document workflow or Download PNG for an image. The file is generated in your browser, and previewing does not count as exporting.",
       },
     ],
     cta: {
@@ -353,7 +353,7 @@ export const LANDING_PAGES = [
       },
       {
         question: "Is the converted output an editable document?",
-        answer: "Your source text stays editable inside the Writey editor. The downloaded file is PDF or PNG — a finished page, not a word-processing document or a font file.",
+        answer: "Your source text stays editable inside the Niblume editor. The downloaded file is PDF or PNG — a finished page, not a word-processing document or a font file.",
       },
       {
         question: "Can I check the page before downloading?",
