@@ -47,6 +47,12 @@ export function HandwritingLandingPage({ slug }: { slug: string }) {
           </div>
         </div>
 
+        {page.slug === "handwriting-converter" ? (
+          <p className="landing-editor-hint">
+            Paste English or Hindi text into the homepage editor, choose a handwriting style, paper, and ink, then preview and export PDF or PNG.
+          </p>
+        ) : null}
+
         {page.slug === "free-handwriting-generator" ? (
           <>
             <p className="landing-editor-hint">Paste your text, choose a style and paper, then preview and export.</p>
