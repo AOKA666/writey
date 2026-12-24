@@ -2,6 +2,12 @@
  * Frozen-copy HTML bodies for prerender. Do not rewrite marketing or legal text.
  */
 import { readFileSync } from "node:fs";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { GuideContent } from "../src/components/GuideContent.tsx";
+import { HomeHero, HomeSteps, HomeQuestions } from "../src/components/HomeCopy.tsx";
+import { OutputComparison } from "../src/components/OutputComparison.tsx";
+import { HOME_FAQ } from "../src/content/faq.ts";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { marked } from "marked";
@@ -31,16 +37,6 @@ function faqBlock(items) {
     .join("\n            ");
 }
 
-function homeFaqBlock(items) {
-  return items
-    .map(
-      (item) => `<div class="copy-card copy-card--sheet copy-card--inset copy-card--pad-6 faq-item">
-              <h3 class="q">${esc(item.question)}</h3>
-              <p class="muted">${esc(item.answer)}</p>
-            </div>`,
-    )
-    .join("\n            ");
-}
 
 
 function faqCardBlock(items, preWrap = false) {
@@ -91,33 +87,6 @@ const HINDI_FAQ = [
   },
 ];
 
-const HOME_FAQ = [
-  {
-    question: "Do I need an account to convert text to handwriting?",
-    answer:
-      "No. You can paste text, preview a page, and download a watermark-free PDF or PNG without signing in. Log in only to keep quota across days or subscribe to Pro. Saved export history is not currently provided.",
-  },
-  {
-    question: "Does Niblume use generative AI?",
-    answer:
-      "No. Niblume is a browser-based typography tool. It uses licensed handwriting-style fonts and page-layout controls to render the text you enter. It does not call a generative AI model, write content for you, or clone a person’s handwriting.",
-  },
-  {
-    question: "Can I convert Hindi text as well as English?",
-    answer:
-      "Yes. The editor supports English and Hindi (Devanagari) for preview and PDF or PNG export.",
-  },
-  {
-    question: "What file formats can I download?",
-    answer:
-      "You can download watermark-free PDF or PNG on Free and Pro, including as a guest. Pro adds higher export quality.",
-  },
-  {
-    question: "Is it okay to submit these pages as handwritten school work?",
-    answer:
-      "No, not if that would break your school or college rules. Niblume is for personal notes, revision, letters, journals, accessibility needs, and teacher or classroom examples. See Acceptable Use.",
-  },
-];
 
 
 function siteFooter() {
@@ -205,254 +174,22 @@ function renderLegal(id, h1) {
       </main>`;
 }
 
-/** Context links to all nine shared landing pages; used by home, faq, and hindi bodies. */
-function landingLinksBlock(indent) {
-  const pad = indent || "";
-  const items = LANDING_PAGES.map(
-    (page) =>
-      `${pad}  <li><a href="${page.canonicalPath}">${esc(page.keyword)}</a> — ${esc(page.intentSummary)}</li>`,
-  ).join("\n");
-  return `${pad}<section class="section copy-card-section">
-${pad}  <h2>Other names for this converter</h2>
-${pad}  <p class="prose-muted">
-${pad}    This converter is also described under several common search names. Each guide below explains one of those names and links back to the homepage editor.
-${pad}  </p>
-${pad}  <ul class="list-plain">
-${items}
-${pad}  </ul>
-${pad}</section>`;
-}
-
-/** Frozen-copy body for the nine shared handwriting search landing pages. */
-function landingBody(page) {
-  const sections = page.sections
-    .map(
-      (section) => `<section class="section copy-card-section">
-          <div class="copy-stack-block">
-            <h2>${esc(section.heading)}</h2>
-            <p class="prose-muted">${esc(section.body)}</p>
-          </div>
-        </section>`,
-    )
-    .join("\n        ");
-  return `<main id="main" class="page-wrap">
-        <div class="hero-block">
-          <h1 class="display-md">${esc(page.h1)}</h1>
-          <p class="lede">
-            ${esc(page.intro)}
-          </p>
-          <div class="btn-row" style="margin-top: 1rem">
-            <a class="btn btn-primary" href="/#editor">${esc(page.cta.label)}</a>
-          </div>
-        </div>
-        ${sections}
-        <section class="section copy-card-section">
-          <h2>Frequently asked questions</h2>
-          <div class="home-faq-list">
-            ${faqCardBlock(page.faq)}
-          </div>
-          <div class="btn-row">
-            <a class="btn btn-primary" href="/#editor">${esc(page.cta.label)}</a>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <div class="copy-card copy-card--sheet copy-card--inset cta-inset">
-            <h2>${esc(page.cta.heading)}</h2>
-            <p class="prose-muted">${esc(page.cta.body)}</p>
-            <div class="btn-row">
-              <a class="btn btn-primary" href="/#editor">${esc(page.cta.label)}</a>
-            </div>
-          </div>
-        </section>
-      </main>`;
+function landingLinksBlock() {
+  const items = LANDING_PAGES.map((page) =>
+    `<li><a href="${page.canonicalPath}">${esc(page.keyword)}</a></li>`,
+  ).join("");
+  return `<section class="section copy-card-section"><h2>Handwriting guides</h2><ul class="list-plain">${items}</ul></section>`;
 }
 
 function homeBody(paymentsOpen = false) {
   return `<main id="main" class="page-wrap">
-        <div class="hero-block">
-          <p class="hero-eyebrow">Bilingual English &amp; Hindi</p>
-          <h1 class="display-md">Text to Handwriting Converter</h1>
-          <p class="lede">
-            This converter turns typed or pasted text into handwriting-style pages. Choose a style and paper, preview the page, and export a PDF or PNG. English and Hindi are both supported.
-          </p>
-        </div>
-        <section class="section output-comparison" id="output-comparison">
-          <h2>The preview is what you export</h2>
-          <p class="compare-caption">These panels use the same typographic layout. The exported PDF or PNG follows the preview you see. This is a handwriting-style page, not a photograph of someone’s handwriting.</p>
-          <div class="compare-pair" role="img" aria-label="Side-by-side typographic mock: the on-screen preview and the exported PDF page use the same handwriting-style layout.">
-            <span class="sr-only">Side-by-side typographic mock: the on-screen preview and the exported PDF page use the same handwriting-style layout.</span>
-            <p class="compare-eyebrow">Comparison 01: Preview Fidelity</p>
-            <div class="compare-row">
-              <figure class="compare-card">
-                <figcaption class="compare-label">On-screen preview</figcaption>
-                <article class="compare-sheet is-lined">
-                  <div class="compare-hand-latin">Personal notes — 13 November<br><br>- Pack a letter to Asha<br>- Revision points on light and shade<br>- A short journal after the evening walk</div>
-                  <div class="compare-sheet-footer">Niblume Preview Mode</div>
-                </article>
-              </figure>
-              <figure class="compare-card">
-                <figcaption class="compare-label">Exported PDF page</figcaption>
-                <article class="compare-sheet is-lined">
-                  <div class="compare-hand-latin">Personal notes — 13 November<br><br>- Pack a letter to Asha<br>- Revision points on light and shade<br>- A short journal after the evening walk</div>
-                  <div class="compare-sheet-footer">Niblume Page 1 (Exported PDF)</div>
-                </article>
-              </figure>
-            </div>
-          </div>
-          <div class="compare-pair" role="img" aria-label="Side-by-side typographic mock: the same note in a print font and as a handwriting-style page.">
-            <span class="sr-only">Side-by-side typographic mock: the same note in a print font and as a handwriting-style page.</span>
-            <p class="compare-eyebrow">Comparison 02: Layout vs Generic Fonts</p>
-            <div class="compare-row">
-              <figure class="compare-card">
-                <figcaption class="compare-label">Print-font page</figcaption>
-                <article class="compare-sheet is-print">
-                  <div class="compare-print-latin">Personal notes — 13 November<br><br>- Pack a letter to Asha<br>- Revision points on light and shade<br>- A short journal after the evening walk</div>
-                </article>
-              </figure>
-              <figure class="compare-card">
-                <figcaption class="compare-label">Handwriting-style page</figcaption>
-                <article class="compare-sheet is-lined">
-                  <div class="compare-hand-latin">Personal notes — 13 November<br><br>- Pack a letter to Asha<br>- Revision points on light and shade<br>- A short journal after the evening walk</div>
-                </article>
-              </figure>
-            </div>
-            <p class="compare-caption compare-caption--after">The same text, set first in a print font and then as a handwriting-style page with paper, margins, and a handwriting font.</p>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <h2>Preview before you download</h2>
-          <div class="copy-cards">
-            <div class="copy-card copy-card--sheet">
-              <p class="prose-muted">
-                You do not have to guess how the page will look. Paste your text, choose a style and paper, and preview the handwriting-style page in your browser. English and Hindi both preview in the same editor. You can start without creating an account.
-              </p>
-            </div>
-            <div class="copy-card copy-card--sheet">
-              <p class="prose-muted">
-                The preview shows your chosen handwriting style, paper, margins, line spacing, and ink colour before you download. When the page looks right, export a watermark-free PDF or PNG, even as a guest.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <h2>Typed notes should not have to stay in a print font</h2>
-          <div class="copy-cards">
-            <div class="copy-card copy-card--paper">
-              <p class="prose-muted">
-                Typing is fast. Handwriting a full page is slow. A decorative font in a document is not the same as a page with lined, blank, or grid paper, margins, and a handwriting-style layout.
-              </p>
-            </div>
-            <div class="copy-card copy-card--paper">
-              <p class="prose-muted">
-                If you need a page for personal notes, revision, a letter, a journal, or a classroom example — in English or Hindi — you should be able to preview it and export PDF or PNG without setting up an account first.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <h2>How Niblume turns text into handwriting</h2>
-          <div class="copy-cards">
-            <div class="copy-card copy-card--sheet">
-              <p class="prose-muted">
-                Niblume is a browser-based typography tool. You type or paste text, choose a licensed handwriting-style font and paper, preview the page, and export PDF or PNG.
-              </p>
-            </div>
-            <div class="copy-card copy-card--sheet">
-              <p class="prose-muted">
-                The output is typographic, not AI-generated and not a scan of anyone’s real handwriting. Niblume does not write content for you or clone your handwriting, and you do not upload a handwriting sample. Niblume is not an official school, board, or government service.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <h2>How it works</h2>
-          <div class="how-grid">
-            <article class="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
-              <h3>1. Paste or type your text</h3>
-              <p class="muted">Add English or Hindi text in the editor. You can switch language without leaving the page.</p>
-            </article>
-            <article class="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
-              <h3>2. Choose a style and paper</h3>
-              <p class="muted">Pick a handwriting style and lined, blank, or grid paper. Adjust margins, line spacing, and ink colour if you need to.</p>
-            </article>
-            <article class="copy-card copy-card--sheet copy-card--inset copy-card--pad-6">
-              <h3>3. Preview and export</h3>
-              <p class="muted">Check the page in the preview, then download PDF or PNG from this online editor. The first useful export can be done without an account, within Free limits.</p>
-            </article>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <div class="copy-stack-grid">
-            <div>
-              <h2>Choose a handwriting style</h2>
-              <p class="prose-muted">
-                Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. Pro unlocks all 23 licensed styles (the 11 Free styles plus 12 Pro styles), including natural journal, cursive, signature, and marker looks. Niblume does not clone your own handwriting.
-              </p>
-            </div>
-            <div id="hindi-support">
-              <h2>English and Hindi</h2>
-              <p class="prose-muted">
-                The interface is in English. The editor can preview and export both English and Hindi (Devanagari). Hindi is a first-class input and rendering capability, not a leftover print font. For a focused walkthrough, see the <a href="/hindi">Hindi support page</a>.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section class="section copy-card-section">
-          <div class="copy-stack-block">
-            <h2>Download PDF or PNG</h2>
-            <p class="prose-muted">
-              Both Free and Pro can export watermark-free PDF and PNG files from this online editor, including for guests. Pro adds higher export quality.
-            </p>
-          </div>
-          <div class="uses-grid">
-            <div class="copy-card copy-card--sheet copy-card--inset copy-card--pad-8">
-              <h2>Appropriate uses</h2>
-              <p class="prose-muted">Niblume is designed for:</p>
-              <ul class="list-plain">
-                <li>Personal notes and organisation</li>
-                <li>Revision materials for your own learning</li>
-                <li>Letters and journals</li>
-                <li>Accessibility needs, when writing at length is difficult and you still want a handwritten look</li>
-                <li>Teacher or classroom examples, where that is allowed</li>
-              </ul>
-              <p class="prose-muted">These are the uses we show on the site. Read Acceptable Use before you export.</p>
-            </div>
-            <div class="copy-card copy-card--paper copy-card--inset copy-card--pad-8">
-              <h2>What Niblume does not do</h2>
-              <ul class="list-plain">
-                <li>We do not build or sell features whose purpose is to evade teachers, OCR, or detection tools.</li>
-                <li>We do not offer a Lifetime plan.</li>
-                <li>We do not promise unlimited pages or unlimited previews. Every plan has caps.</li>
-                <li>Maths, tables, and languages beyond Hindi are not included. Niblume does not clone your handwriting.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
+        ${renderToStaticMarkup(createElement(HomeHero))}
+        ${renderToStaticMarkup(createElement(HomeSteps))}
+        ${renderToStaticMarkup(createElement(OutputComparison))}
         <section class="section home-pricing-section">
           ${pricingOverviewMarkup(true, paymentsOpen, false, false, "guest_free", paymentsOpen ? "waffo" : "none", "h2")}
         </section>
-        ${landingLinksBlock("        ")}
-        <section class="section copy-card-section">
-          <h2>Frequently asked questions</h2>
-          <div class="home-faq-list">
-            ${homeFaqBlock(HOME_FAQ)}
-          </div>
-          <p>
-            More answers are on the <a href="/faq">FAQ page</a>.
-          </p>
-        </section>
-        <section class="section copy-card-section">
-          <div class="copy-card copy-card--sheet copy-card--inset cta-inset">
-            <h2>Convert your text now</h2>
-            <p class="prose-muted">
-              Open the text to handwriting converter, paste your text, and preview a handwriting-style page. You can start without an account.
-            </p>
-            <div class="btn-row">
-              <a class="btn btn-primary" href="/#editor">Start converting</a>
-              <a class="btn btn-secondary" href="/pricing">See pricing</a>
-            </div>
-          </div>
-        </section>
+        ${renderToStaticMarkup(createElement(HomeQuestions))}
       </main>`;
 }
 
@@ -520,7 +257,6 @@ function hindiBody() {
             <a class="btn btn-secondary" href="/pricing">See pricing</a>
           </div>
         </section>
-        ${landingLinksBlock("        ")}
       </main>`;
 }
 
@@ -582,7 +318,7 @@ function wordToHandwritingBody() {
           <div class="copy-stack-block">
             <h2>Related guides</h2>
             <p class="prose-muted">
-              If your text starts inside a PDF, the <a href="/pdf-to-handwriting">pdf to handwriting</a> guide explains how to extract it first and paste it afterwards. The <a href="/text-to-handwritten">text to handwritten</a> guide covers making existing typed copy look handwritten in more detail. Both link back to the <a href="/#editor">homepage editor</a>, where the conversion itself happens.
+              Working from a PDF instead? <a href="/pdf-to-handwriting">Copy PDF text and fix broken lines</a>.
             </p>
           </div>
         </section>
@@ -720,7 +456,7 @@ function faqBody() {
           </p>
         </div>
         ${sections}
-        ${landingLinksBlock("        ")}
+        ${landingLinksBlock()}
         <section class="section copy-card-section">
           <div class="copy-card copy-card--sheet copy-card--inset cta-inset">
             <div class="btn-row">
@@ -787,7 +523,7 @@ export function pageBody(path, { paymentsOpen = false } = {}) {
       </main>`);
     default: {
       const landing = landingPageByPath(path);
-      return landing ? wrapPage(landingBody(landing)) : "";
+      return landing ? wrapPage(renderToStaticMarkup(createElement(GuideContent, { page: landing }))) : "";
     }
   }
 }

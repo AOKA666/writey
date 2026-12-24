@@ -12,7 +12,7 @@ import { NotFoundPage } from "@/pages/NotFoundPage";
 import { PricingPage } from "@/pages/PricingPage";
 import { RegisterPage } from "@/pages/RegisterPage";
 import { WordToHandwritingPage } from "@/pages/WordToHandwritingPage";
-import { LANDING_PAGES } from "../shared/landing-pages.ts";
+import { LANDING_PAGES, MERGED_HOME_PATHS } from "../shared/landing-pages.ts";
 
 function ScrollToHash() {
   const location = useLocation();
@@ -25,6 +25,11 @@ function ScrollToHash() {
     }
   }, [location.pathname, location.hash]);
   return null;
+}
+
+function MergedHomeRedirect() {
+  const { search, hash } = useLocation();
+  return <Navigate to={{ pathname: "/", search, hash }} replace />;
 }
 
 export function App() {
@@ -48,6 +53,9 @@ export function App() {
         <Route path="/signup" element={<Navigate to="/register" replace />} />
         <Route path="/sign-up" element={<Navigate to="/register" replace />} />
         <Route path="/create-account" element={<Navigate to="/register" replace />} />
+        {MERGED_HOME_PATHS.map((path) => (
+          <Route key={path} path={path} element={<MergedHomeRedirect />} />
+        ))}
         {LANDING_PAGES.map((page) => (
           <Route
             key={page.slug}

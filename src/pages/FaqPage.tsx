@@ -33,17 +33,11 @@ export function FaqPage() {
         ))}
         <section className="section copy-card-section">
           <div className="copy-stack-block">
-            <h2>Guides for each common search name</h2>
-            <p className="prose-muted">
-              These answers describe one converter that several searches name differently. Each guide below covers one
-              of those names and links back to the homepage tool.
-            </p>
+            <h2>Handwriting guides</h2>
             <ul className="list-plain">
               {LANDING_PAGES.map((page) => (
                 <li key={page.slug}>
                   <Link to={page.canonicalPath}>{page.keyword}</Link>
-                  {" — "}
-                  {page.intentSummary}
                 </li>
               ))}
             </ul>
@@ -52,11 +46,6 @@ export function FaqPage() {
         <section className="section copy-card-section">
           <div className="copy-card copy-card--sheet copy-card--inset cta-inset">
             <div className="btn-row">
-            <p>
-              Learn more about the <Link to="/">text to handwriting converter</Link> before you start, or see how
-              the{" "}
-              <Link to="/">text to handwriting</Link> editor turns typed words into a finished page.
-            </p>
             <Link className="btn btn-primary" to="/#editor">Open the converter</Link>
             <Link className="btn btn-secondary" to="/acceptable-use">Read acceptable use</Link>
           </div>

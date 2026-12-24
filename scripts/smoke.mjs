@@ -48,6 +48,10 @@ const redirects308 = {
 };
 
 const redirects301 = [
+  "/text-to-handwritten",
+  "/handwriting-typing",
+  "/text-to-handwriting-generator",
+  "/handwriting-converter",
   "/converter",
   "/text-to-handwriting",
   "/text-to-handwriting-converter",
@@ -295,7 +299,7 @@ async function check() {
 
   if (!BASE) {
     record(Object.keys(redirects308).length === 16, "308 alias count is 16");
-    record(redirects301.length === 11, "301 synonym + not-do + signup count");
+    record(redirects301.length === 15, "301 synonym + not-do + signup count");
     record(ok200.includes("/refund") && ok200.includes("/acceptable-use"), "indexable legal set includes /refund");
     recordQaGateChecks(record, { productionBuild: smokeMode() === "production" });
     console.log("No WRITEY_BASE set; skipped HTTP checks. Start wrangler dev and re-run.");

@@ -4,7 +4,6 @@ import { Header } from "@/components/Header";
 import { Seo } from "@/components/Seo";
 import { HINDI_FAQ } from "@/content/faq";
 import { hindiPageJsonLd } from "@/lib/schema";
-import { LANDING_PAGES } from "../../shared/landing-pages.ts";
 
 export function HindiPage() {
   return (
@@ -168,26 +167,6 @@ export function HindiPage() {
           </div>
         </section>
 
-        <section className="section copy-card-section">
-          <div className="copy-stack-block">
-            <h2>Other names for this converter</h2>
-            <p className="prose-muted">
-              The guides below each explain a common search term — such as handwriting generator, handwriting converter,
-              or text to handwriting generator. They all refer to the same browser-based editor: paste your text,
-              preview a handwriting-style page, and export PDF or PNG, with Hindi (Devanagari) selectable right inside
-              the editor. Each guide links back to the homepage tool.
-            </p>
-            <ul className="list-plain">
-              {LANDING_PAGES.map((page) => (
-                <li key={page.slug}>
-                  <Link to={page.canonicalPath}>{page.keyword}</Link>
-                  {" — "}
-                  {page.intentSummary}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
       </main>
       <Footer />
     </>

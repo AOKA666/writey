@@ -106,11 +106,7 @@ export function WordToHandwritingPage() {
           <div className="copy-stack-block">
             <h2>Related guides</h2>
             <p className="prose-muted">
-              If your text starts inside a PDF, the <Link to="/pdf-to-handwriting">pdf to handwriting</Link> guide
-              explains how to extract it first and paste it afterwards. The{" "}
-              <Link to="/text-to-handwritten">text to handwritten</Link> guide covers making existing typed copy
-              look handwritten in more detail. Both link back to the <Link to="/#editor">homepage editor</Link>,
-              where the conversion itself happens.
+              Working from a PDF instead? <Link to="/pdf-to-handwriting">Copy PDF text and fix broken lines</Link>.
             </p>
           </div>
         </section>

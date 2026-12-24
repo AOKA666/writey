@@ -27,48 +27,6 @@ const origin = confirmedProductionOrigin(process.env.VITE_SITE_URL || process.en
 const confirmed = Boolean(origin);
 const BRAND = "Niblume";
 
-// /pdf-to-handwriting has a dedicated paste-only guide body with the
-// homepage editor and related-guide links, rendered instead of the generic
-// landing page body so the prerendered HTML contains the full guide.
-const CUSTOM_GUIDE_BODIES = {
-  "/pdf-to-handwriting": `<main id="main" class="page-wrap">
-  <div class="hero-block">
-    <h1 class="display-md">PDF to Handwriting from Pasted Text</h1>
-    <p class="lede">Niblume does not accept PDF uploads. Extract the lecture or note text from your PDF, paste it into the editor, preview it as a handwriting-style page, and export PDF or PNG.</p>
-    <div class="btn-row"><a class="btn btn-primary" href="/#editor">Paste your text in the editor</a></div>
-  </div>
-  <section class="section copy-card-section"><div class="copy-stack-block">
-    <h2>Extract first, then paste — no upload</h2>
-    <p class="prose-muted">Niblume does not accept PDF files. There is no upload input on this page or in the editor: the engine only receives the text you paste.</p>
-  </div></section>
-  <section class="section copy-card-section"><div class="copy-stack-block">
-    <h2>Step 1: Extract the text from the PDF</h2>
-    <p class="prose-muted">Open the PDF in any reader, select the lecture or note text, and copy it. The goal is the wording only: images, tables, and scanned handwriting are not converted.</p>
-  </div></section>
-  <section class="section copy-card-section"><div class="copy-stack-block">
-    <h2>Step 2: Paste the whole page of text into the editor</h2>
-    <p class="prose-muted">Open the <a href="/#editor">homepage text to handwriting editor</a> and paste the copied text in one go. The editor accepts pasted English and Hindi text; there is no file input and no upload.</p>
-  </div></section>
-  <section class="section copy-card-section"><div class="copy-stack-block">
-    <h2>Step 3: Choose the handwriting style and paper</h2>
-    <p class="prose-muted">Pick a handwriting style and lined, blank, or grid paper, then adjust margins, line spacing, and ink colour until the preview looks right.</p>
-  </div></section>
-  <section class="section copy-card-section"><div class="copy-stack-block">
-    <h2>Step 4: Preview and export the handwriting page</h2>
-    <p class="prose-muted">Read the preview to catch missing words or awkward line breaks, then export the page as PDF or PNG within the Free or Pro plan limits.</p>
-  </div></section>
-  <section class="section copy-card-section"><div class="copy-stack-block">
-    <h2>Related guides</h2>
-    <p class="prose-muted">The <a href="/handwriting-converter">handwriting converter</a> guide explains the text-in, page-out conversion in detail, and the <a href="/text-to-handwritten">text to handwritten</a> guide covers making existing typed copy look handwritten. Both link back to the <a href="/#editor">homepage editor</a>, where the conversion itself happens.</p>
-  </div></section>
-  <p class="footer-meta">
-    Contact: <a href="mailto:support@text2handwriting.site">support@text2handwriting.site</a>
-    ·
-    Privacy: <a href="mailto:privacy@text2handwriting.site">privacy@text2handwriting.site</a>
-  </p>
-</main>`,
-};
-
 const pages = [
   {
     path: "/",
@@ -373,7 +331,7 @@ for (const page of pages) {
   const jsonLdTag = `<script type="application/ld+json" id="writey-jsonld">${jsonLd}</script>`;
   html = set(html, /<script type="application\/ld\+json" id="writey-jsonld">[\s\S]*?<\/script>/, jsonLdTag);
 
-  const body = CUSTOM_GUIDE_BODIES[page.path] ?? pageBody(page.path, { paymentsOpen: confirmed });
+  const body = pageBody(page.path, { paymentsOpen: confirmed });
   if (!html.includes('<div id="root"></div>') && !html.includes('<div id="root">')) {
     console.error("Could not find #root in template for", page.path);
     process.exit(1);

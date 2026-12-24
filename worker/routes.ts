@@ -1,4 +1,4 @@
-import { LANDING_PAGE_PATHS } from "../shared/landing-pages.ts";
+import { LANDING_PAGE_PATHS, MERGED_HOME_PATHS } from "../shared/landing-pages.ts";
 
 export const LEGAL_ALIASES_308: Record<string, string> = {
   "/privacy-policy": "/privacy",
@@ -28,7 +28,7 @@ export const PRODUCT_SYNONYMS_301 = [
 ];
 
 /** Retired routes whose content was merged into the home page (permanent 301 to "/"). */
-export const HOMEPAGE_REDIRECTS_301 = ["/handwriting-generator"];
+export const HOMEPAGE_REDIRECTS_301 = ["/handwriting-generator", ...MERGED_HOME_PATHS];
 
 export const NOT_DO_PATHS_301 = [
   "/assignment",

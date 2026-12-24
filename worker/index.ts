@@ -1012,8 +1012,8 @@ app.all("*", async (c) => {
     // Retired pages (e.g. /handwriting-generator) were merged into "/".
     // Permanent, cacheable redirect, served before any asset handling.
     return c.body(null, 301, {
-      Location: "/",
-      "Cache-Control": "public, max-age=31536000",
+      Location: `/${url.search}`,
+      "Cache-Control": "public, max-age=3600",
     });
   }
   if (PRODUCT_SYNONYMS_301.includes(path) || NOT_DO_PATHS_301.includes(path)) {

@@ -1,19 +1,11 @@
-import { LANDING_PAGES } from "../../shared/landing-pages.ts";
+import { LANDING_PAGES, LANDING_PAGE_PATHS } from "../../shared/landing-pages.ts";
 
 /** Route Contract: seo-copy-freeze §0 and legal-route-contract.md + PRD §10.1 */
 
 export const INDEXABLE_PATHS = [
   "/",
-  "/handwriting-font-generator",
-  "/handwriting-ai",
-  "/text-to-handwritten",
-  "/handwriting-typing",
-  "/text-to-handwriting-generator",
-  "/handwriting-converter",
-  "/free-handwriting-generator",
-  "/fake-handwriting-generator",
+  ...LANDING_PAGE_PATHS,
   "/handwriting-styles",
-  "/pdf-to-handwriting",
   "/word-to-handwriting",
   "/custom-handwriting-generator",
   "/hindi",
@@ -91,15 +83,6 @@ export const SEO: Record<string, SeoMeta> = {
     description:
       "Convert text to handwriting online, free and without an account: paste English or Hindi text, preview the page, and export a watermark-free PDF or PNG — no sign-up required.",
     h1: "Text to Handwriting Converter",
-    robots: "index, follow",
-    inSitemap: true,
-  },
-  "/free-handwriting-generator": {
-    path: "/free-handwriting-generator",
-    title: "Free Handwriting Generator Online — Preview & Export | Niblume",
-    description:
-      "Free handwriting generator with no sign-up: preview English or Hindi text in a handwriting style, then export PDF or PNG within the stated Free limits.",
-    h1: "Free Handwriting Generator Online",
     robots: "index, follow",
     inSitemap: true,
   },
@@ -231,7 +214,7 @@ export const SEO: Record<string, SeoMeta> = {
   },
 };
 
-/** Search landing page group: the shared nine-page definition is the single
+/** Search landing page group: the shared page definition is the single
  *  source of truth for path, title, description, and H1, so client, prerender,
  *  and Worker stay in sync. */
 for (const page of LANDING_PAGES) {
@@ -249,7 +232,7 @@ export type NavLink = { label: string; href: string };
 
 export const PRIMARY_NAV: NavLink[] = [
   { label: "Converter", href: "/#editor" },
-  { label: "Text to Handwritten", href: "/text-to-handwritten" },
+  { label: "Free plan", href: "/free-handwriting-generator" },
   { label: "Browse all styles", href: "/handwriting-styles" },
   { label: "Hindi", href: "/hindi" },
   { label: "Pricing", href: "/pricing" },

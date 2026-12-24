@@ -190,11 +190,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
 
 export const ALL_FAQ_ITEMS: FaqItem[] = FAQ_GROUPS.flatMap((group) => group.items);
 
-export const HOME_FAQ_IDS = FAQ_GROUPS.flatMap((group) => group.items.map((item) => item.id));
-
-/** The homepage renders the complete FAQ so answers formerly exclusive to /faq are
- *  available on the homepage without maintaining a second, divergent copy. */
-export const HOME_FAQ: FaqItem[] = ALL_FAQ_ITEMS;
+export const HOME_FAQ: FaqItem[] = ALL_FAQ_ITEMS.filter(({ id }) => [10, 17, 19].includes(id));
 
 export const HINDI_FAQ: FaqItem[] = [
   {
