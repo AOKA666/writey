@@ -1,5 +1,4 @@
 import { Editor } from "@/components/Editor";
-import { OutputComparison } from "@/components/OutputComparison";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { QaControls } from "@/components/QaControls";
@@ -18,7 +17,6 @@ export function HomePage() {
         <Editor />
         {import.meta.env.VITE_ENABLE_QA === "1" ? <QaControls /> : null}
         <HomeSteps />
-        <OutputComparison />
         <section className="section home-pricing-section">
           <PricingContent />
         </section>

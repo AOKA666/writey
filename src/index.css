@@ -1968,6 +1968,32 @@ textarea.editor-input::placeholder { color: var(--muted-2); }
 .copy-card-section > h2 {
   margin: 0 0 2rem;
 }
+#converter-accepts-export .copy-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+#handwriting-examples .copy-cards { gap: 1.25rem; margin-top: 1.5rem; }
+.note-specimen { margin: 1rem 0; }
+.note-specimen figcaption { margin-top: .6rem; font-size: .875rem; }
+.note-paper {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  border: 1px solid #e2ded4;
+  border-radius: .5rem;
+  padding: 1rem;
+  color: #173b75;
+  background: repeating-linear-gradient(transparent 0 35px, #dce5ef 35px 36px) #fffefa;
+  background-position: 0 10px;
+  font: 1.3rem/36px "Patrick Hand", cursive;
+}
+.note-paper.plain { background: #fffcf4; color: #292724; font: 1.6rem/36px Caveat, cursive; }
+.note-paper.hindi { font-family: Kalam, cursive; }
+.note-paper.squared {
+  font: 1.25rem/36px "Indie Flower", cursive;
+  color: #182945;
+  background: linear-gradient(#e5edf4 1px, transparent 1px), linear-gradient(90deg, #e5edf4 1px, transparent 1px) #fff;
+  background-size: 18px 18px;
+}
+#printing-tips .copy-stack-block { max-width: 76ch; }
+#faq details summary { cursor: pointer; font-weight: 600; }
+#faq details[open] summary { margin-bottom: .75rem; }
 .copy-cards {
   display: grid;
   grid-template-columns: 1fr;

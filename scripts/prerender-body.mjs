@@ -6,7 +6,6 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { GuideContent } from "../src/components/GuideContent.tsx";
 import { HomeHero, HomeSteps, HomeQuestions } from "../src/components/HomeCopy.tsx";
-import { OutputComparison } from "../src/components/OutputComparison.tsx";
 import { HOME_FAQ } from "../src/content/faq.ts";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -185,7 +184,6 @@ function homeBody(paymentsOpen = false) {
   return `<main id="main" class="page-wrap">
         ${renderToStaticMarkup(createElement(HomeHero))}
         ${renderToStaticMarkup(createElement(HomeSteps))}
-        ${renderToStaticMarkup(createElement(OutputComparison))}
         <section class="section home-pricing-section">
           ${pricingOverviewMarkup(true, paymentsOpen, false, false, "guest_free", paymentsOpen ? "waffo" : "none", "h2")}
         </section>

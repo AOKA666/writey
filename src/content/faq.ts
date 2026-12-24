@@ -190,7 +190,24 @@ export const FAQ_GROUPS: FaqGroup[] = [
 
 export const ALL_FAQ_ITEMS: FaqItem[] = FAQ_GROUPS.flatMap((group) => group.items);
 
-export const HOME_FAQ: FaqItem[] = ALL_FAQ_ITEMS.filter(({ id }) => [10, 17, 19].includes(id));
+export const HOME_FAQ: FaqItem[] = [
+  {
+    id: 301,
+    question: "Is the handwriting converter free to use?",
+    answer: "Yes. You can use 11 styles and export up to 8 pages per calendar month without signing in. Guest downloads have no watermark. Daily limits also apply.",
+  },
+  {
+    id: 302,
+    question: "Can I import a Word document or a PDF?",
+    answer: "Copy the text from Word or a PDF reader and paste it into the editor. Direct file uploads are not supported. If you cannot select text in a scanned PDF, use text recognition first.",
+  },
+  {
+    id: 303,
+    question: "Can I change the ink colour and paper?",
+    answer: "Yes. Try blue, navy or black ink on blank, lined or grid paper. Changing the paper keeps your text, so you can compare layouts before downloading.",
+  },
+  ...ALL_FAQ_ITEMS.filter(({ id }) => [5, 8, 10, 17, 19].includes(id)),
+];
 
 export const HINDI_FAQ: FaqItem[] = [
   {
