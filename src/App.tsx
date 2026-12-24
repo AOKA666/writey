@@ -11,6 +11,7 @@ import { LoginPage } from "@/pages/LoginPage";
 import { NotFoundPage } from "@/pages/NotFoundPage";
 import { PricingPage } from "@/pages/PricingPage";
 import { RegisterPage } from "@/pages/RegisterPage";
+import { WordToHandwritingPage } from "@/pages/WordToHandwritingPage";
 import { LANDING_PAGES } from "../shared/landing-pages.ts";
 
 function ScrollToHash() {
@@ -33,8 +34,7 @@ export function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/custom-handwriting-generator" element={<CustomHandwritingGeneratorPage />} />
-        <Route path="/text-to-handwritten" element={<HomePage />} />
-        <Route path="/free-handwriting-generator" element={<HomePage />} />
+        <Route path="/word-to-handwriting" element={<WordToHandwritingPage />} />
         <Route path="/hindi" element={<HindiPage />} />
         <Route path="/pricing" element={<PricingPage />} />
         <Route path="/faq" element={<FaqPage />} />

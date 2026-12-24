@@ -76,7 +76,8 @@ export function HindiPage() {
               Take a short Hindi assignment heading and first line as it exists before conversion — plain Devanagari in
               a screen font, exactly what you would paste into the editor:
             </p>
-            <p className="prose-muted">\              “गृहकार्य — पाठ ३: जल ही जीवन है। जल हमारे जीवन का आधार है, इसलिए हर बूँद का सम्मान करना चाहिए।”
+            <p className="prose-muted">
+              “गृहकार्य — पाठ ३: जल ही जीवन है। जल हमारे जीवन का आधार है, इसलिए हर बूँद का सम्मान करना चाहिए।”
             </p>
             <p className="prose-muted">
               After conversion, the same two sentences appear on a lined A4 sheet in the kalam (Kavya Devanagari)
@@ -169,11 +170,12 @@ export function HindiPage() {
 
         <section className="section copy-card-section">
           <div className="copy-stack-block">
-            <h2>同一转换器的其他搜索名称</h2>
+            <h2>Other names for this converter</h2>
             <p className="prose-muted">
-              下面的指南各自解释一个常见搜索词，例如 handwriting generator、handwriting converter、text to
-              handwriting generator。它们指的都是同一个工具：在首页编辑器里粘贴文字、预览手写风格页面并导出
-              PDF/PNG，印地语（Devanagari）可直接在编辑器中切换。每篇指南都会链接回首页工具。
+              The guides below each explain a common search term — such as handwriting generator, handwriting converter,
+              or text to handwriting generator. They all refer to the same browser-based editor: paste your text,
+              preview a handwriting-style page, and export PDF or PNG, with Hindi (Devanagari) selectable right inside
+              the editor. Each guide links back to the homepage tool.
             </p>
             <ul className="list-plain">
               {LANDING_PAGES.map((page) => (

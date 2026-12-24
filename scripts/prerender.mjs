@@ -93,11 +93,23 @@ const pages = [
     ],
   },
   {
+    path: "/word-to-handwriting",
+    file: "word-to-handwriting/index.html",
+    title: "Word to Handwriting — Paste Document Text and Export PDF | Niblume",
+    description:
+      "Turn Word document text into a handwriting-style page: copy the text, paste it into the editor, choose a handwriting style and paper, preview it, then export PDF or PNG.",
+    indexable: true,
+    crumbs: [
+      { name: "Home", path: "/" },
+      { name: "Word to Handwriting from Pasted Text", path: "/word-to-handwriting" },
+    ],
+  },
+  {
     path: "/hindi",
     file: "hindi/index.html",
-    title: "Convert Hindi Text to Handwriting | Niblume",
+    title: "Hindi Text to Handwriting Converter | Niblume",
     description:
-      "Preview Hindi (Devanagari) text as handwriting-style pages, then export PDF or PNG. Use the same Niblume editor for English. This is a language support page.",
+      "Type Hindi text and turn it into real handwriting styles. Devanagari supported, export as PDF or image.",
     indexable: true,
     crumbs: [
       { name: "Home", path: "/" },

@@ -69,12 +69,12 @@ export const LANDING_PAGES = [
     canonicalPath: "/handwriting-font-generator",
     intent: "compare-handwriting-fonts",
     intentSummary: "Apply and compare licensed handwriting-style fonts without claiming to create or download a new font file.",
-    title: "Handwriting Font Generator and Style Preview | Writey",
+    title: "Handwriting Font Generator and Style Preview | Niblume",
     description:
       "Try a handwriting font generator for English and Hindi text. Compare licensed writing styles on paper, adjust the layout, and export the selected look as PDF or PNG.",
     h1: "Handwriting Font Generator and Preview",
     intro:
-      "Use this handwriting font generator when you want to see typed text in different handwritten-looking styles. Writey lets you compare licensed font choices in a page preview, rather than showing only a decorative one-line sample.",
+      "Use this handwriting font generator when you want to see typed text in different handwritten-looking styles. Niblume lets you compare licensed font choices in a page preview, rather than showing only a decorative one-line sample.",
     sections: [
       {
         heading: "Compare styles in context",
@@ -86,7 +86,7 @@ export const LANDING_PAGES = [
       },
       {
         heading: "Export pages, not a custom font file",
-        body: "Writey applies existing licensed styles to your content and exports the rendered page as PDF or PNG. It does not build a new TTF or OTF font from your handwriting.",
+        body: "Niblume applies existing licensed styles to your content and exports the rendered page as PDF or PNG. It does not build a new TTF or OTF font from your handwriting.",
       },
     ],
     cta: {
@@ -98,7 +98,7 @@ export const LANDING_PAGES = [
     faq: [
       {
         question: "Can I download a font from this handwriting font generator?",
-        answer: "No. Writey renders your text with licensed handwriting-style fonts and lets you download the finished page as PDF or PNG; it does not provide font files.",
+        answer: "No. Niblume renders your text with licensed handwriting-style fonts and lets you download the finished page as PDF or PNG; it does not provide font files.",
       },
       {
         question: "Can I turn my own handwriting into a font?",
@@ -116,16 +116,16 @@ export const LANDING_PAGES = [
     canonicalPath: "/handwriting-ai",
     intent: "understand-ai-handwriting",
     intentSummary: "Answer AI-oriented searches honestly and provide a typography-based route from typed text to handwriting-style output.",
-    title: "Handwriting AI: Turn Text into Handwritten-Style Pages | Writey",
+    title: "Handwriting AI: Turn Text into Handwritten-Style Pages | Niblume",
     description:
-      "Looking for handwriting AI? Writey converts typed English or Hindi into handwriting-style pages using licensed fonts, with preview and PDF or PNG export.",
+      "Looking for handwriting AI? Niblume converts typed English or Hindi into handwriting-style pages using licensed fonts, with preview and PDF or PNG export.",
     h1: "Handwriting AI for Text-to-Page Conversion",
     intro:
-      "People searching for handwriting AI often want a fast way to make typed words look handwritten. Writey serves that practical goal with typography and page layout: it applies licensed handwriting-style fonts, not a generative model that imitates a real person.",
+      "People searching for handwriting AI often want a fast way to make typed words look handwritten. Niblume serves that practical goal with typography and page layout: it applies licensed handwriting-style fonts, not a generative model that imitates a real person.",
     sections: [
       {
         heading: "What AI means in this search",
-        body: "The useful task is converting text into a handwritten-looking page. Writey automates style, paper, spacing, margins, ink, preview, and export while clearly describing the output as typographic.",
+        body: "The useful task is converting text into a handwritten-looking page. Niblume automates style, paper, spacing, margins, ink, preview, and export while clearly describing the output as typographic.",
       },
       {
         heading: "No identity or handwriting cloning",
@@ -138,18 +138,18 @@ export const LANDING_PAGES = [
     ],
     cta: {
       heading: "Try the text-to-handwriting workflow",
-      body: "Use Writey’s homepage tool to convert typed English or Hindi into a handwriting-style preview without uploading anyone’s handwriting.",
+      body: "Use Niblume’s homepage tool to convert typed English or Hindi into a handwriting-style preview without uploading anyone’s handwriting.",
       label: "Open the handwriting editor",
       href: "/#editor",
     },
     faq: [
       {
-        question: "Is Writey a generative handwriting AI model?",
-        answer: "No. Writey is a typography and page-layout tool. It uses licensed handwriting-style fonts rather than a generative model that writes like a person.",
+        question: "Is Niblume a generative handwriting AI model?",
+        answer: "No. Niblume is a typography and page-layout tool. It uses licensed handwriting-style fonts rather than a generative model that writes like a person.",
       },
       {
         question: "Can handwriting AI reproduce someone else’s handwriting?",
-        answer: "Writey cannot. It does not accept handwriting samples, identify a writer, or clone an individual handwriting style.",
+        answer: "Niblume cannot. It does not accept handwriting samples, identify a writer, or clone an individual handwriting style.",
       },
       {
         question: "What can I download after converting the text?",
@@ -163,12 +163,12 @@ export const LANDING_PAGES = [
     canonicalPath: "/text-to-handwritten",
     intent: "make-text-look-handwritten",
     intentSummary: "Make existing typed copy look handwritten while preserving the wording and allowing page-level review.",
-    title: "Text to Handwritten Pages Online | Writey",
+    title: "Text to Handwritten Pages Online | Niblume",
     description:
       "Change text to handwritten-looking pages online. Paste English or Hindi, select a writing style and paper, preview every line, then download PDF or PNG.",
     h1: "Turn Text into Handwritten-Style Pages",
     intro:
-      "If you need to change text to handwritten-looking output, paste the finished wording into Writey instead of retyping it by hand. The editor keeps your text editable while applying a handwriting style and arranging it on a printable page.",
+      "If you need to change text to handwritten-looking output, paste the finished wording into Niblume instead of retyping it by hand. The editor keeps your text editable while applying a handwriting style and arranging it on a printable page.",
     sections: [
       {
         heading: "Bring text you already have",
@@ -192,11 +192,11 @@ export const LANDING_PAGES = [
     faq: [
       {
         question: "How do I change text to handwritten online?",
-        answer: "Paste the text into Writey, choose a handwriting style and paper, review the page preview, and download the result as PDF or PNG.",
+        answer: "Paste the text into Niblume, choose a handwriting style and paper, review the page preview, and download the result as PDF or PNG.",
       },
       {
         question: "Will converting text change my wording?",
-        answer: "No. Writey renders the text you provide. You remain in control of edits, spelling, punctuation, and line breaks before export.",
+        answer: "No. Niblume renders the text you provide. You remain in control of edits, spelling, punctuation, and line breaks before export.",
       },
       {
         question: "Is the output actually written by hand?",
@@ -210,12 +210,12 @@ export const LANDING_PAGES = [
     canonicalPath: "/handwriting-typing",
     intent: "type-with-handwriting-preview",
     intentSummary: "Provide a typing-first experience where edits appear in a handwriting-style page preview.",
-    title: "Handwriting Typing Tool with Live Page Preview | Writey",
+    title: "Handwriting Typing Tool with Live Page Preview | Niblume",
     description:
       "Use a handwriting typing tool to enter English or Hindi and preview it on a handwriting-style page. Edit quickly, choose paper and ink, then export PDF or PNG.",
     h1: "Handwriting Typing with Page Preview",
     intro:
-      "Handwriting typing combines the speed of a keyboard with the visual character of handwritten notes. Enter or paste text in Writey, keep editing from the keyboard, and refresh the page preview until the spacing and style look right.",
+      "Handwriting typing combines the speed of a keyboard with the visual character of handwritten notes. Enter or paste text in Niblume, keep editing from the keyboard, and refresh the page preview until the spacing and style look right.",
     sections: [
       {
         heading: "Type first and style second",
@@ -247,7 +247,7 @@ export const LANDING_PAGES = [
       },
       {
         question: "Does handwriting typing work with Hindi?",
-        answer: "Yes. Writey supports English and Hindi in Devanagari for input, handwriting-style preview, and PDF or PNG export.",
+        answer: "Yes. Niblume supports English and Hindi in Devanagari for input, handwriting-style preview, and PDF or PNG export.",
       },
     ],
   },
@@ -257,7 +257,7 @@ export const LANDING_PAGES = [
     canonicalPath: "/text-to-handwriting-generator",
     intent: "generate-pages-from-text",
     intentSummary: "Generate configurable, exportable handwriting-style pages directly from supplied text.",
-    title: "Text to Handwriting Generator Online | Writey",
+    title: "Text to Handwriting Generator Online | Niblume",
     description:
       "Generate handwriting-style pages from typed text online. Add English or Hindi, configure style, paper and spacing, preview the layout, and export PDF or PNG.",
     h1: "Text to Handwriting Generator",
@@ -279,14 +279,14 @@ export const LANDING_PAGES = [
     ],
     cta: {
       heading: "Generate handwriting from your text",
-      body: "Go to Writey’s homepage text to handwriting tool, enter your content, configure the page, and create a preview for PDF or PNG export.",
+      body: "Go to Niblume’s homepage text to handwriting tool, enter your content, configure the page, and create a preview for PDF or PNG export.",
       label: "Use the text to handwriting generator",
       href: "/#editor",
     },
     faq: [
       {
         question: "What does a text to handwriting generator produce?",
-        answer: "Writey produces a previewable handwriting-style page from your text and can export that page as PDF or PNG.",
+        answer: "Niblume produces a previewable handwriting-style page from your text and can export that page as PDF or PNG.",
       },
       {
         question: "Can I adjust the generated page?",
@@ -367,12 +367,12 @@ export const LANDING_PAGES = [
     canonicalPath: "/free-handwriting-generator",
     intent: "try-free-handwriting-output",
     intentSummary: "Explain the useful no-cost workflow and its limits without implying unlimited exports or hidden capabilities.",
-    title: "Free Handwriting Generator to Try Online | Writey",
+    title: "Free Handwriting Generator to Try Online | Niblume",
     description:
       "Try a free handwriting generator without an account. Preview English or Hindi on handwriting-style paper and export PDF or PNG within clearly stated Free plan limits.",
     h1: "Free Handwriting Generator Online",
     intro:
-      "Writey’s free handwriting generator lets you create a useful handwriting-style preview and export without signing in. The Free plan is $0 and includes basic styles, PDF and PNG, with monthly page limits and a visible brand watermark.",
+      "Niblume’s free handwriting generator lets you create a useful handwriting-style preview and export without signing in. The Free plan is $0 and includes basic styles, PDF and PNG, with monthly page limits and watermark-free downloads.",
     sections: [
       {
         heading: "Begin without creating an account",
@@ -384,7 +384,7 @@ export const LANDING_PAGES = [
       },
       {
         heading: "Know the Free limits before downloading",
-        body: "Free exports include a visible brand watermark and are subject to monthly, daily, and per-job caps. Free does not mean unlimited, and current limits are shown on the Pricing and FAQ pages.",
+        body: "Free exports are watermark-free and are subject to monthly, daily, and per-job caps. Free does not mean unlimited, and current limits are shown on the Pricing and FAQ pages.",
       },
     ],
     cta: {
@@ -422,16 +422,16 @@ export const LANDING_PAGES = [
     canonicalPath: "/fake-handwriting-generator",
     intent: "simulate-handwriting-safely",
     intentSummary: "Create clearly simulated handwriting-style visuals for legitimate uses without impersonation, evasion, or claims of human authorship.",
-    title: "Fake Handwriting Generator for Safe Visual Mockups | Writey",
+    title: "Fake Handwriting Generator for Safe Visual Mockups | Niblume",
     description:
       "Create simulated handwriting-style pages for notes, letters, journals, and mockups. Preview typed text and export PDF or PNG without cloning a real person’s writing.",
     h1: "Fake Handwriting Generator for Simulated Pages",
     intro:
-      "A fake handwriting generator creates the visual appearance of handwriting from typed text; it does not prove that a person wrote the page. Writey supports transparent, legitimate uses such as mockups, personal notes, letters, journals, accessibility needs, and classroom examples.",
+      "A fake handwriting generator creates the visual appearance of handwriting from typed text; it does not prove that a person wrote the page. Niblume supports transparent, legitimate uses such as mockups, personal notes, letters, journals, accessibility needs, and classroom examples.",
     sections: [
       {
         heading: "Simulate a style, not a person",
-        body: "Writey uses licensed handwriting-style fonts and does not clone signatures or individual handwriting. No handwriting sample is uploaded, matched, or imitated.",
+        body: "Niblume uses licensed handwriting-style fonts and does not clone signatures or individual handwriting. No handwriting sample is uploaded, matched, or imitated.",
       },
       {
         heading: "Make the intended presentation clear",
@@ -444,7 +444,7 @@ export const LANDING_PAGES = [
     ],
     cta: {
       heading: "Create a simulated handwriting page",
-      body: "Open Writey’s homepage tool to style your own text for a legitimate visual use, preview the result, and export it without cloning anyone’s handwriting.",
+      body: "Open Niblume’s homepage tool to style your own text for a legitimate visual use, preview the result, and export it without cloning anyone’s handwriting.",
       label: "Create a handwriting-style mockup",
       href: "/#editor",
     },
@@ -455,7 +455,7 @@ export const LANDING_PAGES = [
       },
       {
         question: "Can I fake another person’s handwriting or signature?",
-        answer: "No. Writey does not clone personal handwriting or signatures and must not be used for impersonation, forgery, or deceptive authorship claims.",
+        answer: "No. Niblume does not clone personal handwriting or signatures and must not be used for impersonation, forgery, or deceptive authorship claims.",
       },
       {
         question: "What are appropriate uses for simulated handwriting?",

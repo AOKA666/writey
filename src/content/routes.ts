@@ -87,9 +87,9 @@ export type SeoMeta = {
 export const SEO: Record<string, SeoMeta> = {
   "/": {
     path: "/",
-    title: "Text to Handwriting Converter — Preview & Export PDF | Niblume",
+    title: "Free Text to Handwriting Converter Online — PDF & PNG, No Sign-Up | Niblume",
     description:
-      "Convert text to a handwriting-style page: paste English or Hindi, choose a style and paper, preview it, then export PDF or PNG. No sign-up needed to start.",
+      "Convert text to handwriting online, free and without an account: paste English or Hindi text, preview the page, and export a watermark-free PDF or PNG — no sign-up required.",
     h1: "Text to Handwriting Converter",
     robots: "index, follow",
     inSitemap: true,
@@ -249,7 +249,7 @@ export type NavLink = { label: string; href: string };
 
 export const PRIMARY_NAV: NavLink[] = [
   { label: "Converter", href: "/#editor" },
-  { label: "text to handwritten", href: "/text-to-handwritten" },
+  { label: "Text to Handwritten", href: "/text-to-handwritten" },
   { label: "Browse all styles", href: "/handwriting-styles" },
   { label: "Hindi", href: "/hindi" },
   { label: "Pricing", href: "/pricing" },

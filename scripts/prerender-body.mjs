@@ -459,27 +459,24 @@ function homeBody(paymentsOpen = false) {
 function hindiBody() {
   return `<main id="main" class="page-wrap">
         <div class="hero-block">
-          <h1 class="display-md">Convert Hindi text to handwriting</h1>
+          <h1 class="display-md">Hindi Text to Handwriting Converter</h1>
           <p class="lede">
-            Type or paste Hindi in Devanagari, preview a handwriting-style page, and export PDF or PNG. This page explains Hindi support in the same Niblume editor.
+            Type or paste Hindi in Devanagari, preview a handwriting-style page, and export a watermark-free PDF or PNG. Use the same Niblume editor for English.
           </p>
           <div class="btn-row" style="margin-top: 1rem">
             <a class="btn btn-primary" href="/#editor?lang=hi">Open the editor in Hindi</a>
             <a class="btn btn-secondary" href="/#editor?lang=hi">Download PDF</a>
             <a class="btn btn-secondary" href="/#editor?lang=hi">Download PNG</a>
           </div>
-          <p class="muted hero-note">
-            This is a language support page, not a second homepage and not a verified primary keyword landing page.
-          </p>
         </div>
         <section class="section copy-card-section">
           <div class="copy-stack-block">
             <h2>Devanagari support</h2>
             <p class="prose-muted">
-              Niblume can preview and export Hindi text written in Devanagari. The handwriting style should look handwritten, not like a plain print font dropped onto the page. English remains available in the same editor.
+              Niblume can preview and export Hindi text written in Devanagari. The handwriting style looks handwritten, not like a plain print font dropped onto the page. English remains available in the same editor.
             </p>
             <p class="prose-muted">
-              Specimen fonts are licensed under SIL OFL 1.1. Devanagari quality is still a limitation of these specimens. Do not treat Hindi first-class commercial fonts as already delivered, and do not treat handwriting cloning as supported.
+              Four self-hosted Devanagari handwriting fonts (Kavya Devanagari, Patra Devanagari, Baithak Cursive, and Mela Script) are licensed under SIL OFL 1.1. Personal handwriting upload and cloning are not supported.
             </p>
           </div>
           <div class="copy-stack-grid">
@@ -524,6 +521,71 @@ function hindiBody() {
           </div>
         </section>
         ${landingLinksBlock("        ")}
+      </main>`;
+}
+
+function wordToHandwritingBody() {
+  return `<main id="main" class="page-wrap">
+        <div class="hero-block">
+          <h1 class="display-md">Word to Handwriting from Pasted Text</h1>
+          <p class="lede">
+            Turn the body text of your document into a handwritten paper page: copy the wording, paste it into the editor, choose a handwriting style and paper, preview the page, and export it as PDF or PNG.
+          </p>
+          <div class="btn-row" style="margin-top: 1rem">
+            <a class="btn btn-primary" href="/#editor">Paste your text in the editor</a>
+          </div>
+        </div>
+        <section class="section copy-card-section">
+          <div class="copy-stack-block">
+            <h2>Copy the text, not the file</h2>
+            <p class="prose-muted">
+              Niblume does not accept document files. There is no upload input for .docx or any other format: the engine only receives the text you paste. Open your document, select the body text you want on the handwritten page, and copy it — the wording is what carries over, one page at a time. Images, tables, and comments inside the document are not converted, and the editor never writes or rewrites content for you.
+            </p>
+          </div>
+        </section>
+        <section class="section copy-card-section">
+          <div class="copy-stack-block">
+            <h2>Step 1: Copy the body text of your document</h2>
+            <p class="prose-muted">
+              Select the paragraphs you want on the handwritten page and copy them. Keep the punctuation and paragraph breaks you want to see on the finished sheet — the converter renders the words exactly as you supply them.
+            </p>
+          </div>
+        </section>
+        <section class="section copy-card-section">
+          <div class="copy-stack-block">
+            <h2>Step 2: Paste it into the editor</h2>
+            <p class="prose-muted">
+              Open the <a href="/#editor">homepage text to handwriting editor</a> and paste the copied text in one go. The editor accepts pasted English and Hindi text, so a document in either language can become a handwritten page without retyping.
+            </p>
+          </div>
+        </section>
+        <section class="section copy-card-section">
+          <div class="copy-stack-block">
+            <h2>Step 3: Choose the handwriting style and paper</h2>
+            <p class="prose-muted">
+              Pick a handwriting style, then choose lined, blank, or grid paper. Adjust the ink colour, margins, and line spacing until the page looks the way you want; every change is reflected in the live preview.
+            </p>
+          </div>
+        </section>
+        <section class="section copy-card-section">
+          <div class="copy-stack-block">
+            <h2>Step 4: Preview and export PDF or PNG</h2>
+            <p class="prose-muted">
+              Read the preview to catch missing words or awkward line breaks, then export the finished handwritten page as a PDF for printing and fixed-size documents, or as a PNG for slides, images, and messages.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="/#editor">Paste your text in the editor</a>
+            </div>
+          </div>
+        </section>
+        <section class="section copy-card-section">
+          <div class="copy-stack-block">
+            <h2>Related guides</h2>
+            <p class="prose-muted">
+              If your text starts inside a PDF, the <a href="/pdf-to-handwriting">pdf to handwriting</a> guide explains how to extract it first and paste it afterwards. The <a href="/text-to-handwritten">text to handwritten</a> guide covers making existing typed copy look handwritten in more detail. Both link back to the <a href="/#editor">homepage editor</a>, where the conversion itself happens.
+            </p>
+          </div>
+        </section>
       </main>`;
 }
 
@@ -678,6 +740,8 @@ export function pageBody(path, { paymentsOpen = false } = {}) {
       return wrapPage(hindiBody());
     case "/custom-handwriting-generator":
       return wrapPage(customHandwritingGeneratorBody());
+    case "/word-to-handwriting":
+      return wrapPage(wordToHandwritingBody());
     case "/handwriting-styles":
       return wrapPage(handwritingStylesBody());
     case "/pricing":

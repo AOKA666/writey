@@ -50,8 +50,11 @@ export const ACCOUNT_ALIASES_301: Record<string, string> = {
 export const INDEXABLE_PATHS = [
   "/",
   "/handwriting-styles",
+  "/custom-handwriting-generator",
+  "/word-to-handwriting",
   "/hindi",
   "/pricing",
+  "/faq",
   "/privacy",
   "/terms",
   "/cookie",
@@ -64,9 +67,6 @@ export const INDEXABLE_PATHS = [
  *  404 handler, so unknown paths never get a mistaken 200. */
 export const SPA_PATHS = new Set([
   ...INDEXABLE_PATHS,
-  // Registered SPA route kept out of the sitemap list above (sitemap output unchanged).
-  "/custom-handwriting-generator",
-  "/word-to-handwriting",
   "/login",
   "/register",
   // The nine handwriting keyword landing pages, from the shared source of truth.
