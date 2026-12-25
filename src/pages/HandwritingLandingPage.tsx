@@ -40,7 +40,7 @@ export function HandwritingLandingPage({ slug }: { slug: string }) {
                 applies that style to your text, and arranges the result on lined, blank, or grid paper.
                 If you want to try this workflow, open the <a href="/#editor">homepage editor</a>, paste
                 your paragraph, choose a style, and use Live Preview before exporting. A separate
-                <a href="/free-handwriting-generator"> handwriting generator</a> page is also available
+                <a href="/free-handwriting-generator">handwriting generator</a> page is also available
                 when you want to go directly to the tool.
               </p>
               <p className="prose-muted">
