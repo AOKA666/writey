@@ -213,6 +213,9 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
 
   return (
     <div id="editor">
+      <p className="landing-editor-hint" id="editor-prompt">
+        Paste or type your text, choose a handwriting style, then preview the page before exporting.
+      </p>
       <div className="workbench" id="workbench">
         <div className="workbench-tabs" role="tablist" aria-label="Editor views">
           <button

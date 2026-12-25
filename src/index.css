@@ -716,6 +716,45 @@ a {
   font-size: var(--fs-caption);
   line-height: 1.4;
 }
+#editor {
+  min-width: 0;
+  max-width: 100%;
+}
+#editor .workbench,
+#editor .workbench-panes,
+#editor .editor-pane,
+#editor .editor-body,
+#editor .field-block,
+#editor .field-row,
+#editor .lang-toggle {
+  min-width: 0;
+  max-width: 100%;
+}
+#editor .workbench-panes {
+  overflow-x: hidden;
+}
+#editor .lang-toggle button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 420px) {
+  #editor .editor-pane {
+    padding-inline: 0.75rem;
+  }
+  #editor .lang-toggle {
+    grid-template-columns: 1fr;
+  }
+  #editor .lang-toggle button {
+    justify-content: flex-start;
+  }
+  #editor .field-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  #editor .editor-actions .btn {
+    flex-basis: 100%;
+  }
+}
 .free-generator-answer {
   margin-top: var(--section-y-mobile);
 }
