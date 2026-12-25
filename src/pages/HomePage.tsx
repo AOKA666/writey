@@ -14,6 +14,9 @@ export function HomePage() {
       <Header />
       <main id="main" className="page-wrap">
         <HomeHero />
+        <p className="section">
+          Want a direct starting point? Try the <a href="/free-handwriting-generator">handwriting generator</a>.
+        </p>
         <Editor />
         {import.meta.env.VITE_ENABLE_QA === "1" ? <QaControls /> : null}
         <HomeSteps />
