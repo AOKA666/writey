@@ -17,12 +17,12 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         "id": 1,
         "question": "Do I need an account to convert text to handwriting?",
-        "answer": "No. You can paste text, preview a page, and download a watermark-free PDF or PNG without signing in. Log in with Google or email only if you want to keep your monthly quota across days or subscribe to Pro. Saved export history is not currently provided."
+        "answer": "You do not need an account to try the converter. Open the homepage editor, paste or type your text, select a language, handwriting style, and paper, then use Live Preview to check the result. The Preview and Download PDF controls become available as you work, while the export action is disabled until the editor contains text. Guests can create and download files within the usage limits shown in the editor. Signing in is useful when you want your guest quota to remain associated with your account across days. The editor does not provide a saved export history, so keep the source text and download any finished file you need. If a preview is interrupted, the editor reports that the text is still present; return to the input area, correct it, and refresh rather than pasting everything again."
       },
       {
         "id": 2,
         "question": "How does the text to handwriting converter work?",
-        "answer": "You paste or type text, choose a handwriting style and paper, preview the page in this online editor, and download PDF or PNG. You can also set margins, line spacing, ink colour, and optional natural variation for appearance."
+        "answer": "The converter renders the text you supply with a licensed handwriting-style font and a page layout; it does not generate or rewrite the words. In the homepage editor, choose English or Hindi, select a style and paper, adjust the font size, margins, line spacing, and ink, then check the live result. Natural variation can add slight tilt, pressure, or drift for visual texture, but it does not imitate a person’s exact handwriting. A reliable review routine is to check the source text first, compare the preview for dropped words and awkward line breaks, and test one page before handling a longer document. If a line looks crowded, increase line spacing before reducing the font size. If copied source text creates breaks after every line, remove those breaks. The final PDF or PNG follows the preview, including the selected typography and layout."
       },
       {
         "id": 3,
@@ -42,7 +42,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         "id": 5,
         "question": "Can I convert Hindi text as well as English?",
-        "answer": "Yes. The editor supports English and Hindi (Devanagari) for preview and PDF or PNG export. See the Hindi support page for a focused walkthrough."
+        "answer": "Yes, the editor accepts Hindi in Devanagari script and can render it for preview and export. Select the Hindi option before pasting so the editor uses a Devanagari-compatible style, then inspect the top line for vowel signs, nasal marks, and conjuncts. A useful test is “आज की कहानी”: confirm that the matras remain attached to the correct letters and that no mark touches the line above. If marks crowd one another, increase line spacing rather than rewriting the words. The English and Hindi controls change the rendering context, not the meaning of your input. The site interface remains in English, while the text area, preview, PDF, and PNG can contain Hindi. For a complete example, open the homepage editor, switch to Hindi, paste a short paragraph, select a Devanagari style, and review the preview before exporting."
       },
       {
         "id": 6,
@@ -62,7 +62,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         "id": 8,
         "question": "What file formats can I download?",
-        "answer": "You can download watermark-free PDF or PNG on Free and Pro, including as a guest. Pro adds higher export quality."
+        "answer": "The editor provides two export formats. PDF preserves a document as a sequence of A4 pages and is the practical choice for printing several pages or keeping one file per worksheet. PNG creates a page image, which is convenient when you want to share or insert one page as a picture. Both formats are generated from the checked preview and use the selected style, paper, ink, margins, and spacing. Choose the format before checking the final result: use PDF for a printable packet and PNG for a single image. Then review spelling, page order, line breaks, and margins in the preview. If the content is too large for one export, split it into smaller sections rather than making the text unreadably small. The Download PDF and Download PNG controls stay disabled for empty input and only become usable when there is text to export."
       },
       {
         "id": 9,
@@ -72,7 +72,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         "id": 10,
         "question": "Do you keep the text I paste?",
-        "answer": "We do not keep your source text as a long-term archive. If an export is processed on a server, the text is handled only as needed to complete the task and is not written into analytics logs. Exact retention of short-lived files is described in the Privacy Policy."
+        "answer": "The editor is designed around browser-based creation and does not provide a long-term archive of source text or exported files. The editor states that your source text is not uploaded for long-term storage; if a short-lived processing step is required, the text is handled only to complete that task and is not written into analytics logs. Avoid entering confidential or sensitive material unless that use is appropriate under the site’s policies. You can review and remove text directly in the input area before generating a preview. After exporting, the downloaded file is placed in your browser’s download location and is governed by your own device and file-sharing settings. There is no saved export history to reopen from an account, so retain a personal copy if you need it later. The Privacy Policy provides the authoritative details for any short-lived processing and site data practices."
       },
       {
         "id": 11,
