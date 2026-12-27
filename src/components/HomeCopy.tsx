@@ -5,7 +5,7 @@ export function HomeHero() {
   return (
     <div className="hero-block home-hero">
       <h1 className="display-md">Text to Handwriting Converter</h1>
-      <p className="lede">Turn English or Hindi text into handwritten notes. Download a watermark-free PDF or PNG without signing in.</p>
+      <p className="lede">Use this text to handwriting converter to turn English or Hindi text into handwritten notes. Download a watermark-free PDF or PNG without signing in.</p>
     </div>
   );
 }
@@ -16,6 +16,7 @@ export function HomeSteps() {
     <OutputComparison />
     <section className="section copy-card-section" id="converter-accepts-export">
       <h2>How to convert text to handwriting</h2>
+      <p className="prose-muted">A text to handwritten converter is especially useful for turning typed assignments, notes, and letters into natural-looking pages. You can also use handwriting typing to prepare a clean draft before choosing the final style.</p>
       <div className="copy-cards">
         <div className="copy-card copy-card--sheet">
           <h3>1. Type or paste your notes</h3>
@@ -72,7 +73,7 @@ function HandwritingExamples() {
   return (
     <section className="section copy-card-section" id="handwriting-examples">
       <h2>Four handwriting styles to try with your own text</h2>
-      <p className="prose-muted">Use these samples as starting points. The same sentence can look like a notebook entry or a personal letter just by changing the font, paper and ink. Browse <a href="/handwriting-styles">all 23 styles</a> to compare the full collection.</p>
+      <p className="prose-muted">Use these samples as starting points. The same sentence can look like a notebook entry or a personal letter just by changing the font, paper and ink. This handwriting converter makes it easy to compare the result before you download your handwritten text. Browse <a href="/handwriting-styles">all 23 styles</a> to compare the full collection.</p>
       <div className="copy-cards">
         {examples.map(({ title, caption, paper, sample, tip }) => (
           <article className="copy-card copy-card--sheet" key={paper}>
