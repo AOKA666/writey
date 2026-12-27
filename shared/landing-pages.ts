@@ -74,7 +74,7 @@ export const LANDING_PAGES = [
     title: "Handwriting AI vs. Fonts: Which Do You Need? | Niblume",
     description: "Learn when to use handwriting fonts, handwriting recognition or a custom style, and what Niblume does with your text.",
     h1: "Handwriting AI or a handwriting font?",
-    intro: "Choose based on what you have and what you want back. A typed letter, a photo of notes and a sample of your own writing need different tools.",
+    intro: "Choose based on what you have and what you want back. A typed letter, a photo of notes and a sample of your own writing need different tools. For a typed page, try our text to handwriting converter.",
     sections: [
       {
         heading: "Typed words to a printable page",
