@@ -15,7 +15,7 @@ export function FaqPage() {
         <div className="hero-block">
           <h1 className="display-md">Frequently asked questions</h1>
           <p className="lede">
-            Short answers about using the converter, export limits, languages, and acceptable use.
+            Short answers about using the converter, export limits, languages, and acceptable use. You can also try our <Link to="/">text to handwriting converter</Link>.
           </p>
         </div>
         {FAQ_GROUPS.map((group) => (
