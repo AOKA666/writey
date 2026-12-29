@@ -25,7 +25,6 @@ export const FAQ_GROUPS: FaqGroup[] = [
         answer: "The converter renders the text you provide with a selected handwriting-style font and page layout; it does not write or rewrite the content for you. Paste or type the text, choose English or Hindi, select an available style, and choose lined, blank, or grid paper. Adjust the font size, margins, line spacing, ink colour, and optional natural variation as needed. Use Live Preview to check the complete page, then download PDF or PNG. The editable example below demonstrates the full sequence: paste the English and Hindi sample, try a readable style on lined paper, confirm that punctuation and Devanagari vowel marks do not collide, and only then export. If a PDF contains a forced break after every printed line, remove those manual returns in the source while retaining intentional paragraph spacing."
       },
       {
-      {
         id: 3,
         question: "What can I use Niblume for?",
         answer: "Niblume is for personal notes, revision, letters, journals, accessibility needs, and teacher or classroom examples. It is not positioned for submitting generated pages as handwritten school work when that would break your institution’s rules. Read Acceptable Use before you export."
