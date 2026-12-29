@@ -43,7 +43,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
         id: 5,
         question: "Can I convert Hindi text as well as English?",
         answer: "Yes, but choose Hindi in the editor before entering Devanagari. Paste the Hindi characters directly rather than typing transliterated words, then select a Devanagari-capable style and preview the result. Check the vowel marks above consonants, especially in words such as चिड़िया and हिंदी, because those marks can touch the row above. If they collide, increase the line spacing or reduce the font size before exporting. The same editable example below shows both English and Hindi; use the Hindi support page when you need a focused walkthrough."
-      }
+      },
       {
         id: 6,
         question: "Is the website available in Hindi?",
