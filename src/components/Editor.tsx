@@ -213,6 +213,7 @@ export function Editor({ initialLanguage }: { initialLanguage?: "en" | "hi" }) {
 
   return (
     <div id="editor">
+      <p className="landing-editor-hint">Paste your text, choose a style, and preview the page before you export.</p>
       <div className="workbench" id="workbench">
         <div className="workbench-tabs" role="tablist" aria-label="Editor views">
           <button
