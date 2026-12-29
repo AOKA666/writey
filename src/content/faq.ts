@@ -12,7 +12,7 @@ export type FaqGroup = {
 
 export const FAQ_GROUPS: FaqGroup[] = [
   {
-    "heading": "Getting started",
+    heading: "Getting started",
     "items": [
       {
         "id": 1,
@@ -37,7 +37,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     ]
   },
   {
-    "heading": "Languages",
+    heading: "Languages",
     "items": [
       {
         "id": 5,
@@ -57,7 +57,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     ]
   },
   {
-    "heading": "Exports",
+    heading: "Exports",
     "items": [
       {
         "id": 8,
@@ -82,7 +82,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     ]
   },
   {
-    "heading": "Accounts and limits",
+    heading: "Accounts and limits",
     "items": [
       {
         "id": 12,
@@ -112,7 +112,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     ]
   },
   {
-    "heading": "Acceptable use",
+    heading: "Acceptable use",
     "items": [
       {
         "id": 17,
@@ -132,7 +132,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     ]
   },
   {
-    "heading": "Plans, payments, and refunds",
+    heading: "Plans, payments, and refunds",
     "items": [
       {
         "id": 20,
@@ -167,7 +167,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
     ]
   },
   {
-    "heading": "Handwriting generator",
+    heading: "Handwriting generator",
     "items": [
       {
         "id": 26,
