@@ -17,6 +17,9 @@ export function HomePage() {
         <Editor />
         {import.meta.env.VITE_ENABLE_QA === "1" ? <QaControls /> : null}
         <HomeSteps />
+        <section className="section" aria-label="Handwriting generator">
+          <p>Ready to turn your own words into a page? Try the <a href="/free-handwriting-generator">handwriting generator</a>.</p>
+        </section>
         <section className="section home-pricing-section">
           <PricingContent />
         </section>
