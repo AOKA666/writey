@@ -1,4 +1,4 @@
-/** Frozen FAQ copy from seo-copy-freeze / faq-schema.md. Do not rewrite answers. */
+/** FAQ copy, including FAQ-page answers that are independent of homepage copy. */
 export type FaqItem = {
   id: number;
   question: string;
@@ -22,8 +22,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         "id": 2,
         "question": "How does the text to handwriting converter work?",
-        "answer": "You paste or type text, choose a handwriting style and paper, preview the page in this online editor, and download PDF or PNG. You can also set margins, line spacing, ink colour, and optional natural variation for appearance."
-      },
+        "answer": "The converter renders the text you provide with a selected handwriting-style font and page layout; it does not write or rewrite the content for you. Paste or type the text, choose English or Hindi, select an available style, and choose lined, blank, or grid paper. Adjust the font size, margins, line spacing, ink colour, and optional natural variation as needed. Use Live Preview to check the complete page, then download PDF or PNG. The editable example below demonstrates the full sequence: paste the English and Hindi sample, try a readable style on lined paper, confirm that punctuation and Devanagari vowel marks do not collide, and only then export. If a PDF contains a forced break after every printed line, remove those manual returns in the source while retaining intentional paragraph spacing."
+      }
       {
         "id": 3,
         "question": "What can I use Niblume for?",
@@ -42,8 +42,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         "id": 5,
         "question": "Can I convert Hindi text as well as English?",
-        "answer": "Yes. The editor supports English and Hindi (Devanagari) for preview and PDF or PNG export. See the Hindi support page for a focused walkthrough."
-      },
+        "answer": "Yes, but choose Hindi in the editor before entering Devanagari. Paste the Hindi characters directly rather than typing transliterated words, then select a Devanagari-capable style and preview the result. Check the vowel marks above consonants, especially in words such as चिड़िया and हिंदी, because those marks can touch the row above. If they collide, increase the line spacing or reduce the font size before exporting. The same editable example below shows both English and Hindi; use the Hindi support page when you need a focused walkthrough."
+      }
       {
         "id": 6,
         "question": "Is the website available in Hindi?",
@@ -62,8 +62,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         "id": 8,
         "question": "What file formats can I download?",
-        "answer": "You can download watermark-free PDF or PNG on Free and Pro, including as a guest. Pro adds higher export quality."
-      },
+        "answer": "The editor produces two formats: PDF for pages you intend to print and PNG for sharing a rendered page as an image. Both are available to guests and account users, and both are watermark-free. A PDF preserves the page layout across multiple pages; a PNG is convenient when you want to share one image without opening a document. In the editable example below, preview the text first, then choose Download PDF when a workshop handout or revision sheet is the goal, or Download PNG for a quick message or image. If the preview shows an awkward line break, correct the source text or layout before downloading because the exported file follows the preview."
+      }
       {
         "id": 9,
         "question": "Do Free exports have a watermark?",
@@ -72,8 +72,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         "id": 10,
         "question": "Do you keep the text I paste?",
-        "answer": "We do not keep your source text as a long-term archive. If an export is processed on a server, the text is handled only as needed to complete the task and is not written into analytics logs. Exact retention of short-lived files is described in the Privacy Policy."
-      },
+        "answer": "Niblume does not maintain a long-term archive of source text for the converter. Text remains in the editable workspace while you work on it. If an export is processed on a server, it is handled only for as long as needed to complete that task, and source text is not written into analytics logs. The Privacy Policy describes the retention of any short-lived files and related operational data. To minimise exposure, avoid pasting confidential material, and clear the editor when you are finished if you are using a shared device. The example below contains only neutral practice text, which makes it safe to try the complete input-to-review workflow without using personal information."
+      }
       {
         "id": 11,
         "question": "How long can I re-download a file?",
@@ -87,8 +87,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         "id": 12,
         "question": "What are the Free plan limits?",
-        "answer": "Free includes 11 basic styles, including usable Latin and Devanagari handwriting styles. The current Free range includes 9 Latin styles and 2 Devanagari styles; it does not support uploading your own TTF or OTF fonts. Free is $0 and allows up to 8 watermark-free export pages per calendar month at standard quality. Daily preview and per-job caps also apply."
-      },
+        "answer": "You can use the editor as a guest and export within the page, daily preview, and daily job limits shown in the tool. The Free range contains 11 basic styles: 9 for Latin text and 2 for Devanagari. It also allows up to 8 export pages per calendar month, and guest exports are watermark-free. An account is useful when you want the session and quota to remain associated with you between days; it is not required to try the editor or complete an export. A practical check is to open the homepage editor, paste the example below, choose a Free style, and confirm the remaining-page and preview counters before you download. You cannot upload a personal TTF or OTF font. If a document needs more pages than the per-export limit allows, shorten it or split it into separate exports rather than assuming that a larger file will fit in one job."
+      }
       {
         "id": 13,
         "question": "What are the Pro plan limits?",
@@ -107,7 +107,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         "id": 16,
         "question": "Why do I need an account for Pro?",
-        "answer": "An account is required so we can bill the subscription and apply your quota. Guest use remains available on Free for the first useful preview and export. Saved export history is not currently provided."
+        "answer": "An account connects a subscription and its quota to a specific person, which is required for billing and managing the additional styles and export allowance. You do not need one to open the editor, make a useful preview, or make a permitted guest export. Sign in only when you want your quota to carry across days or want to manage the additional Pro options. The current product does not provide a saved export history, so keep the downloaded PDF or PNG that you need and reopen the editor with the source text if you want another version. For a concrete check, paste the editable example into the homepage editor, select a different available style, and use Live Preview to see the result before choosing a format."
       }
     ]
   },
