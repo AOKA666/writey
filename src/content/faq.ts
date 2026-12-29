@@ -13,7 +13,7 @@ export type FaqGroup = {
 export const FAQ_GROUPS: FaqGroup[] = [
   {
     heading: "Getting started",
-    "items": [
+    items: [
       {
         id: 1,
         question: "Do I need an account to convert text to handwriting?",
@@ -38,7 +38,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     heading: "Languages",
-    "items": [
+    items: [
       {
         id: 5,
         question: "Can I convert Hindi text as well as English?",
@@ -58,7 +58,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     heading: "Exports",
-    "items": [
+    items: [
       {
         id: 8,
         question: "What file formats can I download?",
@@ -83,7 +83,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     heading: "Accounts and limits",
-    "items": [
+    items: [
       {
         id: 12,
         question: "What are the Free plan limits?",
@@ -113,7 +113,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     heading: "Acceptable use",
-    "items": [
+    items: [
       {
         id: 17,
         question: "Is it okay to submit these pages as handwritten school work?",
@@ -133,7 +133,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     heading: "Plans, payments, and refunds",
-    "items": [
+    items: [
       {
         id: 20,
         question: "How much does Pro cost?",
@@ -168,7 +168,7 @@ export const FAQ_GROUPS: FaqGroup[] = [
   },
   {
     heading: "Handwriting generator",
-    "items": [
+    items: [
       {
         id: 26,
         question: "How does the handwriting generator work?",
