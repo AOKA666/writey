@@ -62,8 +62,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 8,
         question: "What file formats can I download?",
-        answer: "The editor produces two formats: PDF for pages you intend to print and PNG for sharing a rendered page as an image. Both are available to guests and account users, and both are watermark-free. A PDF preserves the page layout across multiple pages; a PNG is convenient when you want to share one image without opening a document. In the editable example below, preview the text first, then choose Download PDF when a workshop handout or revision sheet is the goal, or Download PNG for a quick message or image. If the preview shows an awkward line break, correct the source text or layout before downloading because the exported file follows the preview."
-      }
+        answer: "The editor produces two formats: PDF for pages you intend to print and PNG for sharing a rendered page as an image. Both are available to guests and account users, and both are watermark-free. A PDF preserves the page layout across multiple pages; a PNG is convenient when you want to share one image without opening a document. In the editable example below, preview the text first, then choose Download PDF when a workshop handout or revision sheet is the goal, or Download PNG for a quick message or image. If the preview shows an awkward line break, correct the source text or layout before downloading because the exported file follows the preview.",
+      },
       {
         id: 9,
         question: "Do Free exports have a watermark?",
@@ -72,8 +72,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 10,
         question: "Do you keep the text I paste?",
-        answer: "Niblume does not maintain a long-term archive of source text for the converter. Text remains in the editable workspace while you work on it. If an export is processed on a server, it is handled only for as long as needed to complete that task, and source text is not written into analytics logs. The Privacy Policy describes the retention of any short-lived files and related operational data. To minimise exposure, avoid pasting confidential material, and clear the editor when you are finished if you are using a shared device. The example below contains only neutral practice text, which makes it safe to try the complete input-to-review workflow without using personal information."
-      }
+        answer: "Niblume does not maintain a long-term archive of source text for the converter. Text remains in the editable workspace while you work on it. If an export is processed on a server, it is handled only for as long as needed to complete that task, and source text is not written into analytics logs. The Privacy Policy describes the retention of any short-lived files and related operational data. To minimise exposure, avoid pasting confidential material, and clear the editor when you are finished if you are using a shared device. The example below contains only neutral practice text, which makes it safe to try the complete input-to-review workflow without using personal information.",
+      },
       {
         id: 11,
         question: "How long can I re-download a file?",
@@ -87,8 +87,8 @@ export const FAQ_GROUPS: FaqGroup[] = [
       {
         id: 12,
         question: "What are the Free plan limits?",
-        answer: "You can use the editor as a guest and export within the page, daily preview, and daily job limits shown in the tool. The Free range contains 11 basic styles: 9 for Latin text and 2 for Devanagari. It also allows up to 8 export pages per calendar month, and guest exports are watermark-free. An account is useful when you want the session and quota to remain associated with you between days; it is not required to try the editor or complete an export. A practical check is to open the homepage editor, paste the example below, choose a Free style, and confirm the remaining-page and preview counters before you download. You cannot upload a personal TTF or OTF font. If a document needs more pages than the per-export limit allows, shorten it or split it into separate exports rather than assuming that a larger file will fit in one job."
-      }
+        answer: "You can use the editor as a guest and export within the page, daily preview, and daily job limits shown in the tool. The Free range contains 11 basic styles: 9 for Latin text and 2 for Devanagari. It also allows up to 8 export pages per calendar month, and guest exports are watermark-free. An account is useful when you want the session and quota to remain associated with you between days; it is not required to try the editor or complete an export. A practical check is to open the homepage editor, paste the example below, choose a Free style, and confirm the remaining-page and preview counters before you download. You cannot upload a personal TTF or OTF font. If a document needs more pages than the per-export limit allows, shorten it or split it into separate exports rather than assuming that a larger file will fit in one job.",
+      },
       {
         id: 13,
         question: "What are the Pro plan limits?",
