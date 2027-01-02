@@ -19,6 +19,7 @@ export function HomePage() {
         <HomeSteps />
         <section className="section" aria-label="Handwriting generator">
           <p>Ready to turn your own words into a page? Try the <a href="/free-handwriting-generator">handwriting generator</a>.</p>
+          <p><a href="/handwriting-styles">handwriting styles</a></p>
         </section>
         <section className="section home-pricing-section">
           <PricingContent />
